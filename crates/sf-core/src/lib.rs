@@ -1,6 +1,6 @@
 //! # StitchFoundry core
 //!
-//! Vendored into Roidery from <https://github.com/StitchFoundry/StitchFoundry> (see `VENDORED.md`).
+//! Vendored into Your Embroidery from <https://github.com/StitchFoundry/StitchFoundry> (see `VENDORED.md`).
 //!
 //! Geometry, the object-based embroidery design model, the stitch generation
 //! engine and machine-level stitch patterns.

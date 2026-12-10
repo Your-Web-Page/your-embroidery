@@ -98,7 +98,7 @@ pub(crate) fn add_look(s: &mut Session, label: &str, kind: NodeKind, look: NewAr
     add_look_with(s, label, kind, look, name, None)
 }
 
-/// [`add_look`] with the new object's attributes (Roidery: its stitch settings).
+/// [`add_look`] with the new object's attributes (Your Embroidery: its stitch settings).
 pub(crate) fn add_look_with(
     s: &mut Session,
     label: &str,

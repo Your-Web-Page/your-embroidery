@@ -20,7 +20,7 @@ pub struct Workspace {
     pub toolbar: bool,
     pub toolbar_double: bool,
     pub toolbar_advanced: bool,
-    /// Roidery: the Embroidery workspace's toolbar, dock and menus.
+    /// Your Embroidery: the Embroidery workspace's toolbar, dock and menus.
     pub embroidery: bool,
     pub task_bar: bool,
     pub dock: bool,
@@ -440,7 +440,7 @@ mod tests {
     #[test]
     fn essentials_is_the_default_layout() {
         let ui = UiState::default();
-        assert_eq!(capture(&ui, ESSENTIALS), builtins()[1], "after Roidery's Embroidery");
+        assert_eq!(capture(&ui, ESSENTIALS), builtins()[1], "after Your Embroidery's Embroidery");
         assert_eq!(ui.workspace, ESSENTIALS);
     }
 

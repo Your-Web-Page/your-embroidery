@@ -1,4 +1,4 @@
-//! Roidery: the Embroidery workspace (Window › Workspace › Embroidery), Roidery's default. It
+//! Your Embroidery: the Embroidery workspace (Window › Workspace › Embroidery), Your Embroidery's default. It
 //! keeps VectorCraft's features but hides what embroidery doesn't use: a Basic toolbar of the
 //! tools a digitizer needs (Advanced still shows every tool), a dock icon column without the
 //! illustration-only panels, and menus without 3D, graphs, perspective grid, symbols, slices and
@@ -208,7 +208,7 @@ pub fn workspace(base: &Workspace) -> Workspace {
     }
 }
 
-/// Roidery's first run: the Embroidery workspace, the Realistic stitch view, and millimetres as
+/// Your Embroidery's first run: the Embroidery workspace, the Realistic stitch view, and millimetres as
 /// the General unit (what hoops and stitch settings are measured in). Saved preferences replace
 /// them afterwards. The web keeps no preferences, so it starts this way every time.
 pub fn first_run(app: &mut VectorcraftApp) {
@@ -225,7 +225,7 @@ pub fn hides_panel(app: &VectorcraftApp, id: &str) -> bool {
     app.ui.embroidery && (TRIMMED_PANELS.contains(&id) || DOCK_ONLY.contains(&id))
 }
 
-/// The icon column's groups in the order drawn: the Embroidery workspace puts Roidery's
+/// The icon column's groups in the order drawn: the Embroidery workspace puts Your Embroidery's
 /// Stitch Settings and Threads group (the last of [`crate::state::ICON_PANEL_GROUPS`]) first.
 pub fn icon_groups(ui: &crate::UiState) -> Vec<&'static [&'static str]> {
     let groups = crate::state::ICON_PANEL_GROUPS;
@@ -326,7 +326,7 @@ mod tests {
     }
 
     #[test]
-    fn roidery_opens_on_the_embroidery_workspace() {
+    fn your_embroidery_opens_on_the_embroidery_workspace() {
         let app = app();
         assert!(app.ui.embroidery);
         assert_eq!(app.ui.workspace, NAME);

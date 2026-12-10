@@ -1,12 +1,12 @@
 //! File › Export Mockup (`stitch.mockup`): a picture of the design sewn on a garment, to show a
 //! customer before anything is stitched. The garment (T-shirt, cap, tote bag, or a plain swatch
-//! of fabric) is drawn in a scratch session and rendered; `roidery_mockup` gives it the weave of
+//! of fabric) is drawn in a scratch session and rendered; `your_embroidery_mockup` gives it the weave of
 //! the design's fabric and draws every stitch as realistic thread. The garments are simple
-//! outlines drawn for Roidery; no photos are used.
+//! outlines drawn for Your Embroidery; no photos are used.
 
-use roidery_formats::{Command, Design};
-use roidery_mockup::{Canvas, Segment, Texture, draw_threads, light, texture};
-use roidery_plan::PlanSettings;
+use your_embroidery_formats::{Command, Design};
+use your_embroidery_mockup::{Canvas, Segment, Texture, draw_threads, light, texture};
+use your_embroidery_plan::PlanSettings;
 use serde_json::{Value, json};
 use vectorcraft_geom::Rect;
 

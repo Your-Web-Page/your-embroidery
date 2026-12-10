@@ -17,8 +17,8 @@ use crate::widgets::{self, menu_item};
 
 /// The rule a new theme starts with.
 const DEFAULT_RULE: Harmony = Harmony::Analogous2;
-/// The base colour before one is picked: a teal.
-const DEFAULT_BASE: Color = Color::Rgb { r: 0.1, g: 0.55, b: 0.6 };
+/// The base colour before one is picked: purple.
+const DEFAULT_BASE: Color = Color::Rgb { r: 0.61, g: 0.42, b: 0.95 };
 /// Diameter of the harmony wheel.
 const WHEEL: f32 = 150.0;
 

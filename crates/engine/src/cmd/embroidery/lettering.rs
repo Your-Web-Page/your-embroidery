@@ -1,21 +1,21 @@
-//! Roidery: lettering objects, in one of two kinds of font.
+//! Your Embroidery: lettering objects, in one of two kinds of font.
 //!
-//! - A built-in lettering font (Roidery Sans) draws each letter as centre-line strokes: the
+//! - A built-in lettering font (Your Embroidery Sans) draws each letter as centre-line strokes: the
 //!   lettering is one path whose subpaths are the strokes, sewn as satin columns.
-//! - A digitized embroidery font from the library ([`roidery_fonts`], Ink/Stitch's font format)
+//! - A digitized embroidery font from the library ([`your_embroidery_fonts`], Ink/Stitch's font format)
 //!   was digitized by hand, letter by letter: the lettering is a group with a group (or path) per
 //!   letter, holding the pieces its digitizer made, each sewn with the stitches the font gives it
 //!   (satin columns, fills, running stitches, in the font's colours when it has several).
 //!
-//! Either way the text and its settings ([`roidery_stitch::Lettering`]) are kept on the object (in
+//! Either way the text and its settings ([`your_embroidery_stitch::Lettering`]) are kept on the object (in
 //! the path's stitch settings, or as `{"lettering": …}` in the group's), so `stitch.setLettering`
 //! can lay it out again, in the same font or another.
 
 use std::sync::Arc;
 
 use kurbo::{Affine, BezPath, Point, Rect};
-use roidery_fonts::{Font, Placed, library};
-use roidery_stitch::{Lettering, StitchSettings, StitchType, lettering};
+use your_embroidery_fonts::{Font, Placed, library};
+use your_embroidery_stitch::{Lettering, StitchSettings, StitchType, lettering};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Appearance, Document, LineCap, LineJoin, Node, NodeId, NodeKind, ObjectAttributes};
@@ -119,7 +119,7 @@ fn path_pt(l: &Lettering, origin: Point) -> (BezPath, Vec<char>) {
 
 /// Digitized font: `l`'s letters in document units with the first baseline starting at `origin`.
 fn pieces_pt(f: &Font, l: &Lettering, origin: Point) -> (Vec<Placed>, Vec<char>) {
-    let (mut placed, missing) = roidery_fonts::layout(f, l);
+    let (mut placed, missing) = your_embroidery_fonts::layout(f, l);
     let to_pt = Affine::translate(origin.to_vec2()) * Affine::scale(1.0 / MM_PER_PT);
     for p in placed.iter_mut().flat_map(|g| g.pieces.iter_mut()) {
         p.path.apply_affine(to_pt);
@@ -220,7 +220,7 @@ fn round(a: &mut Appearance) {
 
 /// One piece of a digitized letter: a path sewing what the font says, painted in its thread
 /// (`color` instead of the font's when given).
-fn piece_node(d: &mut Document, p: &roidery_fonts::PlacedPiece, color: Option<[u8; 3]>) -> Node {
+fn piece_node(d: &mut Document, p: &your_embroidery_fonts::PlacedPiece, color: Option<[u8; 3]>) -> Node {
     let fill = p.fill.is_some();
     let rule = if fill { FillRule::EvenOdd } else { FillRule::NonZero };
     let mut n = Node::new(d.alloc_id(), NodeKind::Path { path: PathData::from_bezpath(&p.path), rule, live: None, clipping: false, guide: false });
@@ -389,7 +389,7 @@ pub(super) fn map(s: &mut Session, p: &Value) -> Result<Value> {
         Some(g) => NodeId(g),
         None => super::guide::open_path(d, &sel).ok_or_else(|| bad(C, "select the lettering and one open path for it to follow"))?,
     };
-    let line: Vec<roidery_stitch::Point> =
+    let line: Vec<your_embroidery_stitch::Point> =
         d.node(guide).and_then(super::mm_polylines).unwrap_or_default().into_iter().next().map(|l| l.points).unwrap_or_default();
     if line.len() < 2 {
         return Err(bad(C, "the path must be a line with at least two points"));
@@ -541,7 +541,7 @@ pub(super) fn fonts(_s: &mut Session, p: &Value) -> Result<Value> {
         .map(|(id, name, _)| {
             json!({
                 "id": id, "name": name, "digitized": false,
-                "description": "Roidery's own satin lettering: every stroke sews as a satin column, at any size.",
+                "description": "Your Embroidery's own satin lettering: every stroke sews as a satin column, at any size.",
                 "satin": true, "fill": false, "run": false, "multicolor": false, "sizeMin": 4.0, "sizeMax": 300.0,
             })
         })
@@ -619,7 +619,7 @@ fn test_font() -> Font {
         <path d="M 40,-100 L 40,0" style="fill:none;stroke:#0000cc"/>
       </g>
     </svg>"##;
-    let info = roidery_fonts::FontInfo {
+    let info = your_embroidery_fonts::FontInfo {
         name: "Test Script".into(),
         leading: 150.0,
         min_scale: 0.5,

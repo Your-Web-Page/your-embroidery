@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the Ink/Stitch embroidery fonts for Roidery, so a desktop build of the app has them.
+# Install the Ink/Stitch embroidery fonts for Your Embroidery, so a desktop build of the app has them.
 #
 #   ./scripts/inkstitch-fonts.sh                 # fetch, package, and put them beside the built app
 #   ./scripts/inkstitch-fonts.sh --out DIR       # write the library to DIR instead
@@ -7,15 +7,15 @@
 #
 # The fonts come from https://github.com/inkstitch/embroidery-fonts (Ink/Stitch's font library; each
 # font keeps its own licence;
-# only the ones Roidery may ship are packaged, and FONTS.md lists their credits). No font file goes
+# only the ones Your Embroidery may ship are packaged, and FONTS.md lists their credits). No font file goes
 # into this repository. `embroidery-fonts` is the folder name the app reads: beside the program
-# (target/release and target/debug here), or wherever ROIDERY_EMBROIDERY_FONTS points.
+# (target/release and target/debug here), or wherever YOUR_EMBROIDERY_FONTS points.
 #
 # Then run the app: the lettering window lists the fonts ("Look Again" rescans). Needs git and cargo.
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
-checkout="$HOME/.roidery/inkstitch-fonts"
+checkout="$HOME/.your-embroidery/inkstitch-fonts"
 font_repo="${INKSTITCH_FONTS_REPO:-https://github.com/inkstitch/embroidery-fonts}"
 out=""
 while [ "$#" -gt 0 ]; do
@@ -26,8 +26,8 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 if [ -z "$out" ]; then
-  # Beside the checkout is the third place the app looks (roidery-fonts), so a source build finds it.
-  out="$repo/../roidery-fonts"
+  # Beside the checkout is the third place the app looks (your-embroidery-fonts), so a source build finds it.
+  out="$repo/../your-embroidery-fonts"
 fi
 command -v git > /dev/null || { echo "error: git is not on PATH." >&2; exit 1; }
 command -v cargo > /dev/null || { echo "error: cargo is not on PATH." >&2; exit 1; }
@@ -55,7 +55,7 @@ fi
 mkdir -p "$(dirname "$out")"
 echo "Packaging the fonts whose licences allow it into $out"
 rm -rf "$out"
-cargo run --release -q -p roidery-fonts --example package_library -- "$src" "$out"
+cargo run --release -q -p your-embroidery-fonts --example package_library -- "$src" "$out"
 
 # Beside the built programs, which is where the app looks first.
 copied=0

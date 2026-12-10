@@ -127,7 +127,7 @@ pub struct DocSettings {
     pub color_mode: ColorMode,
     pub raster_effects_ppi: f64,
     pub preview_mode: PreviewMode,
-    /// Roidery: the hoop the page is (a hoop id from the library, or `custom` for a hoop as big
+    /// Your Embroidery: the hoop the page is (a hoop id from the library, or `custom` for a hoop as big
     /// as the page); empty for a page that isn't a hoop.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub hoop: String,
@@ -261,7 +261,7 @@ impl DocSettings {
         }
         if let Some(h) = p.get("hoop").filter(|v| !v.is_null()) {
             let h = h.as_str().ok_or_else(|| bad(cmd, "hoop must be a hoop id (see stitch.design), \"custom\" or \"\""))?;
-            if !h.is_empty() && !h.eq_ignore_ascii_case("custom") && roidery_formats::hoops::find(h).is_none() {
+            if !h.is_empty() && !h.eq_ignore_ascii_case("custom") && your_embroidery_formats::hoops::find(h).is_none() {
                 return Err(bad(cmd, format!("unknown hoop `{h}` (see stitch.design)")));
             }
             self.hoop = h.to_string();
@@ -406,7 +406,7 @@ const MM: Unit = Unit::Millimeters;
 const IN: Unit = Unit::Inches;
 
 pub const CATEGORIES: &[Category] = &[
-    // Roidery: hoop sewing fields and common placements, first.
+    // Your Embroidery: hoop sewing fields and common placements, first.
     (
         "Embroidery",
         ColorMode::Rgb,
@@ -532,11 +532,11 @@ pub fn category_names() -> impl Iterator<Item = &'static str> {
     ["Recent", "Saved"].into_iter().chain(CATEGORIES.iter().map(|c| c.0))
 }
 
-/// Roidery: the category whose pages are hoops.
+/// Your Embroidery: the category whose pages are hoops.
 const EMBROIDERY: &str = "Embroidery";
 
 /// The built-in presets of one category: screen sizes in pixels, the others in `general`
-/// (Preferences ▸ Units ▸ General). Roidery: each Embroidery preset's page is a hoop (a custom
+/// (Preferences ▸ Units ▸ General). Your Embroidery: each Embroidery preset's page is a hoop (a custom
 /// hoop of its size, the cap frame the library's), followed by every hoop in the library, by
 /// machine brand.
 fn builtin(c: &Category, general: Unit) -> Vec<DocSettings> {
@@ -560,7 +560,7 @@ fn builtin(c: &Category, general: Unit) -> Vec<DocSettings> {
         })
         .collect();
     if embroidery {
-        out.extend(roidery_formats::hoops::HOOPS.iter().map(|h| DocSettings {
+        out.extend(your_embroidery_formats::hoops::HOOPS.iter().map(|h| DocSettings {
             name: format!("{} {}", h.brand, h.name),
             width: MM.to_pt(h.width),
             height: MM.to_pt(h.height),
@@ -621,7 +621,7 @@ pub(crate) fn file_new(s: &mut Session, p: &Value) -> Result<Value> {
         settings.name = "Custom".into();
     }
     let mut d = settings.document();
-    // Roidery: a hoop preset's page is the hoop's sewing field, its centre where the needle starts.
+    // Your Embroidery: a hoop preset's page is the hoop's sewing field, its centre where the needle starts.
     if !settings.hoop.is_empty() {
         let mm = super::embroidery::MM_PER_PT;
         let name = (settings.name != "Custom").then(|| settings.name.strip_prefix("Hoop ").unwrap_or(&settings.name));

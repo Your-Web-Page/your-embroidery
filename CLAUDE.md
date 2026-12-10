@@ -1,8 +1,8 @@
-# Roidery
+# Your Embroidery
 
-This repository is **Roidery**, an embroidery digitizing app forked from VectorCraft. Read
-[`ROIDERY.md`](ROIDERY.md) first: it lists what Roidery adds and how the fork follows upstream.
-Embroidery code goes in the `roidery-*` crates (`crates/emb-*`); edits to VectorCraft's own crates
+This repository is **Your Embroidery**, an embroidery digitizing app forked from VectorCraft. Read
+[`YOUR_EMBROIDERY.md`](YOUR_EMBROIDERY.md) first: it lists what Your Embroidery adds and how the fork follows upstream.
+Embroidery code goes in the `your-embroidery-*` crates (`crates/emb-*`); edits to VectorCraft's own crates
 stay small and additive. Everything below is VectorCraft's guidance and still applies.
 
 # VectorCraft — instructions for agents
@@ -36,7 +36,7 @@ Formerly **DrawCraft** (renamed 2026-10-01): old `.drawcraft` files and `"format
   - **Every asset file must have a row in [`ASSETS.md`](ASSETS.md)** (path, author, source URL, licence, notes). Put licence texts next to the assets (e.g. `assets/fonts/OFL-*.txt`) and summarize them in `NOTICE`.
   - `cargo xtask assets` (run by `cargo xtask ci`) fails on any unattributed asset.
   - **Fonts live in [storytold/craft-fonts](https://github.com/storytold/craft-fonts), never in this repo** (rules: craftrules [`standards/fonts.md`](https://github.com/storytold/craftrules/blob/main/standards/fonts.md)). Never commit a font file here; add new fonts to craft-fonts. The app uses it only through the optional `CRAFT_FONTS_DIR` build option (`CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo xtask ci`; use an absolute path), read by `crates/text/build.rs` into `vectorcraft_text::CRAFT_FONTS`; never add it to a `Cargo.toml`. Everything must build, test and run with `CRAFT_FONTS` empty, and tests of its glyphs skip when it is. Details: `docs/development.md` › Fonts.
-  - Code and original assets are MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`). VectorCraft's ArtCraft logos (`docs/brand/`) are trademarks that its brand licence requires forks to remove, so Roidery has removed them: never add ArtCraft trademarks back.
+  - Code and original assets are MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`). VectorCraft's ArtCraft logos (`docs/brand/`) are trademarks that its brand licence requires forks to remove, so Your Embroidery has removed them: never add ArtCraft trademarks back.
   - Prefer art generated in code for defaults (swatches, brushes, symbols, patterns, cursors). If the provenance of an asset is unclear, don't add it.
   - Reference screenshots of Illustrator stay local under the gitignored `plan/` and are never committed, published or used as assets.
 - **Never crash: no panics in shipped code.** A crash loses the user's unsaved work. Files, pasted data, MCP and control messages, and command params are all untrusted input.

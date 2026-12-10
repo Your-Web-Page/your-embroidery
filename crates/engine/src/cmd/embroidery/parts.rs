@@ -1,4 +1,4 @@
-//! Roidery: an object's two stitch parts. The fill sews with a fill stitch (tatami, contour,
+//! Your Embroidery: an object's two stitch parts. The fill sews with a fill stitch (tatami, contour,
 //! circular, gradient, motif, guided, Satin Fill) in the fill colour; the stroke sews with a line
 //! stitch (run, triple, Satin Stroke, E-stitch, rope) in the stroke colour, after the fill, as its
 //! border. Satin Fill (stitch type `satinFill`) is a fill like the others: satin across the
@@ -20,7 +20,7 @@
 //! The stroke weight is the sewn width of a satin, E-stitch or rope stroke: the width is read
 //! from the stroke, and setting it sets the stroke ([`write`]).
 
-use roidery_stitch::{StitchSettings, StitchType};
+use your_embroidery_stitch::{StitchSettings, StitchType};
 use serde_json::{Value, json};
 use vectorcraft_doc::Node;
 

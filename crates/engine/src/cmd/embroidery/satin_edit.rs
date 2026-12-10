@@ -1,4 +1,4 @@
-//! Roidery: editing Satin Rails (Satin Blocks) after they are drawn, as Ember allows: move a rung's ends, insert
+//! Your Embroidery: editing Satin Rails (Satin Blocks) after they are drawn, as Ember allows: move a rung's ends, insert
 //! a rung between two others, delete one, and swap the rails (which side each stitch starts
 //! from). Reversing the sewing direction is `path.reverse`, which flips both rails.
 
@@ -17,7 +17,7 @@ const ARCLEN_ACCURACY: f64 = 1e-3;
 /// Whether `id` is a Satin Blocks object with its two rails.
 fn is_satin_blocks(d: &Document, id: NodeId) -> bool {
     d.node(id).is_some_and(|n| {
-        settings_of(n, &super::DesignSettings::of(d)).0.kind == roidery_stitch::StitchType::SatinBlocks
+        settings_of(n, &super::DesignSettings::of(d)).0.kind == your_embroidery_stitch::StitchType::SatinBlocks
             && matches!(&n.kind, NodeKind::Path { path, .. } if path.subpaths.len() >= 2)
     })
 }

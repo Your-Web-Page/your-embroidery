@@ -1,4 +1,4 @@
-//! Roidery: Export Mockup. Choose the garment (T-shirt, cap, tote bag or a swatch of fabric),
+//! Your Embroidery: Export Mockup. Choose the garment (T-shirt, cap, tote bag or a swatch of fabric),
 //! where the design goes on a T-shirt, the garment's colour and its fabric, with a preview of the
 //! result; Export… picks a file and writes the picture (`file.exportMockup` → `stitch.mockup`).
 //!

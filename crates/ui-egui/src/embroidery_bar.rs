@@ -1,4 +1,4 @@
-//! Roidery: the embroidery bar, across the top of the Embroidery workspace in place of the
+//! Your Embroidery: the embroidery bar, across the top of the Embroidery workspace in place of the
 //! Control bar (Window › Embroidery Bar). Its left side follows the selection: what is selected
 //! and the likeliest next steps for it (a fill's stitch type, angle and density; a line's stitch and width; lettering's text, font and height; for several objects their
 //! stitch type, alignment and sewing order). Its right side is always there: the stitch views, the
@@ -1077,7 +1077,7 @@ mod tests {
         });
         let mut png = vec![];
         img.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
-        let dir = std::env::temp_dir().join(format!("roidery-bar-trace-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("your-embroidery-bar-trace-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("square.png");
         std::fs::write(&path, png).unwrap();

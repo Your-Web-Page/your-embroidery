@@ -56,7 +56,7 @@
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	數值較小時會貼近筆畫，較大時則錨點較少、曲線較平滑。
 	A new preset starting from the selected one	以所選預設集為基礎建立新預設集
 	A saved copy of the selected preset	所選預設集的已儲存拷貝
-	About Roidery	關於 Roidery
+	About Your Embroidery	關於 Your Embroidery
 	above	以上
 	Absolute Position	絕對位置
 	Accurate	精確
@@ -161,7 +161,7 @@
 	Applies when the linked file is relinked or updated.	重新連結或更新連結檔案時套用。
 	Applies the next time VectorCraft starts.	下次啟動 VectorCraft 時生效。
 	Apply	套用
-	Applies the next time Roidery starts.	下次啟動 Roidery 時生效。
+	Applies the next time Your Embroidery starts.	下次啟動 Your Embroidery 時生效。
 	Apply Brush	套用筆刷
 	Apply Character Style	套用字元樣式
 	Apply Effect	套用效果
@@ -2121,7 +2121,7 @@
 	Quarter Space	四分之一空格
 	Quick Actions	快速動作
 	Quickly start a new file	快速開始新檔案
-	Quit Roidery	結束 Roidery
+	Quit Your Embroidery	結束 Your Embroidery
 	Radar Graph Tool	雷達圖工具
 	Radial	放射狀
 	Radial Glows	放射狀光暈
@@ -3175,9 +3175,9 @@
 	Vector Effects	向量效果
 	Vector Halftone	向量半色調
 	Vector Halftone…	向量半色調…
-	Roidery	Roidery
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery 上次未正常結束。下列文件有未儲存的變更：
-	Roidery Help…	Roidery 說明…
+	Your Embroidery	Your Embroidery
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery 上次未正常結束。下列文件有未儲存的變更：
+	Your Embroidery Help…	Your Embroidery 說明…
 	VectorCraft on GitHub	GitHub 上的 VectorCraft
 	Vectors	向量
 	Version {version} — open-source embroidery digitizing in pure Rust.	版本 {version} — 以純 Rust 打造的開放原始碼刺繡打版軟體。
@@ -3219,7 +3219,7 @@
 	Web Snap:	網頁靠齊：
 	Weight	寬度
 	Weight:	寬度：
-	Welcome to Roidery	歡迎使用 Roidery
+	Welcome to Your Embroidery	歡迎使用 Your Embroidery
 	When pasting text	貼上文字時
 	White	白色
 	Widget Position:	Widget 位置：
@@ -3694,7 +3694,7 @@ lighting	Light	光源
 	Softness	柔和度
 	Ambient Light	環境光
 	Light behind the object	光源位於物件後方
-# Roidery
+# Your Embroidery
 	Stitch View	針跡檢視
 	Realistic View	真實檢視
 	Vector View	向量檢視
@@ -3754,19 +3754,19 @@ lighting	Light	光源
 	Software Update	軟體更新
 	Check for updates automatically	自動檢查更新
 	The browser version is always up to date.	瀏覽器版本永遠是最新的。
-	Updates aren't set up for this copy of Roidery.	此 Roidery 副本未設定更新。
+	Updates aren't set up for this copy of Your Embroidery.	此 Your Embroidery 副本未設定更新。
 	Checking for updates…	正在檢查更新…
-	Roidery {version} is up to date.	Roidery {version} 已是最新版本。
+	Your Embroidery {version} is up to date.	Your Embroidery {version} 已是最新版本。
 	Couldn't check for updates.	無法檢查更新。
-	Roidery {version} is available	Roidery {version} 現已推出
+	Your Embroidery {version} is available	Your Embroidery {version} 現已推出
 	You have {version}.	您的版本為 {version}。
 	Download and Install	下載並安裝
 	There's no installer for this computer in this release.	此版本沒有適用於這台電腦的安裝程式。
-	Downloading Roidery {version}…	正在下載 Roidery {version}…
-	Roidery {version} is ready to install.	Roidery {version} 已可安裝。
-	Roidery quits and the installer opens. Save your work first.	Roidery 將結束並開啟安裝程式。請先儲存您的工作。
-	The disk image opens: drag Roidery to Applications.	磁碟映像檔將開啟：請將 Roidery 拖到「應用程式」。
-	Roidery is replaced; open it again to use the new version.	Roidery 將被取代；再次開啟即可使用新版本。
+	Downloading Your Embroidery {version}…	正在下載 Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} 已可安裝。
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery 將結束並開啟安裝程式。請先儲存您的工作。
+	The disk image opens: drag Your Embroidery to Applications.	磁碟映像檔將開啟：請將 Your Embroidery 拖到「應用程式」。
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery 將被取代；再次開啟即可使用新版本。
 	The download opens in its folder.	將在所在資料夾中顯示下載的檔案。
 	Install	安裝
 	Satin Blocks Tool	緞紋塊工具
@@ -3888,11 +3888,11 @@ lighting	Light	光源
 	Sew Fill First	先繡填色
 	Sew Stroke First	先繡筆畫
 	Sewing Order of Fill and Stroke	填色和筆畫的繡製順序
-# Roidery: lettering in embroidery and computer fonts.
+# Your Embroidery: lettering in embroidery and computer fonts.
 	Add Lettering…	新增文字…
 	Lettering Fonts	刺繡文字字體
 	Add Ink/Stitch fonts of your own to {folder}	可將自己的 Ink/Stitch 字體加入 {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	這台電腦上安裝的任何字體。Roidery 會用針跡填滿每個字母的輪廓，最適合大而粗的字母。
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	這台電腦上安裝的任何字體。Your Embroidery 會用針跡填滿每個字母的輪廓，最適合大而粗的字母。
 	Built-in	內建
 	Built-in satin font	內建緞紋字體
 	Change Lettering Font	變更刺繡文字字體
@@ -3913,7 +3913,7 @@ lighting	Light	光源
 	Type the text to add.	請輸入要新增的文字。
 	Yours	你的
 	Line spacing	行距
-# Roidery: the embroidery bar and stitch overlays.
+# Your Embroidery: the embroidery bar and stitch overlays.
 	Add this text as lettering in an embroidery font	將此文字加入為刺繡字型的字母
 	Border	邊框
 	Center in Hoop	在繡框中置中
@@ -3964,7 +3964,7 @@ lighting	Light	光源
 	Embroidery Bar	刺繡列
 	No stitches yet	還沒有針跡
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	以 3 種顏色描圖影像，以榻榻米填色繡製
 	2 Color	2 色
 	3 Color	3 色
@@ -3972,15 +3972,15 @@ lighting	Light	光源
 	Detailed	精細
 	Images don't sew: trace them into stitches.	影像無法繡製：請將其描圖為針跡。
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	已將影像描圖為榻榻米填色（形狀：{paths}，顏色：{colors}）
-	Hide Roidery	隱藏 Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開啟時略過了 Roidery 尚無法讀取的內容（{what}），取代該檔案會永久遺失這些內容。若要保留，請以其他名稱儲存。
-	Roidery copies the fonts to {folder}.	Roidery 會將字體複製到 {folder}。
-	Roidery read this script without running it.	Roidery 已讀取此指令碼，但沒有執行。
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	隱藏 Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開啟時略過了 Your Embroidery 尚無法讀取的內容（{what}），取代該檔案會永久遺失這些內容。若要保留，請以其他名稱儲存。
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery 會將字體複製到 {folder}。
+	Your Embroidery read this script without running it.	Your Embroidery 已讀取此指令碼，但沒有執行。
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	部分超出繡框
 	{d} mm outside the hoop	超出繡框 {d} 公釐
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	檢查設計
 	Errors	錯誤
 	No problems found. The design is ready to sew.	未發現問題。設計可以開始繡了。
@@ -4000,26 +4000,26 @@ lighting	Light	光源
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	這麼窄的緞紋會纏成線結。請改用平針繡。
 	This is too small to sew cleanly. Make it bigger, or delete it.	太小，無法繡得整齊。請放大或刪除。
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	短針
 	Short stitch distance	短針距離
 	Split satin over	緞紋拆分長度
 	Split Satin	拆分緞紋
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	這麼長的緞紋針腳鬆散，容易勾線。「拆分緞紋」會把它們拆成較短的針腳，或改用榻榻米填色。
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	測試樣片
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	針法
 	Compensation	補償
 	Curves and Splits	彎曲與拆分
 	Sew underlay	繡打底
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	緞紋筆畫
 	Satin Fill	緞紋填色
 	Thread color: click for swatches, Shift-click for the color mixer	線色：按一下開啟色票，按住 Shift 按一下開啟混色器
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	緞紋導軌
 	Convert to Satin Rails	轉換為緞紋導軌
 	Convert to Satin Rails (Centerline)	轉換為緞紋導軌（中心線）
@@ -4028,3 +4028,8 @@ lighting	Light	光源
 	Sew as Satin Fill	以緞紋填充繡製
 	Keep New Objects with Their Color	新物件歸入同色
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	這麼細的填充會繡成幾行參差不齊的線。請改為以緞紋填充繡製。
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	起點
+	End Point	終點
+	Pick on Page	在頁面上選取
+	Sew Points	縫製點

@@ -1,6 +1,6 @@
-//! Roidery embroidery commands (`stitch.set`, `stitch.info`, `stitch.export`).
+//! Your Embroidery's embroidery commands (`stitch.set`, `stitch.info`, `stitch.export`).
 
-use roidery_formats::{Command, Format};
+use your_embroidery_formats::{Command, Format};
 use serde_json::{Value, json};
 
 use super::*;
@@ -23,7 +23,7 @@ fn rect(s: &mut Session, x: f64) -> NodeId {
     NodeId(run(s, "shape.rectangle", json!({"x": x, "y": 10, "width": 72, "height": 72}))["id"].as_u64().unwrap())
 }
 
-fn exported(s: &mut Session) -> roidery_formats::Design {
+fn exported(s: &mut Session) -> your_embroidery_formats::Design {
     let out = run(s, "stitch.export", json!({}));
     let bytes = vectorcraft_format::base64_decode(out["dataBase64"].as_str().unwrap()).unwrap();
     Format::Dst.read(&bytes).unwrap()
@@ -138,7 +138,7 @@ fn colours_change_between_objects_and_hidden_ones_are_skipped() {
 fn export_writes_the_file() {
     let mut s = session();
     rect(&mut s, 10.0);
-    let dir = std::env::temp_dir().join(format!("roidery-export-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("your-embroidery-export-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("Badge.dst");
     let out = run(&mut s, "stitch.export", json!({"path": path.to_string_lossy()}));
@@ -990,7 +990,7 @@ fn image_trace_sews_the_colours_as_tatami_and_leaves_the_white_out() {
     assert!(d.node(NodeId(r["id"].as_u64().unwrap())).is_none());
     assert!(d.node(image).is_some_and(|n| matches!(n.kind, vectorcraft_doc::NodeKind::Image(_))));
 
-    // The other presets, by Roidery's names (any case); VectorCraft's names aren't offered.
+    // The other presets, by Your Embroidery's names (any case); VectorCraft's names aren't offered.
     for (name, paths) in [("2 color", 3), ("6 Color", 3), ("Detailed", 3)] {
         let mut s = session();
         two_squares_on_white(&mut s);
@@ -1010,12 +1010,12 @@ fn the_page_is_the_hoop_so_export_keeps_the_place_on_the_page() {
     let x = 150.0 - 30.0 / MM_PER_PT - 36.0;
     rect(&mut s, x);
     // Where the needle sews, leaving out the start at the origin.
-    let sewn = |d: roidery_formats::Design| {
+    let sewn = |d: your_embroidery_formats::Design| {
         let st = || d.stitches.iter().filter(|p| p.command == Command::Stitch);
         let (x, y) = (st().map(|p| p.x), st().map(|p| p.y));
         let (min_x, max_x) = (x.clone().fold(f64::MAX, f64::min), x.fold(f64::MIN, f64::max));
         let (min_y, max_y) = (y.clone().fold(f64::MAX, f64::min), y.fold(f64::MIN, f64::max));
-        roidery_formats::Bounds { min_x, min_y, max_x, max_y }
+        your_embroidery_formats::Bounds { min_x, min_y, max_x, max_y }
     };
     // No hoop: the design is centred on the needle, as before.
     let b = sewn(exported(&mut s));
@@ -1363,4 +1363,63 @@ fn digitize_text_turns_computer_font_letters_into_satin() {
     // A selection without text says so.
     run(&mut s, "select.none", json!({}));
     assert!(s.execute("stitch.digitizeText", &json!({})).is_err());
+}
+
+#[test]
+fn the_start_point_moves_the_needle_there() {
+    let mut s = session();
+    rect(&mut s, 10.0);
+    // Without a start point the design is centred on the needle, as before.
+    let b = exported(&mut s).bounds().unwrap();
+    assert!(b.min_x < -10.0 && b.max_x > 10.0, "{b:?}");
+    // Its top-left corner: the machine starts there, so the design lies at +x, +y.
+    let p = run(&mut s, "stitch.setPoints", json!({"start": {"cell": 0}}));
+    assert_eq!(p["start"]["cell"], json!(0), "{p}");
+    assert_eq!(p["start"]["picked"], false, "{p}");
+    let d = exported(&mut s);
+    let first = d.stitches.first().unwrap();
+    assert!(first.x.hypot(first.y) < 0.6, "the needle starts at the point: {first:?}");
+    let b = d.bounds().unwrap();
+    assert!(b.min_x > -0.6 && b.min_y > -0.6, "{b:?}");
+    assert!(b.max_x > 20.0 && b.max_y > 20.0, "{b:?}");
+    // Clearing it centres the design again.
+    run(&mut s, "stitch.setPoints", json!({"start": null}));
+    let b = exported(&mut s).bounds().unwrap();
+    assert!((b.min_x + b.max_x).abs() < 0.3, "{b:?}");
+}
+
+#[test]
+fn sew_points_save_with_the_document_and_are_reported() {
+    let mut s = session();
+    rect(&mut s, 10.0);
+    let p = run(&mut s, "stitch.setPoints", json!({"start": {"x": 40.0, "y": 50.0}, "end": {"cell": 8}}));
+    assert_eq!(p["start"]["picked"], true, "{p}");
+    assert_eq!((p["start"]["x"].as_f64().unwrap(), p["start"]["y"].as_f64().unwrap()), (40.0, 50.0), "{p}");
+    assert_eq!(p["end"]["cell"], json!(8), "{p}");
+    let q = run(&mut s, "stitch.design", json!({}));
+    assert_eq!(q["points"]["start"]["x"], json!(40.0), "{q}");
+    assert_eq!(q["points"]["start"]["y"], json!(50.0), "{q}");
+    assert_eq!(q["points"]["end"]["cell"], json!(8), "{q}");
+    // The bottom-right of the design's bounds (10..82 pt), in document units.
+    assert!(q["points"]["end"]["x"].as_f64().unwrap() > 80.0, "{q}");
+    // Saved with the document.
+    let saved = s.doc().unwrap().doc.embroidery.clone().unwrap();
+    assert_eq!(saved["startPoint"]["x"], json!(40.0), "{saved}");
+    assert_eq!(saved["endPoint"]["cell"], json!(8), "{saved}");
+    // The export says how far its last stitch is from the end point.
+    let out = run(&mut s, "stitch.export", json!({}));
+    assert!(out["endGapMm"].as_f64().unwrap() >= 0.0, "{out}");
+    // One undo step puts both points back.
+    run(&mut s, "edit.undo", json!({}));
+    let q = run(&mut s, "stitch.design", json!({}));
+    assert_eq!((&q["points"]["start"], &q["points"]["end"]), (&Value::Null, &Value::Null), "{q}");
+}
+
+#[test]
+fn sew_points_take_only_cells_or_points() {
+    let mut s = session();
+    assert!(s.execute("stitch.setPoints", &json!({})).is_err(), "nothing asked for");
+    assert!(s.execute("stitch.setPoints", &json!({"start": {"cell": 9}})).is_err(), "cell 9");
+    assert!(s.execute("stitch.setPoints", &json!({"start": {"x": 1.0}})).is_err(), "no y");
+    assert!(s.execute("stitch.setPoints", &json!({"end": {"x": 1.0, "y": 2.0}})).is_ok());
 }

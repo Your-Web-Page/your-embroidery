@@ -4771,7 +4771,7 @@ theme	Appearance	Apparence
 	Ambient Light	Lumière ambiante
 	Light behind the object	Lumière derrière l'objet
 
-# Roidery
+# Your Embroidery
 	Stitch View	Vue points
 	Realistic View	Vue réaliste
 	Vector View	Vue vectorielle
@@ -4830,19 +4830,19 @@ theme	Appearance	Apparence
 	Software Update	Mise à jour du logiciel
 	Check for updates automatically	Rechercher automatiquement les mises à jour
 	The browser version is always up to date.	La version navigateur est toujours à jour.
-	Updates aren't set up for this copy of Roidery.	Les mises à jour ne sont pas configurées pour cette copie de Roidery.
+	Updates aren't set up for this copy of Your Embroidery.	Les mises à jour ne sont pas configurées pour cette copie de Your Embroidery.
 	Checking for updates…	Recherche de mises à jour…
-	Roidery {version} is up to date.	Roidery {version} est à jour.
+	Your Embroidery {version} is up to date.	Your Embroidery {version} est à jour.
 	Couldn't check for updates.	Impossible de rechercher les mises à jour.
-	Roidery {version} is available	Roidery {version} est disponible
+	Your Embroidery {version} is available	Your Embroidery {version} est disponible
 	You have {version}.	Vous avez la version {version}.
 	Download and Install	Télécharger et installer
 	There's no installer for this computer in this release.	Cette version ne propose pas de programme d’installation pour cet ordinateur.
-	Downloading Roidery {version}…	Téléchargement de Roidery {version}…
-	Roidery {version} is ready to install.	Roidery {version} est prêt à être installé.
-	Roidery quits and the installer opens. Save your work first.	Roidery se ferme et le programme d’installation s’ouvre. Enregistrez d’abord votre travail.
-	The disk image opens: drag Roidery to Applications.	L’image disque s’ouvre : faites glisser Roidery dans Applications.
-	Roidery is replaced; open it again to use the new version.	Roidery est remplacé ; rouvrez-le pour utiliser la nouvelle version.
+	Downloading Your Embroidery {version}…	Téléchargement de Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} est prêt à être installé.
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery se ferme et le programme d’installation s’ouvre. Enregistrez d’abord votre travail.
+	The disk image opens: drag Your Embroidery to Applications.	L’image disque s’ouvre : faites glisser Your Embroidery dans Applications.
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery est remplacé ; rouvrez-le pour utiliser la nouvelle version.
 	The download opens in its folder.	Le téléchargement s’ouvre dans son dossier.
 	Install	Installer
 	Satin Blocks Tool	Outil Blocs satin
@@ -4966,7 +4966,7 @@ theme	Appearance	Apparence
 	Add Lettering…	Ajouter un lettrage…
 	Lettering Fonts	Polices de lettrage
 	Add Ink/Stitch fonts of your own to {folder}	Ajoutez vos propres polices Ink/Stitch dans {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Toute police installée sur cet ordinateur. Roidery remplit le contour de chaque lettre de points, ce qui convient surtout aux lettres grandes et grasses.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Toute police installée sur cet ordinateur. Your Embroidery remplit le contour de chaque lettre de points, ce qui convient surtout aux lettres grandes et grasses.
 	Built-in	Intégrées
 	Built-in satin font	Police satin intégrée
 	Change Lettering Font	Changer la police du lettrage
@@ -5052,11 +5052,11 @@ theme	Appearance	Apparence
 @msg	the sequence changed while moving	la séquence a changé pendant le déplacement
 @msg	the sequence changed while sorting	la séquence a changé pendant le tri
 @msg	the {_1} file has no stitches	le fichier {_1} ne contient aucun point
-@msg	this copy of Roidery can't install updates	cette copie de Roidery ne peut pas installer de mises à jour
+@msg	this copy of Your Embroidery can't install updates	cette copie de Your Embroidery ne peut pas installer de mises à jour
 @msg	unknown view `{v}`: vector, stitches or realistic	vue `{v}` inconnue : vector, stitches ou realistic
 @msg	{k} must be a number	{k} doit être un nombre
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	Vectoriser l’image en 3 couleurs, brodée en remplissages tatami
 	2 Color	2 couleurs
 	3 Color	3 couleurs
@@ -5064,23 +5064,23 @@ theme	Appearance	Apparence
 	Detailed	Détaillé
 	Images don't sew: trace them into stitches.	Les images ne se brodent pas : vectorisez-les en points.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	Image vectorisée en remplissages tatami (formes : {paths}, couleurs : {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	About Roidery	À propos de Roidery
-	Applies the next time Roidery starts.	S’applique au prochain démarrage de Roidery.
-	Quit Roidery	Quitter Roidery
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery ne s’est pas fermé normalement la dernière fois. Ces documents comportaient des modifications non enregistrées :
-	Roidery Help…	Aide de Roidery…
-	Welcome to Roidery	Bienvenue dans Roidery
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	About Your Embroidery	À propos de Your Embroidery
+	Applies the next time Your Embroidery starts.	S’applique au prochain démarrage de Your Embroidery.
+	Quit Your Embroidery	Quitter Your Embroidery
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery ne s’est pas fermé normalement la dernière fois. Ces documents comportaient des modifications non enregistrées :
+	Your Embroidery Help…	Aide de Your Embroidery…
+	Welcome to Your Embroidery	Bienvenue dans Your Embroidery
 	Version {version} — open-source embroidery digitizing in pure Rust.	Version {version} — numérisation de broderie open source en pur Rust.
-	Hide Roidery	Masquer Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Son ouverture a laissé de côté ce que Roidery ne sait pas encore lire ({what}) : le remplacer le perd définitivement. Enregistrez sous un autre nom pour le conserver.
-	Roidery copies the fonts to {folder}.	Roidery copie les polices dans {folder}.
-	Roidery read this script without running it.	Roidery a lu ce script sans l’exécuter.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Masquer Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Son ouverture a laissé de côté ce que Your Embroidery ne sait pas encore lire ({what}) : le remplacer le perd définitivement. Enregistrez sous un autre nom pour le conserver.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery copie les polices dans {folder}.
+	Your Embroidery read this script without running it.	Your Embroidery a lu ce script sans l’exécuter.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	En partie hors du cadre
 	{d} mm outside the hoop	{d} mm hors du cadre
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Vérifier le motif
 	Errors	Erreurs
 	No problems found. The design is ready to sew.	Aucun problème. Le motif est prêt à broder.
@@ -5100,26 +5100,26 @@ theme	Appearance	Apparence
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Un satin aussi étroit s’emmêle en nœud. Brodez-le plutôt au point droit.
 	This is too small to sew cleanly. Make it bigger, or delete it.	C’est trop petit pour être brodé proprement. Agrandissez-le ou supprimez-le.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Points courts
 	Short stitch distance	Distance des points courts
 	Split satin over	Diviser le satin au-delà de
 	Split Satin	Diviser le satin
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Des points de satin aussi longs restent lâches et s’accrochent. Diviser le satin les coupe en points plus courts, ou brodez-le en remplissage tatami.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Échantillons de test
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Points
 	Compensation	Compensation
 	Curves and Splits	Courbes et divisions
 	Sew underlay	Broder la sous-couche
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Contour satin
 	Satin Fill	Fond satin
 	Thread color: click for swatches, Shift-click for the color mixer	Couleur du fil : cliquez pour le nuancier, Maj+clic pour le mélangeur de couleurs
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Rails satin
 	Convert to Satin Rails	Convertir en rails satin
 	Convert to Satin Rails (Centerline)	Convertir en rails satin (ligne centrale)
@@ -5128,3 +5128,8 @@ theme	Appearance	Apparence
 	Sew as Satin Fill	Broder en fond satin
 	Keep New Objects with Their Color	Nouveaux objets avec leur couleur
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Un remplissage aussi fin se brode en quelques rangs irréguliers. Brodez-le plutôt en fond satin.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Point de départ
+	End Point	Point d’arrivée
+	Pick on Page	Choisir sur la page
+	Sew Points	Points de couture

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Put Google Fonts families into Roidery's own Fonts folder, where its font scan lists them.
+# Put Google Fonts families into Your Embroidery's own Fonts folder, where its font scan lists them.
 #
 #   ./scripts/google-fonts.sh "Roboto Slab" Inter Montserrat
 #   ./scripts/google-fonts.sh --common     # a few everyday families
@@ -7,7 +7,7 @@
 # The files come from the google/fonts repository on GitHub (SIL Open Font License, or Apache 2.0
 # for a few old families) and go to the app's Fonts folder next to its settings, never into this
 # repository: no font file is committed here (see AGENTS.md). Then choose
-# Character panel menu ▸ Refresh Font List in Roidery, or restart it.
+# Character panel menu ▸ Refresh Font List in Your Embroidery, or restart it.
 #
 # Fonts installed on the computer are listed already, and need nothing from this script: on Windows
 # the font folders and DirectWrite's collection (which also holds fonts a font service loads), so a
@@ -85,4 +85,4 @@ if [ "$installed" -eq 0 ]; then
   echo "Nothing was added." >&2
   exit 1
 fi
-echo "Added $installed family(ies). In Roidery choose Character panel menu ▸ Refresh Font List."
+echo "Added $installed family(ies). In Your Embroidery choose Character panel menu ▸ Refresh Font List."

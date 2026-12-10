@@ -1,4 +1,4 @@
-//! Roidery: File → Export Mockup… (`file.exportMockup`). Without a garment it opens the Export
+//! Your Embroidery: File → Export Mockup… (`file.exportMockup`). Without a garment it opens the Export
 //! Mockup dialog; with one it picks a file (PNG or JPEG), pictures the design sewn on the garment
 //! with `stitch.mockup` and writes it there (the web downloads it).
 

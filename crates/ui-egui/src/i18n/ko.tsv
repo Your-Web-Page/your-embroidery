@@ -4305,7 +4305,7 @@ lighting	Light	광원
 	Ambient Light	주변광
 	Light behind the object	개체 뒤의 조명
 
-# Roidery
+# Your Embroidery
 	Stitch View	스티치 보기
 	Realistic View	실사 보기
 	Vector View	벡터 보기
@@ -4364,19 +4364,19 @@ lighting	Light	광원
 	Software Update	소프트웨어 업데이트
 	Check for updates automatically	자동으로 업데이트 확인
 	The browser version is always up to date.	브라우저 버전은 항상 최신 상태입니다.
-	Updates aren't set up for this copy of Roidery.	이 Roidery 사본에는 업데이트가 설정되어 있지 않습니다.
+	Updates aren't set up for this copy of Your Embroidery.	이 Your Embroidery 사본에는 업데이트가 설정되어 있지 않습니다.
 	Checking for updates…	업데이트 확인 중…
-	Roidery {version} is up to date.	Roidery {version}은(는) 최신 버전입니다.
+	Your Embroidery {version} is up to date.	Your Embroidery {version}은(는) 최신 버전입니다.
 	Couldn't check for updates.	업데이트를 확인할 수 없습니다.
-	Roidery {version} is available	Roidery {version}을(를) 사용할 수 있습니다
+	Your Embroidery {version} is available	Your Embroidery {version}을(를) 사용할 수 있습니다
 	You have {version}.	현재 버전은 {version}입니다.
 	Download and Install	다운로드 및 설치
 	There's no installer for this computer in this release.	이 릴리스에는 이 컴퓨터용 설치 프로그램이 없습니다.
-	Downloading Roidery {version}…	Roidery {version} 다운로드 중…
-	Roidery {version} is ready to install.	Roidery {version}을(를) 설치할 준비가 되었습니다.
-	Roidery quits and the installer opens. Save your work first.	Roidery가 종료되고 설치 프로그램이 열립니다. 먼저 작업을 저장하세요.
-	The disk image opens: drag Roidery to Applications.	디스크 이미지가 열립니다. Roidery를 응용 프로그램 폴더로 드래그하세요.
-	Roidery is replaced; open it again to use the new version.	Roidery가 교체됩니다. 새 버전을 사용하려면 다시 여세요.
+	Downloading Your Embroidery {version}…	Your Embroidery {version} 다운로드 중…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version}을(를) 설치할 준비가 되었습니다.
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery가 종료되고 설치 프로그램이 열립니다. 먼저 작업을 저장하세요.
+	The disk image opens: drag Your Embroidery to Applications.	디스크 이미지가 열립니다. Your Embroidery를 응용 프로그램 폴더로 드래그하세요.
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery가 교체됩니다. 새 버전을 사용하려면 다시 여세요.
 	The download opens in its folder.	다운로드한 파일이 있는 폴더가 열립니다.
 	Install	설치
 	Satin Blocks Tool	새틴 블록 도구
@@ -4501,7 +4501,7 @@ lighting	Light	광원
 	Add Lettering…	레터링 추가…
 	Lettering Fonts	레터링 글꼴
 	Add Ink/Stitch fonts of your own to {folder}	직접 준비한 Ink/Stitch 글꼴을 {folder}에 추가하세요
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	이 컴퓨터에 설치된 모든 글꼴입니다. Roidery는 각 글자의 윤곽을 스티치로 채우므로 크고 굵은 글자에 가장 적합합니다.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	이 컴퓨터에 설치된 모든 글꼴입니다. Your Embroidery는 각 글자의 윤곽을 스티치로 채우므로 크고 굵은 글자에 가장 적합합니다.
 	Built-in	기본 제공
 	Built-in satin font	기본 제공 새틴 글꼴
 	Change Lettering Font	레터링 글꼴 변경
@@ -4587,11 +4587,11 @@ lighting	Light	광원
 @msg	the sequence changed while moving	이동하는 동안 순서가 바뀌었습니다
 @msg	the sequence changed while sorting	정렬하는 동안 순서가 바뀌었습니다
 @msg	the {_1} file has no stitches	{_1} 파일에 스티치가 없습니다
-@msg	this copy of Roidery can't install updates	이 Roidery 사본은 업데이트를 설치할 수 없습니다
+@msg	this copy of Your Embroidery can't install updates	이 Your Embroidery 사본은 업데이트를 설치할 수 없습니다
 @msg	unknown view `{v}`: vector, stitches or realistic	알 수 없는 보기 `{v}`: vector, stitches 또는 realistic
 @msg	{k} must be a number	{k}은(는) 숫자여야 합니다
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	이미지를 3색으로 따라 그려 타타미 채우기로 수놓기
 	2 Color	2색
 	3 Color	3색
@@ -4599,24 +4599,24 @@ lighting	Light	광원
 	Detailed	상세
 	Images don't sew: trace them into stitches.	이미지는 수놓을 수 없습니다. 따라 그려 스티치로 만드세요.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	이미지를 타타미 채우기로 따라 그렸습니다 (모양: {paths}, 색: {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	About Roidery	Roidery 정보
-	Applies the next time Roidery starts.	다음에 Roidery를 시작할 때 적용됩니다.
-	Quit Roidery	Roidery 종료
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery가 지난번에 정상적으로 종료되지 않았습니다. 다음 문서에 저장되지 않은 변경 사항이 있었습니다:
-	Roidery Help…	Roidery 도움말…
-	Welcome to Roidery	Roidery에 오신 것을 환영합니다
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	About Your Embroidery	Your Embroidery 정보
+	Applies the next time Your Embroidery starts.	다음에 Your Embroidery를 시작할 때 적용됩니다.
+	Quit Your Embroidery	Your Embroidery 종료
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery가 지난번에 정상적으로 종료되지 않았습니다. 다음 문서에 저장되지 않은 변경 사항이 있었습니다:
+	Your Embroidery Help…	Your Embroidery 도움말…
+	Welcome to Your Embroidery	Your Embroidery에 오신 것을 환영합니다
 	Version {version} — open-source embroidery digitizing in pure Rust.	버전 {version} — 순수 Rust로 만든 오픈 소스 자수 디지타이징.
 	Pink	분홍
-	Hide Roidery	Roidery 숨기기
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 Roidery가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
-	Roidery copies the fonts to {folder}.	Roidery가 글꼴을 {folder}에 복사합니다.
-	Roidery read this script without running it.	Roidery가 이 스크립트를 실행하지 않고 읽었습니다.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Your Embroidery 숨기기
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 Your Embroidery가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery가 글꼴을 {folder}에 복사합니다.
+	Your Embroidery read this script without running it.	Your Embroidery가 이 스크립트를 실행하지 않고 읽었습니다.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	일부가 자수틀 밖에 있음
 	{d} mm outside the hoop	자수틀 밖으로 {d} mm
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	디자인 검사
 	Errors	오류
 	No problems found. The design is ready to sew.	문제가 없습니다. 디자인을 수놓을 준비가 되었습니다.
@@ -4636,26 +4636,26 @@ lighting	Light	광원
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	이렇게 좁은 새틴은 실이 엉켜 매듭이 됩니다. 러닝 스티치로 수놓으세요.
 	This is too small to sew cleanly. Make it bigger, or delete it.	너무 작아서 깔끔하게 수놓을 수 없습니다. 크게 만들거나 삭제하세요.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	짧은 땀
 	Short stitch distance	짧은 땀 거리
 	Split satin over	새틴 분할 기준
 	Split Satin	새틴 분할
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	이렇게 긴 새틴 땀은 느슨해져 걸립니다. 새틴 분할로 더 짧은 땀으로 나누거나 타타미 칠로 수놓으세요.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	테스트 견본
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	땀 설정
 	Compensation	보정
 	Curves and Splits	곡선과 분할
 	Sew underlay	언더레이 수놓기
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	새틴 선
 	Satin Fill	새틴 칠
 	Thread color: click for swatches, Shift-click for the color mixer	실 색상: 클릭하면 견본, Shift-클릭하면 색상 혼합기
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	새틴 레일
 	Convert to Satin Rails	새틴 레일로 변환
 	Convert to Satin Rails (Centerline)	새틴 레일로 변환(중심선)
@@ -4664,3 +4664,8 @@ lighting	Light	광원
 	Sew as Satin Fill	새틴 채우기로 수놓기
 	Keep New Objects with Their Color	새 개체를 같은 색상과 함께
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	이렇게 얇은 채우기는 들쭉날쭉한 몇 줄로 수놓아집니다. 대신 새틴 채우기로 수놓으세요.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	시작점
+	End Point	끝점
+	Pick on Page	페이지에서 선택
+	Sew Points	바느질 지점

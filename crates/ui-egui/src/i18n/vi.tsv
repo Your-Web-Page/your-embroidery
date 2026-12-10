@@ -4323,7 +4323,7 @@ theme	Appearance	Giao diện
 	Ambient Light	Ánh sáng môi trường
 	Light behind the object	Ánh sáng phía sau đối tượng
 
-# Roidery
+# Your Embroidery
 	Stitch View	Chế độ xem mũi thêu
 	Realistic View	Chế độ xem chân thực
 	Vector View	Chế độ xem vector
@@ -4382,19 +4382,19 @@ theme	Appearance	Giao diện
 	Software Update	Cập nhật phần mềm
 	Check for updates automatically	Tự động kiểm tra cập nhật
 	The browser version is always up to date.	Phiên bản trình duyệt luôn được cập nhật mới nhất.
-	Updates aren't set up for this copy of Roidery.	Bản Roidery này chưa được thiết lập để cập nhật.
+	Updates aren't set up for this copy of Your Embroidery.	Bản Your Embroidery này chưa được thiết lập để cập nhật.
 	Checking for updates…	Đang kiểm tra cập nhật…
-	Roidery {version} is up to date.	Roidery {version} là bản mới nhất.
+	Your Embroidery {version} is up to date.	Your Embroidery {version} là bản mới nhất.
 	Couldn't check for updates.	Không thể kiểm tra cập nhật.
-	Roidery {version} is available	Đã có Roidery {version}
+	Your Embroidery {version} is available	Đã có Your Embroidery {version}
 	You have {version}.	Bạn đang dùng bản {version}.
 	Download and Install	Tải về và cài đặt
 	There's no installer for this computer in this release.	Bản phát hành này không có trình cài đặt cho máy tính này.
-	Downloading Roidery {version}…	Đang tải Roidery {version}…
-	Roidery {version} is ready to install.	Roidery {version} đã sẵn sàng để cài đặt.
-	Roidery quits and the installer opens. Save your work first.	Roidery sẽ thoát và trình cài đặt sẽ mở. Hãy lưu công việc trước.
-	The disk image opens: drag Roidery to Applications.	Ảnh đĩa sẽ mở: hãy kéo Roidery vào Applications.
-	Roidery is replaced; open it again to use the new version.	Roidery đã được thay thế; hãy mở lại để dùng phiên bản mới.
+	Downloading Your Embroidery {version}…	Đang tải Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} đã sẵn sàng để cài đặt.
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery sẽ thoát và trình cài đặt sẽ mở. Hãy lưu công việc trước.
+	The disk image opens: drag Your Embroidery to Applications.	Ảnh đĩa sẽ mở: hãy kéo Your Embroidery vào Applications.
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery đã được thay thế; hãy mở lại để dùng phiên bản mới.
 	The download opens in its folder.	Tệp tải về sẽ hiện trong thư mục chứa nó.
 	Install	Cài đặt
 	Satin Blocks Tool	Công cụ Khối satin
@@ -4519,7 +4519,7 @@ theme	Appearance	Giao diện
 	Add Lettering…	Thêm chữ thêu…
 	Lettering Fonts	Phông chữ thêu
 	Add Ink/Stitch fonts of your own to {folder}	Thêm phông Ink/Stitch của riêng bạn vào {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Bất kỳ phông chữ nào đã cài trên máy tính này. Roidery tô đường viền mỗi chữ bằng mũi thêu, phù hợp nhất với chữ lớn, đậm.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Bất kỳ phông chữ nào đã cài trên máy tính này. Your Embroidery tô đường viền mỗi chữ bằng mũi thêu, phù hợp nhất với chữ lớn, đậm.
 	Built-in	Có sẵn
 	Built-in satin font	Phông satin có sẵn
 	Change Lettering Font	Đổi phông chữ thêu
@@ -4605,11 +4605,11 @@ theme	Appearance	Giao diện
 @msg	the sequence changed while moving	thứ tự thêu đã thay đổi trong khi di chuyển
 @msg	the sequence changed while sorting	thứ tự thêu đã thay đổi trong khi sắp xếp
 @msg	the {_1} file has no stitches	tệp {_1} không có mũi thêu nào
-@msg	this copy of Roidery can't install updates	bản Roidery này không thể cài đặt bản cập nhật
+@msg	this copy of Your Embroidery can't install updates	bản Your Embroidery này không thể cài đặt bản cập nhật
 @msg	unknown view `{v}`: vector, stitches or realistic	chế độ xem không xác định `{v}`: vector, stitches hoặc realistic
 @msg	{k} must be a number	{k} phải là một số
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	Đồ hình ảnh thành 3 màu, thêu bằng nền tatami
 	2 Color	2 màu
 	3 Color	3 màu
@@ -4617,24 +4617,24 @@ theme	Appearance	Giao diện
 	Detailed	Chi tiết
 	Images don't sew: trace them into stitches.	Hình ảnh không thêu được: hãy đồ chúng thành mũi thêu.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	Đã đồ hình ảnh thành vùng tô tatami (hình: {paths}, màu: {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	About Roidery	Giới thiệu Roidery
-	Applies the next time Roidery starts.	Áp dụng vào lần tiếp theo Roidery khởi động.
-	Quit Roidery	Thoát Roidery
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery không thoát bình thường lần trước. Các tài liệu này có thay đổi chưa lưu:
-	Roidery Help…	Trợ giúp Roidery…
-	Welcome to Roidery	Chào mừng đến với Roidery
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	About Your Embroidery	Giới thiệu Your Embroidery
+	Applies the next time Your Embroidery starts.	Áp dụng vào lần tiếp theo Your Embroidery khởi động.
+	Quit Your Embroidery	Thoát Your Embroidery
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery không thoát bình thường lần trước. Các tài liệu này có thay đổi chưa lưu:
+	Your Embroidery Help…	Trợ giúp Your Embroidery…
+	Welcome to Your Embroidery	Chào mừng đến với Your Embroidery
 	Version {version} — open-source embroidery digitizing in pure Rust.	Phiên bản {version} — số hóa thêu mã nguồn mở viết hoàn toàn bằng Rust.
 	Pink	Hồng
-	Hide Roidery	Ẩn Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Khi mở, những phần Roidery chưa đọc được ({what}) đã bị bỏ qua, nên thay thế sẽ mất chúng vĩnh viễn. Hãy lưu với tên khác để giữ lại.
-	Roidery copies the fonts to {folder}.	Roidery sao chép phông chữ vào {folder}.
-	Roidery read this script without running it.	Roidery đã đọc script này mà không chạy nó.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Ẩn Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Khi mở, những phần Your Embroidery chưa đọc được ({what}) đã bị bỏ qua, nên thay thế sẽ mất chúng vĩnh viễn. Hãy lưu với tên khác để giữ lại.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery sao chép phông chữ vào {folder}.
+	Your Embroidery read this script without running it.	Your Embroidery đã đọc script này mà không chạy nó.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	Một phần nằm ngoài khung thêu
 	{d} mm outside the hoop	Ra ngoài khung thêu {d} mm
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Kiểm tra mẫu thêu
 	Errors	Lỗi
 	No problems found. The design is ready to sew.	Không có vấn đề nào. Mẫu thêu đã sẵn sàng để thêu.
@@ -4654,26 +4654,26 @@ theme	Appearance	Giao diện
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Satin hẹp như vậy sẽ rối thành nút. Hãy thêu bằng mũi chạy.
 	This is too small to sew cleanly. Make it bigger, or delete it.	Quá nhỏ để thêu gọn. Hãy làm to hơn hoặc xóa đi.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Mũi ngắn
 	Short stitch distance	Khoảng cách mũi ngắn
 	Split satin over	Chia satin khi dài hơn
 	Split Satin	Chia satin
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Mũi satin dài như vậy sẽ lỏng và dễ vướng. Chia satin sẽ tách chúng thành các mũi ngắn hơn, hoặc hãy thêu nó dạng tô tatami.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Mẫu thử
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Mũi thêu
 	Compensation	Bù trừ
 	Curves and Splits	Đường cong và chia
 	Sew underlay	Thêu mũi lót
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Nét satin
 	Satin Fill	Tô satin
 	Thread color: click for swatches, Shift-click for the color mixer	Màu chỉ: bấm để xem mẫu màu, Shift-bấm để trộn màu
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Ray satin
 	Convert to Satin Rails	Chuyển thành ray satin
 	Convert to Satin Rails (Centerline)	Chuyển thành ray satin (đường tâm)
@@ -4682,3 +4682,8 @@ theme	Appearance	Giao diện
 	Sew as Satin Fill	Thêu dạng tô satin
 	Keep New Objects with Their Color	Đối tượng mới theo màu của nó
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Vùng tô mảnh như vậy sẽ thêu thành vài hàng lởm chởm. Hãy thêu nó dạng tô satin.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Điểm bắt đầu
+	End Point	Điểm kết thúc
+	Pick on Page	Chọn trên trang
+	Sew Points	Điểm may

@@ -1,7 +1,7 @@
-# Hosting Roidery for the web
+# Hosting Your Embroidery for the web
 
-`roidery-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
-static site in `roidery-web-<version>/`:
+`your-embroidery-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
+static site in `your-embroidery-web-<version>/`:
 
 | File | What it is |
 |---|---|
@@ -16,7 +16,7 @@ There is no server-side code. Upload the folder's contents anywhere that serves 
 
 All URLs in `index.html` are relative (`public_url = "./"` in `apps/vectorcraft-web/Trunk.toml`),
 so the site works at a domain root (`https://example.com/`), under a prefix
-(`https://example.com/tools/roidery/`) and from a CDN bucket. The asset names carry a content
+(`https://example.com/tools/your-embroidery/`) and from a CDN bucket. The asset names carry a content
 hash, so they can be cached forever. Only `index.html` needs revalidation.
 
 ## Required server settings
@@ -31,7 +31,7 @@ hash, so they can be cached forever. Only `index.html` needs revalidation.
   `.js` files, and `no-cache` on `index.html`.
 - **HTTPS:** WebGPU (and the clipboard) only work in a secure context, which means `https://`
   or `http://localhost`. Over plain HTTP elsewhere, the app falls back to WebGL2.
-- **No special isolation headers:** Roidery doesn't use `SharedArrayBuffer`, so it doesn't
+- **No special isolation headers:** Your Embroidery doesn't use `SharedArrayBuffer`, so it doesn't
   need `Cross-Origin-Opener-Policy` or `Cross-Origin-Embedder-Policy`. If your site already sends
   COEP `require-corp`, also send `Cross-Origin-Resource-Policy: same-origin` (or `cross-origin`
   when the files live on a CDN) on the app's files.
@@ -39,7 +39,7 @@ hash, so they can be cached forever. Only `index.html` needs revalidation.
 nginx example:
 
 ```nginx
-location /roidery/ {
+location /your-embroidery/ {
     types { application/wasm wasm; text/javascript js; text/html html; }
     gzip on;
     gzip_types application/wasm text/javascript text/html;
@@ -49,6 +49,29 @@ location /roidery/ {
 ```
 
 Local test: `python3 -m http.server 8765` inside the folder, then open http://localhost:8765/.
+
+## Docker
+
+`packaging/web/Dockerfile` puts the site in an nginx image that listens on port 8080. It builds
+the wasm site inside the image, so a fresh clone needs no build step:
+
+```sh
+docker build -f packaging/web/Dockerfile -t your-embroidery-web .
+docker run --rm -p 8080:8080 your-embroidery-web   # http://localhost:8080/
+```
+
+When `dist/web/index.html` already exists, `--target prebuilt` skips the Rust build and only
+packages those files. CI does this with its own web build.
+
+Every push to `main` builds the image in CI and pushes it to the GitHub Container Registry:
+
+```sh
+docker run --rm -p 8080:8080 ghcr.io/your-web-page/your-embroidery-web:latest
+```
+
+The tags are `latest`, the release tag (`v<version>` or `v<version>-build.<n>`) and `sha-<commit>`.
+`packaging/web/nginx.conf` holds the rules from this page (wasm MIME type, compression, caching),
+so the container needs no other setup. The CI web package includes the packaged embroidery fonts.
 
 ## Fonts folder
 
@@ -67,8 +90,8 @@ the other families load in the background and appear in the font menus as they a
 
 ```html
 <iframe
-  src="https://example.com/roidery/"
-  title="Roidery embroidery digitizing"
+  src="https://example.com/your-embroidery/"
+  title="Your Embroidery digitizing"
   style="width: 100%; height: 720px; border: 0;"
   allow="fullscreen; clipboard-read; clipboard-write"
   allowfullscreen>
@@ -88,7 +111,7 @@ the other families load in the background and appear in the font menus as they a
 
 ## Renderer selection and fallback flags
 
-Roidery renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
+Your Embroidery renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
 **WebGL2** on its own. URL query flags override this, and they work on the iframe `src` too:
 
 | Flag | Effect |
@@ -97,6 +120,6 @@ Roidery renders with wgpu. It uses **WebGPU** when the browser has it and falls 
 | `?webgl` | Force the WebGL2 backend (useful when a WebGPU driver misbehaves) |
 | `?cpu` | Force the CPU canvas path (slowest, most compatible) |
 
-For example: `<iframe src="https://example.com/roidery/?webgl" ...>`.
+For example: `<iframe src="https://example.com/your-embroidery/?webgl" ...>`.
 
 A browser with neither WebGPU nor WebGL2 gets a message in place of the app.

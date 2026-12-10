@@ -11,7 +11,7 @@
 //! from one rung's angle to the next, which is what lets a user steer satins on curves and in
 //! lettering.
 //!
-//! Roidery: Satin Blocks rails can curve between rungs ([`blocks_curved`]). Both rails of a
+//! Your Embroidery: Satin Blocks rails can curve between rungs ([`blocks_curved`]). Both rails of a
 //! curved block are walked together, paired by the fraction of each rail's length, into rungs
 //! about [`SUB_STEP`] mm apart, so the stitches fan round the bend instead of cutting its chord.
 

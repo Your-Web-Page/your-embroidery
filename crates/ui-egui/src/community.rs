@@ -1,6 +1,6 @@
-//! Project links (About). Roidery: VectorCraft's Discord button and ArtCraft links are gone (its
+//! Project links (About). Your Embroidery: VectorCraft's Discord button and ArtCraft links are gone (its
 //! brand licence keeps the ArtCraft name out of forks); the link left is the VectorCraft
-//! repository Roidery is based on. Icons are Lucide's (ISC).
+//! repository Your Embroidery is based on. Icons are Lucide's (ISC).
 
 use egui::Ui;
 

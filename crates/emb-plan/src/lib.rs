@@ -1,4 +1,4 @@
-//! Roidery stitch plan: turns the objects' stitches, in sewing order, into a machine [`Design`].
+//! Your Embroidery stitch plan: turns the objects' stitches, in sewing order, into a machine [`Design`].
 //!
 //! The plan decides everything between and around the objects' own stitches:
 //! - travel to each object (and each separate part inside one) as a jump, trimmed first when
@@ -18,8 +18,8 @@
 pub mod review;
 
 use kurbo::Point;
-use roidery_formats::{Command, Design, MachineStitch, Thread};
-use roidery_stitch::{Polyline, Stitch, StitchKind};
+use your_embroidery_formats::{Command, Design, MachineStitch, Thread};
+use your_embroidery_stitch::{Polyline, Stitch, StitchKind};
 use serde::{Deserialize, Serialize};
 
 /// Stitch plan settings.
@@ -321,7 +321,7 @@ fn unit(v: kurbo::Vec2) -> Option<kurbo::Vec2> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use roidery_stitch::{Polyline, Shape, StitchSettings, StitchType, generate};
+    use your_embroidery_stitch::{Polyline, Shape, StitchSettings, StitchType, generate};
 
     fn thread(rgb: [u8; 3]) -> Thread {
         Thread { rgb, ..Default::default() }
@@ -360,7 +360,7 @@ mod tests {
         assert_eq!(d.color_changes(), 1);
         assert_eq!(d.threads.len(), 2);
         // Every machine move survives the DST round trip.
-        let back = roidery_formats::Format::Dst.read(&roidery_formats::Format::Dst.write(&d).unwrap()).unwrap();
+        let back = your_embroidery_formats::Format::Dst.read(&your_embroidery_formats::Format::Dst.write(&d).unwrap()).unwrap();
         assert_eq!(back.color_changes(), 1);
         assert_eq!(back.trims(), 1);
     }
@@ -408,7 +408,7 @@ mod tests {
         let st = generate(&Shape::Area(vec![ring(0.0, 0.0, 30.0, 30.0), ring(10.0, 10.0, 20.0, 20.0)]), &StitchSettings::of(StitchType::Tatami));
         let d = plan(&[PlanObject { stitches: st, thread: Thread::default(), ..Default::default() }], &no_center(), "x");
         assert!(d.stitches.iter().filter(|s| s.command == Command::Jump).count() >= 2);
-        assert!(roidery_formats::Format::Dst.write(&d).is_ok());
+        assert!(your_embroidery_formats::Format::Dst.write(&d).is_ok());
     }
 
     #[test]
@@ -456,6 +456,6 @@ mod tests {
     fn empty_input_is_just_the_end() {
         let d = plan(&[], &PlanSettings::default(), "x");
         assert_eq!(d.stitches.len(), 1);
-        assert!(roidery_formats::Format::Dst.write(&d).is_ok());
+        assert!(your_embroidery_formats::Format::Dst.write(&d).is_ok());
     }
 }

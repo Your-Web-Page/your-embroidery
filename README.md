@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/roidery-icon/roidery.svg" width="96" alt="Roidery icon">
+  <img src="assets/your-embroidery-icon/your-embroidery.svg" width="96" alt="Your Embroidery icon">
 </p>
 
-<h1 align="center">Roidery</h1>
+<h1 align="center">Your Embroidery</h1>
 
 <p align="center">
   <b>Embroidery digitizing with an Adobe Illustrator style workflow.</b><br>
@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/roidery-flower.png" alt="A digitized flower in Roidery's realistic view: satin petals, a circular-fill centre and tatami leaves, with the Sequencer listing each object" width="900">
+  <img src="docs/images/your-embroidery-flower.png" alt="A digitized flower in Your Embroidery's realistic view: satin petals, a circular-fill centre and tatami leaves, with the Sequencer listing each object" width="900">
 </p>
 
-Roidery turns artwork into machine embroidery. Draw shapes or open an SVG, give each object a
+Your Embroidery turns artwork into machine embroidery. Draw shapes or open an SVG, give each object a
 stitch type, watch it sew as realistic thread, and export a file your machine reads. The defaults
 are sensible, so a first design takes minutes; every stitch setting is still there when you want
 control.
@@ -23,7 +23,7 @@ It runs on Windows, macOS and Linux, and is built on
 drawing tools are the real thing.
 
 > [!NOTE]
-> Roidery is early software. It sews real designs today, but expect rough edges and test-sew
+> Your Embroidery is early software. It sews real designs today, but expect rough edges and test-sew
 > before running a production job.
 
 ## What it does
@@ -39,7 +39,7 @@ drawing tools are the real thing.
   click
 
 **Lettering**
-- Roidery Sans, an original satin font, plus the digitized community fonts from
+- Your Embroidery Sans, an original satin font, plus the digitized community fonts from
   [Ink/Stitch](https://github.com/inkstitch/inkstitch-fonts) (optional download)
 - Any installed computer font, sewn as fill lettering
 - **Digitize Text** turns letters in any installed font into satin: each glyph is outlined and
@@ -74,11 +74,11 @@ drawing tools are the real thing.
 
 ## Getting started
 
-Roidery is built from source for now. You need [Rust](https://rustup.rs) 1.95 or newer.
+Your Embroidery is built from source for now. You need [Rust](https://rustup.rs) 1.95 or newer.
 
 ```sh
-git clone https://github.com/lork-fork/roidery.git
-cd roidery
+git clone https://github.com/Your-Web-Page/your-embroidery.git
+cd your-embroidery
 cargo run --release -p vectorcraft
 ```
 
@@ -90,7 +90,7 @@ The app opens in the **Embroidery workspace** with hoop sizes on the Home screen
 4. **File › Export Machine File…** and pick your machine's format.
 
 The crates and binaries keep VectorCraft's names (`vectorcraft`, `vectorcraft-cli`) so upstream
-changes merge cleanly; the app itself is called Roidery.
+changes merge cleanly; the app itself is called Your Embroidery.
 
 ### Embroidery font library (optional)
 
@@ -101,8 +101,8 @@ ones whose licences allow redistribution, and puts them beside the built app:
 ./scripts/inkstitch-fonts.sh
 ```
 
-Roidery finds an `embroidery-fonts` folder beside the program, or wherever
-`ROIDERY_EMBROIDERY_FONTS` points; the CI builds carry the folder in their zips. Each font keeps its
+Your Embroidery finds an `embroidery-fonts` folder beside the program, or wherever
+`YOUR_EMBROIDERY_FONTS` points; the CI builds carry the folder in their zips. Each font keeps its
 own licence, and `FONTS.md` in the folder lists the credits.
 
 The web app carries the same library in its site: its font list is a small `web.json`, and a font
@@ -121,7 +121,7 @@ Every menu command can be driven from scripts, the JSON control channel or an MC
 
 ## For developers
 
-[`ROIDERY.md`](ROIDERY.md) maps what Roidery adds to VectorCraft: the `roidery-*` crates
+[`YOUR_EMBROIDERY.md`](YOUR_EMBROIDERY.md) maps what Your Embroidery adds to VectorCraft: the `your-embroidery-*` crates
 (machine formats, stitch generators, stitch planning, mockups, fonts) and the small, contained
 changes in VectorCraft's own crates. [`docs/development.md`](docs/development.md) covers building
 and testing; `cargo xtask ci` runs formatting, clippy, tests and the asset and layering checks.
@@ -132,15 +132,15 @@ copied from commercial software or from GPL/AGPL code (Ink/Stitch's code include
 
 ## License and credits
 
-Roidery is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option,
+Your Embroidery is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option,
 the same terms as VectorCraft.
 
 - **[VectorCraft](https://github.com/storytold/vectorcraft)**, Copyright (c) 2026 ArtCraft Team
-  and the VectorCraft contributors (MIT OR Apache-2.0). Roidery is a fork of it. VectorCraft's
+  and the VectorCraft contributors (MIT OR Apache-2.0). Your Embroidery is a fork of it. VectorCraft's
   ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team and are not part of
-  Roidery.
+  Your Embroidery.
 - **[pyembroidery](https://github.com/EmbroidePy/pyembroidery)** (MIT, Tatarize): the Brother and
-  Janome thread colour tables. Roidery's machine-file code is its own; pyembroidery was used to
+  Janome thread colour tables. Your Embroidery's machine-file code is its own; pyembroidery was used to
   check exported files.
 - **[Ink/Stitch fonts](https://github.com/inkstitch/inkstitch-fonts)**: the optional font library
   is read from Ink/Stitch's published font format, and each font keeps its own licence (OFL,
@@ -152,6 +152,6 @@ Required notices are in [NOTICE](NOTICE), and every bundled asset is listed with
 source and licence in [ASSETS.md](ASSETS.md).
 
 <sub>Brand names of embroidery machines and file formats are trademarks of their owners and are
-used only to say which files and hoops Roidery supports. Adobe and Illustrator are trademarks or
-registered trademarks of Adobe Inc. Roidery is an independent project and is not affiliated with,
+used only to say which files and hoops Your Embroidery supports. Adobe and Illustrator are trademarks or
+registered trademarks of Adobe Inc. Your Embroidery is an independent project and is not affiliated with,
 sponsored by or endorsed by any of them.</sub>

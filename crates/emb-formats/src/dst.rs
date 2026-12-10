@@ -196,7 +196,7 @@ fn header(design: &Design, w: &Writer) -> Result<Vec<u8>, FormatError> {
     let ext = |v: i32| field(v.unsigned_abs() as usize, 5, "units of extent");
     let sign = |v: i32| if v < 0 { '-' } else { '+' };
     let name: String = design.name.chars().map(|c| if c.is_ascii_graphic() || c == ' ' { c } else { '_' }).take(16).collect::<String>();
-    let name = if name.trim().is_empty() { "Roidery".to_string() } else { name };
+    let name = if name.trim().is_empty() { "Your Embroidery".to_string() } else { name };
     let mut h = String::with_capacity(HEADER_LEN);
     h.push_str(&format!("LA:{name:<16}\r"));
     h.push_str(&format!("ST:{st:>7}\r"));

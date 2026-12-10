@@ -1,6 +1,6 @@
 //! Checking a design before it sews: how long it takes, and where the thread piles up.
 
-use roidery_formats::{Command, Design};
+use your_embroidery_formats::{Command, Design};
 use serde::{Deserialize, Serialize};
 
 /// Thread width on the fabric, mm (a 40 wt thread lies about this wide).
@@ -192,7 +192,7 @@ pub fn density(d: &Design, cell: f64) -> DensityMap {
 
 #[cfg(test)]
 mod tests {
-    use roidery_formats::{MachineStitch, Thread};
+    use your_embroidery_formats::{MachineStitch, Thread};
 
     use super::*;
 

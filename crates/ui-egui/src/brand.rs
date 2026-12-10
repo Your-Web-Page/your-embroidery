@@ -1,11 +1,11 @@
-//! The brand mark: Roidery's app icon (an R sewn in satin in a hoop, `assets/roidery-icon/`, see
+//! The brand mark: Your Embroidery's app icon (an R sewn in satin in a hoop, `assets/your-embroidery-icon/`, see
 //! its README). The PNG carries the icon's rounded corners; it is decoded once per context into a
 //! mipmapped texture, so it stays crisp from the 22 pt app-bar mark to the About box.
 
 use egui::{Color32, Context, Id, Rect, TextureHandle, TextureOptions, Ui, pos2};
 
 /// 128 px: sharp at 44 pt on a 2× display, and the mipmaps keep 22 pt clean.
-const ICON_PNG: &[u8] = include_bytes!("../../../assets/roidery-icon/hicolor/128x128/apps/app.roidery.Roidery.png");
+const ICON_PNG: &[u8] = include_bytes!("../../../assets/your-embroidery-icon/hicolor/128x128/apps/app.yourembroidery.YourEmbroidery.png");
 
 /// The icon's pixels (one transparent pixel if it couldn't be decoded, which a test rules out).
 fn decode() -> egui::ColorImage {

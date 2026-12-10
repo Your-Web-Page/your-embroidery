@@ -1,9 +1,9 @@
 [package]
-name = "roidery-formats"
+name = "your-embroidery-formats"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Roidery machine embroidery formats (DST first): a stitch design model, readers and writers"
+description = "Your Embroidery machine embroidery formats (DST first): a stitch design model, readers and writers"
 
 [lints]
 workspace = true

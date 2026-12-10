@@ -6,8 +6,8 @@
 //! The page is drawn as a document in a scratch session and written with `document.export`, so
 //! it comes out as PDF, SVG or an image like any other export.
 
-use roidery_formats::{Command, Design, hoops};
-use roidery_plan::{PlanSettings, review};
+use your_embroidery_formats::{Command, Design, hoops};
+use your_embroidery_plan::{PlanSettings, review};
 use serde_json::{Value, json};
 
 use super::design::DesignSettings;
@@ -146,7 +146,7 @@ pub(super) fn worksheet(s: &mut Session, p: &Value) -> Result<Value> {
     sh.run("file.new", json!({ "width": pw, "height": ph, "title": name, "units": "Millimeters" }))?;
 
     // Title.
-    let title = if name.trim().is_empty() { "Roidery".to_string() } else { name.clone() };
+    let title = if name.trim().is_empty() { "Your Embroidery".to_string() } else { name.clone() };
     sh.text(MARGIN, MARGIN + 18.0, &title, 20.0, INK)?;
     let sub = sh.t("Production Worksheet");
     sh.text(MARGIN, MARGIN + 34.0, &sub, 9.0, MUTED)?;

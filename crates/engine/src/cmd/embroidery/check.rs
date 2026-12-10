@@ -1,4 +1,4 @@
-//! Roidery: Check Design (`stitch.check`). Finds what will sew badly before it is sewn, with
+//! Your Embroidery: Check Design (`stitch.check`). Finds what will sew badly before it is sewn, with
 //! where it is and, when one command fixes it, that command:
 //! - the design past the hoop's edge, or too large for the hoop;
 //! - spots where objects stack and thread piles up (the density map), which break needles and
@@ -11,8 +11,8 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use roidery_formats::Command;
-use roidery_stitch::{Polyline, SatinSettings, StitchKind, StitchType};
+use your_embroidery_formats::Command;
+use your_embroidery_stitch::{Polyline, SatinSettings, StitchKind, StitchType};
 use serde_json::{Value, json};
 use vectorcraft_doc::{Document, NodeId};
 
@@ -283,7 +283,7 @@ pub(crate) fn mean_width(rings: &[Polyline]) -> f64 {
         let n = r.points.len();
         (0..n).filter_map(|i| Some((r.points.get(i)?, r.points.get((i + 1) % n)?))).map(|(a, b)| a.x * b.y - b.x * a.y).sum::<f64>().abs() / 2.0
     };
-    let inside = |p: roidery_stitch::Point, r: &Polyline| {
+    let inside = |p: your_embroidery_stitch::Point, r: &Polyline| {
         let mut c = false;
         for (a, b) in r.points.iter().zip(r.points.iter().cycle().skip(1)) {
             if (a.y > p.y) != (b.y > p.y) && p.x < a.x + (p.y - a.y) / (b.y - a.y) * (b.x - a.x) {
@@ -307,7 +307,7 @@ pub(crate) fn mean_width(rings: &[Polyline]) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use roidery_stitch::Point;
+    use your_embroidery_stitch::Point;
 
     fn rect(x: f64, y: f64, w: f64, h: f64) -> Polyline {
         Polyline::new(vec![Point::new(x, y), Point::new(x + w, y), Point::new(x + w, y + h), Point::new(x, y + h)], true)

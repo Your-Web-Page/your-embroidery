@@ -109,7 +109,7 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                 watch_canvas(&page, &loss, ctx);
                 if let Some(rs) = &cc.wgpu_render_state {
                     log::info!("vectorcraft-web: wgpu backend {:?}", rs.adapter.get_info().backend);
-                    // Roidery: the realistic view draws thread on the GPU.
+                    // Your Embroidery: the realistic view draws thread on the GPU.
                     vectorcraft_ui_egui::thread_gpu::install(rs);
                     let (loss, ctx) = (loss.clone(), ctx.clone());
                     rs.device.set_device_lost_callback(move |reason, msg| loss.report(&ctx, format!("{reason:?}: {msg}")));
@@ -125,7 +125,7 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                     }
                     None => {
                         let mut app = VectorcraftApp::new(Session::new(), services);
-                        // Roidery: the web keeps no preferences, so it always opens on Embroidery.
+                        // Your Embroidery: the web keeps no preferences, so it always opens on Embroidery.
                         vectorcraft_ui_egui::embroidery_workspace::first_run(&mut app);
                         app
                     }
@@ -140,7 +140,7 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                 el.remove();
             }
         }
-        (Err(e), None) => notice(&[&format!("Roidery failed to start: {}", js_err(e)), "A browser with WebGPU or WebGL2 is required."]),
+        (Err(e), None) => notice(&[&format!("Your Embroidery failed to start: {}", js_err(e)), "A browser with WebGPU or WebGL2 is required."]),
         (Err(e), Some(kept)) => {
             log::error!("vectorcraft-web: couldn't restart the graphics: {}", js_err(e));
             give_up(slot.borrow_mut().take(), kept);

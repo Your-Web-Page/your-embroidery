@@ -1,15 +1,15 @@
 [package]
-name = "roidery-fonts"
+name = "your-embroidery-fonts"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Roidery digitized embroidery fonts: reads Ink/Stitch font folders and lays out lettering as satins, fills and runs"
+description = "Your Embroidery digitized embroidery fonts: reads Ink/Stitch font folders and lays out lettering as satins, fills and runs"
 
 [lints]
 workspace = true
 
 [dependencies]
-roidery-stitch = { workspace = true }
+your-embroidery-stitch = { workspace = true }
 kurbo = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

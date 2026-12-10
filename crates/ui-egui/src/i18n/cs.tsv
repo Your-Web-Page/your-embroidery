@@ -31,7 +31,7 @@
 # back to English. Left in English on purpose (`MENU_KEEP_AS_IS` in the tests): the product name,
 # language names, OpenType, the built-in workspace names and the bracketed perspective grid preset
 # names.
-	About Roidery	O aplikaci Roidery
+	About Your Embroidery	O aplikaci Your Embroidery
 	Settings…	Nastavení…
 	Language	Jazyk
 	UI Brightness	Jas rozhraní
@@ -39,7 +39,7 @@
 	Medium Dark	Středně tmavý
 	Medium Light	Středně světlý
 	Light	Světlý
-	Quit Roidery	Ukončit Roidery
+	Quit Your Embroidery	Ukončit Your Embroidery
 	File	Soubor
 	New…	Nový…
 	New from Template…	Nový ze šablony…
@@ -629,7 +629,7 @@
 	Search Commands…	Hledat příkazy…
 	VectorCraft Help…	Nápověda VectorCraft…
 	Auto Color	Automatická barva
-	Roidery Help…	Nápověda Roidery…
+	Your Embroidery Help…	Nápověda Your Embroidery…
 	Automatic	Automaticky
 	Isolate Selected Group	Izolovat vybranou skupinu
 	Exit Isolation Mode	Ukončit izolovaný režim
@@ -4774,7 +4774,7 @@ mark-style	Japanese	Japonské
 	Softness	Měkkost
 	Ambient Light	Okolní světlo
 	Light behind the object	Světlo za objektem
-# Roidery
+# Your Embroidery
 	Stitch View	Zobrazení stehů
 	Realistic View	Realistické zobrazení
 	Vector View	Vektorové zobrazení
@@ -4833,19 +4833,19 @@ mark-style	Japanese	Japonské
 	Software Update	Aktualizace softwaru
 	Check for updates automatically	Automaticky vyhledávat aktualizace
 	The browser version is always up to date.	Verze pro prohlížeč je vždy aktuální.
-	Updates aren't set up for this copy of Roidery.	Tato kopie Roidery nemá nastavené aktualizace.
+	Updates aren't set up for this copy of Your Embroidery.	Tato kopie Your Embroidery nemá nastavené aktualizace.
 	Checking for updates…	Vyhledávání aktualizací…
-	Roidery {version} is up to date.	Roidery {version} je aktuální.
+	Your Embroidery {version} is up to date.	Your Embroidery {version} je aktuální.
 	Couldn't check for updates.	Aktualizace nelze vyhledat.
-	Roidery {version} is available	Je k dispozici Roidery {version}
+	Your Embroidery {version} is available	Je k dispozici Your Embroidery {version}
 	You have {version}.	Máte verzi {version}.
 	Download and Install	Stáhnout a nainstalovat
 	There's no installer for this computer in this release.	Toto vydání nemá instalátor pro tento počítač.
-	Downloading Roidery {version}…	Stahování Roidery {version}…
-	Roidery {version} is ready to install.	Roidery {version} je připraveno k instalaci.
-	Roidery quits and the installer opens. Save your work first.	Roidery se ukončí a otevře se instalátor. Nejdřív si uložte práci.
-	The disk image opens: drag Roidery to Applications.	Otevře se obraz disku: přetáhněte Roidery do Aplikací.
-	Roidery is replaced; open it again to use the new version.	Roidery se nahradí; novou verzi použijete po dalším otevření.
+	Downloading Your Embroidery {version}…	Stahování Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} je připraveno k instalaci.
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery se ukončí a otevře se instalátor. Nejdřív si uložte práci.
+	The disk image opens: drag Your Embroidery to Applications.	Otevře se obraz disku: přetáhněte Your Embroidery do Aplikací.
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery se nahradí; novou verzi použijete po dalším otevření.
 	The download opens in its folder.	Stažený soubor se zobrazí ve své složce.
 	Install	Nainstalovat
 	Satin Blocks Tool	Nástroj Saténové bloky
@@ -4968,7 +4968,7 @@ mark-style	Japanese	Japonské
 	Add Lettering…	Přidat nápis…
 	Lettering Fonts	Písma pro nápisy
 	Add Ink/Stitch fonts of your own to {folder}	Vlastní písma Ink/Stitch přidejte do {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Libovolné písmo nainstalované v tomto počítači. Roidery vyplní obrys každého písmene stehy, což se nejlépe hodí pro velká a tučná písmena.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Libovolné písmo nainstalované v tomto počítači. Your Embroidery vyplní obrys každého písmene stehy, což se nejlépe hodí pro velká a tučná písmena.
 	Built-in	Vestavěné
 	Built-in satin font	Vestavěné saténové písmo
 	Change Lettering Font	Změnit písmo nápisu
@@ -4989,7 +4989,7 @@ mark-style	Japanese	Japonské
 	Type the text to add.	Napište text, který chcete přidat.
 	Yours	Vaše
 	Line spacing	Řádkování
-# Roidery: the embroidery bar and stitch overlays.
+# Your Embroidery: the embroidery bar and stitch overlays.
 	Add this text as lettering in an embroidery font	Přidat tento text jako nápis ve vyšívacím písmu
 	Border	Okraj
 	Center in Hoop	Vycentrovat v rámečku
@@ -5040,7 +5040,7 @@ mark-style	Japanese	Japonské
 	Embroidery Bar	Vyšívací lišta
 	No stitches yet	Zatím žádné stehy
 
-# Roidery: messages.
+# Your Embroidery: messages.
 	Start	Začátek
 @msg	`.{ext}` is not a machine embroidery format	`.{ext}` není formát pro strojové vyšívání
 @msg	`advanced` must be true or false	`advanced` musí být true nebo false
@@ -5058,11 +5058,11 @@ mark-style	Japanese	Japonské
 @msg	the sequence changed while moving	pořadí šití se během přesouvání změnilo
 @msg	the sequence changed while sorting	pořadí šití se během řazení změnilo
 @msg	the {_1} file has no stitches	soubor {_1} neobsahuje žádné stehy
-@msg	this copy of Roidery can't install updates	tato kopie Roidery nemůže instalovat aktualizace
+@msg	this copy of Your Embroidery can't install updates	tato kopie Your Embroidery nemůže instalovat aktualizace
 @msg	unknown view `{v}`: vector, stitches or realistic	neznámé zobrazení `{v}`: vector, stitches nebo realistic
 @msg	{k} must be a number	{k} musí být číslo
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	Obkreslit obraz ve 3 barvách, šitý jako výplně tatami
 	2 Color	2 barvy
 	3 Color	3 barvy
@@ -5070,20 +5070,20 @@ mark-style	Japanese	Japonské
 	Detailed	Podrobné
 	Images don't sew: trace them into stitches.	Obrazy se nešijí: obkreslete je na stehy.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	Obrázek obkreslen do výplní tatami (tvary: {paths}, barvy: {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	Applies the next time Roidery starts.	Projeví se při příštím spuštění Roideryu.
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery se minule neukončil normálně. Tyto dokumenty měly neuložené změny:
-	Welcome to Roidery	Vítejte ve Roideryu
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	Applies the next time Your Embroidery starts.	Projeví se při příštím spuštění Your Embroideryu.
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery se minule neukončil normálně. Tyto dokumenty měly neuložené změny:
+	Welcome to Your Embroidery	Vítejte ve Your Embroideryu
 	Version {version} — open-source embroidery digitizing in pure Rust.	Verze {version} — open-source digitalizace výšivek v čistém Rustu.
-	Hide Roidery	Skrýt Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Při otevírání bylo vynecháno, co Roidery zatím neumí přečíst ({what}), takže nahrazením se to nenávratně ztratí. Chcete-li to zachovat, uložte dokument pod jiným názvem.
-	Roidery copies the fonts to {folder}.	Roidery zkopíruje písma do {folder}.
-	Roidery read this script without running it.	Roidery tento skript přečetl, aniž by ho spustil.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Skrýt Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Při otevírání bylo vynecháno, co Your Embroidery zatím neumí přečíst ({what}), takže nahrazením se to nenávratně ztratí. Chcete-li to zachovat, uložte dokument pod jiným názvem.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery zkopíruje písma do {folder}.
+	Your Embroidery read this script without running it.	Your Embroidery tento skript přečetl, aniž by ho spustil.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	Částečně mimo rámeček
 	{d} mm outside the hoop	{d} mm mimo rámeček
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Kontrola návrhu
 	Errors	Chyby
 	No problems found. The design is ready to sew.	Žádné problémy. Návrh je připraven k vyšívání.
@@ -5103,26 +5103,26 @@ mark-style	Japanese	Japonské
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Takto úzký satén se smotá do uzlu. Vyšijte ho raději rovným stehem.
 	This is too small to sew cleanly. Make it bigger, or delete it.	Toto je příliš malé na čisté vyšití. Zvětšete to, nebo to smažte.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Krátké stehy
 	Short stitch distance	Vzdálenost krátkých stehů
 	Split satin over	Dělit satén nad
 	Split Satin	Rozdělit satén
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Takto dlouhé saténové stehy leží volně a zachytávají se. Rozdělit satén je rozdělí na kratší stehy, nebo ji vyšijte jako výplň tatami.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Testovací vzorky
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Prošívání
 	Compensation	Kompenzace
 	Curves and Splits	Křivky a dělení
 	Sew underlay	Vyšít podklad
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Saténový tah
 	Satin Fill	Saténová výplň
 	Thread color: click for swatches, Shift-click for the color mixer	Barva nitě: kliknutím otevřete vzorník, Shift+kliknutím míchání barev
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Saténové kolejnice
 	Convert to Satin Rails	Převést na saténové kolejnice
 	Convert to Satin Rails (Centerline)	Převést na saténové kolejnice (středová linie)
@@ -5131,3 +5131,8 @@ mark-style	Japanese	Japonské
 	Sew as Satin Fill	Šít jako saténovou výplň
 	Keep New Objects with Their Color	Nové objekty k jejich barvě
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Takto tenká výplň se ušije jako pár roztřepených řad. Ušijte ji raději jako saténovou výplň.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Počáteční bod
+	End Point	Koncový bod
+	Pick on Page	Vybrat na stránce
+	Sew Points	Šicí body

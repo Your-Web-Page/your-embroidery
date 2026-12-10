@@ -8,7 +8,7 @@ version = "0.10.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/lork-fork/roidery"
+repository = "https://github.com/Your-Web-Page/your-embroidery"
 
 [workspace.dependencies]
 craft-print = { git = "https://github.com/storytold/craft-libs", rev = "d991bf6792f8ade99c51358bf3c1d902c8cd96b5" }
@@ -36,13 +36,13 @@ vectorcraft-cad = { path = "crates/cad" }
 vectorcraft-eps = { path = "crates/eps" }
 vectorcraft-metafile = { path = "crates/metafile" }
 vectorcraft-plugins = { path = "crates/plugins" }
-# Roidery (embroidery) crates
-roidery-formats = { path = "crates/emb-formats" }
-roidery-stitch = { path = "crates/emb-stitch" }
-roidery-plan = { path = "crates/emb-plan" }
-roidery-mockup = { path = "crates/emb-mockup" }
-roidery-update = { path = "crates/emb-update", default-features = false }
-roidery-fonts = { path = "crates/emb-fonts" }
+# Your Embroidery (embroidery) crates
+your-embroidery-formats = { path = "crates/emb-formats" }
+your-embroidery-stitch = { path = "crates/emb-stitch" }
+your-embroidery-plan = { path = "crates/emb-plan" }
+your-embroidery-mockup = { path = "crates/emb-mockup" }
+your-embroidery-update = { path = "crates/emb-update", default-features = false }
+your-embroidery-fonts = { path = "crates/emb-fonts" }
 # StitchFoundry's embroidery core, vendored (crates/sf-core/VENDORED.md).
 sf-core = { path = "crates/sf-core" }
 vectorcraft-affinity = { path = "crates/affinity" }
@@ -79,7 +79,7 @@ linesweeper = "0.5"
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 roxmltree = "0.21"
 svgtypes = "0.16"
-# Exact medial axis for Convert to Satin (roidery-stitch).
+# Exact medial axis for Convert to Satin (your-embroidery-stitch).
 centerline = { version = "0.14", default-features = false, features = ["glam"] }
 boostvoronoi = "0.12"
 vector-traits = { version = "0.6", default-features = false, features = ["glam"] }

@@ -4337,7 +4337,7 @@ lighting	Light	Свет
 	Ambient Light	Окружающий свет
 	Light behind the object	Свет позади объекта
 
-# Roidery
+# Your Embroidery
 	Stitch View	Вид стежков
 	Realistic View	Реалистичный вид
 	Vector View	Векторный вид
@@ -4396,19 +4396,19 @@ lighting	Light	Свет
 	Software Update	Обновление программы
 	Check for updates automatically	Проверять обновления автоматически
 	The browser version is always up to date.	Версия для браузера всегда актуальна.
-	Updates aren't set up for this copy of Roidery.	Для этой копии Roidery обновления не настроены.
+	Updates aren't set up for this copy of Your Embroidery.	Для этой копии Your Embroidery обновления не настроены.
 	Checking for updates…	Проверка обновлений…
-	Roidery {version} is up to date.	Установлена последняя версия: Roidery {version}.
+	Your Embroidery {version} is up to date.	Установлена последняя версия: Your Embroidery {version}.
 	Couldn't check for updates.	Не удалось проверить обновления.
-	Roidery {version} is available	Доступна версия Roidery {version}
+	Your Embroidery {version} is available	Доступна версия Your Embroidery {version}
 	You have {version}.	У вас версия {version}.
 	Download and Install	Скачать и установить
 	There's no installer for this computer in this release.	В этом выпуске нет установщика для этого компьютера.
-	Downloading Roidery {version}…	Скачивание Roidery {version}…
-	Roidery {version} is ready to install.	Roidery {version} готов к установке.
-	Roidery quits and the installer opens. Save your work first.	Roidery закроется, и откроется установщик. Сначала сохраните работу.
-	The disk image opens: drag Roidery to Applications.	Откроется образ диска: перетащите Roidery в папку «Программы».
-	Roidery is replaced; open it again to use the new version.	Roidery будет заменён; откройте его снова, чтобы использовать новую версию.
+	Downloading Your Embroidery {version}…	Скачивание Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} готов к установке.
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery закроется, и откроется установщик. Сначала сохраните работу.
+	The disk image opens: drag Your Embroidery to Applications.	Откроется образ диска: перетащите Your Embroidery в папку «Программы».
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery будет заменён; откройте его снова, чтобы использовать новую версию.
 	The download opens in its folder.	Загруженный файл откроется в своей папке.
 	Install	Установить
 	Satin Blocks Tool	Инструмент «Блоки глади»
@@ -4533,7 +4533,7 @@ lighting	Light	Свет
 	Add Lettering…	Добавить надпись…
 	Lettering Fonts	Шрифты для надписей
 	Add Ink/Stitch fonts of your own to {folder}	Добавьте свои шрифты Ink/Stitch в {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Любой шрифт, установленный на этом компьютере. Roidery заполняет контур каждой буквы стежками — это лучше всего подходит для крупных жирных букв.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Любой шрифт, установленный на этом компьютере. Your Embroidery заполняет контур каждой буквы стежками — это лучше всего подходит для крупных жирных букв.
 	Built-in	Встроенный
 	Built-in satin font	Встроенный шрифт гладью
 	Change Lettering Font	Изменить шрифт надписи
@@ -4619,11 +4619,11 @@ lighting	Light	Свет
 @msg	the sequence changed while moving	последовательность изменилась во время перемещения
 @msg	the sequence changed while sorting	последовательность изменилась во время сортировки
 @msg	the {_1} file has no stitches	в файле {_1} нет стежков
-@msg	this copy of Roidery can't install updates	эта копия Roidery не может устанавливать обновления
+@msg	this copy of Your Embroidery can't install updates	эта копия Your Embroidery не может устанавливать обновления
 @msg	unknown view `{v}`: vector, stitches or realistic	неизвестный вид `{v}`: vector, stitches или realistic
 @msg	{k} must be a number	значение {k} должно быть числом
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	Трассировать изображение в 3 цвета и вышить заливкой татами
 	2 Color	2 цвета
 	3 Color	3 цвета
@@ -4631,24 +4631,24 @@ lighting	Light	Свет
 	Detailed	Детально
 	Images don't sew: trace them into stitches.	Изображения не вышиваются: трассируйте их в стежки.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	Изображение трассировано в заливки татами (фигур: {paths}, цветов: {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	About Roidery	О программе Roidery
-	Applies the next time Roidery starts.	Применяется при следующем запуске Roidery.
-	Quit Roidery	Выйти из Roidery
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery не завершился нормально в прошлый раз. В этих документах были несохранённые изменения:
-	Roidery Help…	Справка Roidery…
-	Welcome to Roidery	Добро пожаловать в Roidery
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	About Your Embroidery	О программе Your Embroidery
+	Applies the next time Your Embroidery starts.	Применяется при следующем запуске Your Embroidery.
+	Quit Your Embroidery	Выйти из Your Embroidery
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery не завершился нормально в прошлый раз. В этих документах были несохранённые изменения:
+	Your Embroidery Help…	Справка Your Embroidery…
+	Welcome to Your Embroidery	Добро пожаловать в Your Embroidery
 	Version {version} — open-source embroidery digitizing in pure Rust.	Версия {version} — оцифровка вышивки с открытым исходным кодом на чистом Rust.
 	Pink	Розовый
-	Hide Roidery	Скрыть Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При открытии было пропущено то, что Roidery пока не умеет читать ({what}), поэтому замена файла потеряет это навсегда. Чтобы сохранить это, сохраните документ под другим именем.
-	Roidery copies the fonts to {folder}.	Roidery копирует шрифты в {folder}.
-	Roidery read this script without running it.	Roidery прочитал этот сценарий, не запуская его.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Скрыть Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При открытии было пропущено то, что Your Embroidery пока не умеет читать ({what}), поэтому замена файла потеряет это навсегда. Чтобы сохранить это, сохраните документ под другим именем.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery копирует шрифты в {folder}.
+	Your Embroidery read this script without running it.	Your Embroidery прочитал этот сценарий, не запуская его.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	Частично за пределами пялец
 	{d} mm outside the hoop	{d} мм за пределами пялец
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Проверить дизайн
 	Errors	Ошибки
 	No problems found. The design is ready to sew.	Проблем не найдено. Дизайн готов к вышивке.
@@ -4668,26 +4668,26 @@ lighting	Light	Свет
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Такая узкая гладь сбивается в узел. Лучше вышейте её прямым стежком.
 	This is too small to sew cleanly. Make it bigger, or delete it.	Это слишком мало для аккуратной вышивки. Увеличьте или удалите.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Короткие стежки
 	Short stitch distance	Расстояние для коротких стежков
 	Split satin over	Делить гладь длиннее
 	Split Satin	Разделить гладь
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Такие длинные стежки глади лежат свободно и цепляются. «Разделить гладь» разобьёт их на более короткие стежки, или вышейте это заливкой татами.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Пробные образцы
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Стежки
 	Compensation	Компенсация
 	Curves and Splits	Изгибы и деление
 	Sew underlay	Шить подложку
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Гладь по обводке
 	Satin Fill	Гладь-заливка
 	Thread color: click for swatches, Shift-click for the color mixer	Цвет нити: щёлкните для образцов, Shift+щелчок — для смесителя цветов
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Атласные направляющие
 	Convert to Satin Rails	Преобразовать в атласные направляющие
 	Convert to Satin Rails (Centerline)	Преобразовать в атласные направляющие (осевая линия)
@@ -4696,3 +4696,8 @@ lighting	Light	Свет
 	Sew as Satin Fill	Вышивать атласной заливкой
 	Keep New Objects with Their Color	Новые объекты к их цвету
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Такая тонкая заливка вышьется несколькими рваными рядами. Вышейте её лучше атласной заливкой.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Начальная точка
+	End Point	Конечная точка
+	Pick on Page	Указать на странице
+	Sew Points	Точки шитья

@@ -1,4 +1,4 @@
-//! Roidery: the canvas's embroidery views (View → Stitch View, `view.stitches`).
+//! Your Embroidery: the canvas's embroidery views (View → Stitch View, `view.stitches`).
 //!
 //! - **Stitches**: every stitch as a thin line in its thread colour on plain fabric, as a
 //!   digitizer reads a design.
@@ -103,7 +103,7 @@ fn fabric(realistic: bool) -> Color32 {
 /// Thread `c` lit by `light` (1 = its average) plus a white `sheen`, as the realistic view's
 /// shader lights it: the light and sheen show on white and black thread too.
 fn shade(c: [u8; 3], light: f64, sheen: f64) -> Color32 {
-    use roidery_mockup::shade::{base, tone};
+    use your_embroidery_mockup::shade::{base, tone};
     let b = base(c.map(|v| f64::from(v) / 255.0));
     let m = |v: f64| (tone(v * 0.92 * light + sheen) * 255.0).round().clamp(0.0, 255.0) as u8;
     Color32::from_rgb(m(b[0]), m(b[1]), m(b[2]))
@@ -116,6 +116,7 @@ pub fn paint(app: &mut VectorcraftApp, painter: &Painter, xf: &Xf, rect: egui::R
         paint_stitches(app, painter, xf, rect);
     }
     hoop(app, painter, xf, rect);
+    sew_points(app, painter, xf, rect);
     crate::panels::check::paint(app, painter, xf);
 }
 
@@ -239,6 +240,25 @@ fn parse_hex(s: &str) -> Option<[u8; 3]> {
 /// the hoop's frame round the page, the field's edge (a round field's with the page's corners,
 /// which are outside it, shaded), and a red box round each object that sews past the edge, so
 /// what won't sew shows where it is without hiding how it looks.
+/// The machine file's sewing start and end points (`stitch.setPoints`): a green cross where the
+/// needle starts (the machine's origin) and an orange one where the design should end.
+fn sew_points(app: &mut VectorcraftApp, painter: &Painter, xf: &Xf, rect: egui::Rect) {
+    let Some(q) = crate::panels::threads::design(app, painter.ctx()) else { return };
+    for (key, label, color) in [("start", "S", Color32::from_rgb(22, 150, 80)), ("end", "E", Color32::from_rgb(220, 120, 30))] {
+        let p = &q["points"][key];
+        let (Some(x), Some(y)) = (p["x"].as_f64(), p["y"].as_f64()) else { continue };
+        let c = xf.to_screen(Point::new(x, y));
+        if !rect.contains(c) {
+            continue;
+        }
+        let r = 7.0;
+        painter.line_segment([c - vec2(r, 0.0), c + vec2(r, 0.0)], Stroke::new(1.5, color));
+        painter.line_segment([c - vec2(0.0, r), c + vec2(0.0, r)], Stroke::new(1.5, color));
+        painter.circle_stroke(c, 2.5, Stroke::new(1.5, color));
+        painter.text(c + vec2(r + 3.0, 0.0), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(10.0), color);
+    }
+}
+
 fn hoop(app: &mut VectorcraftApp, painter: &Painter, xf: &Xf, rect: egui::Rect) {
     let Some(q) = crate::panels::threads::design(app, painter.ctx()) else { return };
     let (h, f) = (&q["hoop"], &q["field"]);

@@ -32,13 +32,13 @@ commands:
   corpus [--download] [--affinity]
                   show where test corpora live; --download fetches PngSuite into corpus/pngsuite,
                   --affinity the pinned public Affinity documents into corpus/affinity
-  bundle          build dist/Roidery.app (macOS) with assets/roidery-icon/roidery.icns
+  bundle          build dist/Your Embroidery.app (macOS) with assets/your-embroidery-icon/your-embroidery.icns
   ico <out.ico> <png>...
                   pack PNGs into a Windows .ico (used by packaging/icons.sh)
   icns <out.icns> <png>...
-                  pack PNGs into a macOS .icns without iconutil (used by packaging/roidery-icons.sh)
+                  pack PNGs into a macOS .icns without iconutil (used by packaging/your-embroidery-icons.sh)
   update-feed --base-url URL [--notes FILE] [--date D] [--out FILE] FILE...
-                  write Roidery's update feed (roidery-update.json) for a release's installers
+                  write Your Embroidery's update feed (your-embroidery-update.json) for a release's installers
   stats [--exact] count tests and lines per crate (--exact: ask the test harness via `-- --list`)
   web-fonts       copy the craft-fonts faces in crates/text/web-fonts.txt into the web site (the Trunk
                   post_build hook; a no-op without CRAFT_FONTS_DIR)

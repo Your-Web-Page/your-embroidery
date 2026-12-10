@@ -32,7 +32,7 @@ pub const TOOL_GROUPS: &[&[ToolInfo]] = &[
         t("anchorPoint", "Anchor Point Tool", Some("Shift+C"), "tool-anchor"),
     ],
     &[t("curvature", "Curvature Tool", Some("Shift+~"), "tool-curvature")],
-    // Roidery: embroidery tools take the digit keys, as in Ember.
+    // Your Embroidery: embroidery tools take the digit keys, as in Ember.
     &[t("satinBlocks", "Satin Blocks Tool", Some("1"), "tool-satin-blocks")],
     &[t("fillAngle", "Fill Angle Tool", Some("2"), "tool-fill-angle")],
     &[

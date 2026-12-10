@@ -64,9 +64,9 @@ try {
   Invoke-Checked { & (Join-Path $Bin 'vectorcraft-cli.exe') --version }
   $Stage = Join-Path $TargetDir ('windows7-portable-' + [Guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory -Force $Stage | Out-Null
-  # Ship the binaries under Roidery's names.
-  Copy-Item (Join-Path $Bin 'vectorcraft.exe') (Join-Path $Stage 'Roidery.exe')
-  Copy-Item (Join-Path $Bin 'vectorcraft-cli.exe') (Join-Path $Stage 'roidery-cli.exe')
+  # Ship the binaries under Your Embroidery's names.
+  Copy-Item (Join-Path $Bin 'vectorcraft.exe') (Join-Path $Stage 'Your Embroidery.exe')
+  Copy-Item (Join-Path $Bin 'vectorcraft-cli.exe') (Join-Path $Stage 'your-embroidery-cli.exe')
   Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE $Stage
   Copy-Item vendor/windows-link/license-mit (Join-Path $Stage 'LICENSE-windows-link-MIT')
   Copy-Item vendor/windows-link/license-apache-2.0 (Join-Path $Stage 'LICENSE-windows-link-Apache-2.0')
@@ -77,7 +77,7 @@ try {
     }
   }
   New-Item -ItemType Directory -Force dist/release | Out-Null
-  $Zip = Join-Path $Root 'dist/release/roidery-windows7-x64-portable.zip'
+  $Zip = Join-Path $Root 'dist/release/your-embroidery-windows7-x64-portable.zip'
   Compress-Archive -Path (Join-Path $Stage '*') -DestinationPath $Zip -Force
   Remove-Item -Recurse -Force $Stage
   Get-Item $Zip

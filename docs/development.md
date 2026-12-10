@@ -154,7 +154,7 @@ No font file goes into this repository; the app lists the fonts installed on the
   includes fonts a font service loads in place. Every Windows font is listed after the first scan.
 - **macOS:** the system and user font folders and what CoreText has registered; **Linux/BSD:** the
   fontconfig folders.
-- **Roidery's own Fonts folder**, next to the settings (`%APPDATA%\VectorCraft\Fonts`,
+- **Your Embroidery's own Fonts folder**, next to the settings (`%APPDATA%\VectorCraft\Fonts`,
   `~/Library/Application Support/VectorCraft/Fonts`, `~/.config/vectorcraft/Fonts`), which
   Type › Add Fonts (`text.addFontFiles`) and `scripts/google-fonts.sh` fill.
 
@@ -175,8 +175,8 @@ may install.
 Lettering can also use the Ink/Stitch community's digitized embroidery fonts (each letter a set of
 satin, fill and run pieces). They are not files in this repository either: `scripts/inkstitch-fonts.sh`
 fetches [inkstitch/embroidery-fonts](https://github.com/inkstitch/embroidery-fonts) into
-`~/.roidery/inkstitch-fonts`, then runs the packager
-(`cargo run --release -p roidery-fonts --example package_library`) to keep only the fonts whose
+`~/.your-embroidery/inkstitch-fonts`, then runs the packager
+(`cargo run --release -p your-embroidery-fonts --example package_library`) to keep only the fonts whose
 licence allows shipping (SIL OFL, CC-BY, CC-BY-SA, public domain; never non-commercial,
 no-derivatives or GPL) and writes `FONTS.md` with the credits:
 
@@ -186,15 +186,15 @@ no-derivatives or GPL) and writes `FONTS.md` with the credits:
 INKSTITCH_FONTS_DIR=../inkstitch-fonts ./scripts/inkstitch-fonts.sh   # use your own checkout
 ```
 
-It writes `roidery-fonts` beside the checkout (found by a build from source) and copies it to
+It writes `your-embroidery-fonts` beside the checkout (found by a build from source) and copies it to
 `target/release/embroidery-fonts` and `target/debug/embroidery-fonts`, which is where the app looks
-first. Each font keeps its own `LICENSE`; none is covered by Roidery's licence.
+first. Each font keeps its own `LICENSE`; none is covered by Your Embroidery's licence.
 
 The packaging in CI (`.github/workflows/ci.yml`) runs the script in every app job: the desktop zips
 carry `embroidery-fonts` next to the program, and the web site carries it beside the wasm with the
 small `web.json` list. The web app shows that list at once and fetches a font's files the first time
 it is chosen (`apps/vectorcraft-web/src/embroidery_fonts.rs`; the lettering window asks through
-`roidery_fonts::library::request`), so the page does not download 44 MB up front.
+`your_embroidery_fonts::library::request`), so the page does not download 44 MB up front.
 
 ### Arabic fonts and the web build
 

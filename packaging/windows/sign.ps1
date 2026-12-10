@@ -15,7 +15,7 @@
   timestamp server, ...). Optional overrides: WINDOWS_TIMESTAMP_URL, SIGNTOOL (path to signtool.exe).
 
 .EXAMPLE
-  pwsh packaging/windows/sign.ps1 dist/Roidery.exe dist/roidery.msi
+  pwsh packaging/windows/sign.ps1 dist/Your Embroidery.exe dist/your-embroidery.msi
 #>
 param(
   [Parameter(Mandatory = $true, ValueFromRemainingArguments = $true)]
@@ -55,9 +55,9 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-# /d names the product in the UAC prompt. No /du: Roidery has no website yet.
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'Roidery')
-$tmp = Join-Path ([IO.Path]::GetTempPath()) "roidery-sign-$PID"
+# /d names the product in the UAC prompt. No /du: Your Embroidery has no website yet.
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'Your Embroidery')
+$tmp = Join-Path ([IO.Path]::GetTempPath()) "your-embroidery-sign-$PID"
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 
 try {

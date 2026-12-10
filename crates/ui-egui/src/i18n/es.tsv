@@ -87,7 +87,7 @@
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	Un valor menor sigue el trazo de cerca; uno mayor da menos puntos y curvas más suaves.
 	A new preset starting from the selected one	Un preajuste nuevo a partir del seleccionado
 	A saved copy of the selected preset	Una copia guardada del preajuste seleccionado
-	About Roidery	Acerca de Roidery
+	About Your Embroidery	Acerca de Your Embroidery
 	above	arriba
 	Absolute Position	Posición absoluta
 	Accurate	Preciso
@@ -192,7 +192,7 @@
 	Applies when the linked file is relinked or updated.	Se aplica al volver a vincular o actualizar el archivo vinculado.
 	Applies the next time VectorCraft starts.	Se aplica la próxima vez que se inicie VectorCraft.
 	Apply	Aplicar
-	Applies the next time Roidery starts.	Se aplica la próxima vez que se inicie Roidery.
+	Applies the next time Your Embroidery starts.	Se aplica la próxima vez que se inicie Your Embroidery.
 	Apply Brush	Aplicar pincel
 	Apply Character Style	Aplicar estilo de carácter
 	Apply Effect	Aplicar efecto
@@ -2143,7 +2143,7 @@
 	Quarter Space	Cuarto de espacio
 	Quick Actions	Acciones rápidas
 	Quickly start a new file	Empieza rápidamente un archivo nuevo
-	Quit Roidery	Salir de Roidery
+	Quit Your Embroidery	Salir de Your Embroidery
 	Radar Graph Tool	Herramienta Gráfico de radar
 	Radial	Radial
 	Radial Glows	Resplandores radiales
@@ -3190,8 +3190,8 @@
 	Vector Effects	Efectos vectoriales
 	Vector Halftone	Semitono vectorial
 	Vector Halftone…	Semitono vectorial…
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery no se cerró correctamente la última vez. Estos documentos tenían cambios sin guardar:
-	Roidery Help…	Ayuda de Roidery…
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery no se cerró correctamente la última vez. Estos documentos tenían cambios sin guardar:
+	Your Embroidery Help…	Ayuda de Your Embroidery…
 	VectorCraft on GitHub	VectorCraft en GitHub
 	Vectors	Vectores
 	Version {version} — open-source embroidery digitizing in pure Rust.	Versión {version}: digitalización de bordados de código abierto en Rust puro.
@@ -3232,7 +3232,7 @@
 	Web Snap:	Ajuste a web:
 	Weight	Grosor
 	Weight:	Grosor:
-	Welcome to Roidery	Te damos la bienvenida a Roidery
+	Welcome to Your Embroidery	Te damos la bienvenida a Your Embroidery
 	When pasting text	Al pegar texto
 	White	Blanco
 	Widget Position:	Posición del widget:
@@ -4702,7 +4702,7 @@ mark-style	Japanese	Japonesas
 	Softness	Suavidad
 	Ambient Light	Luz ambiental
 	Light behind the object	Luz detrás del objeto
-# Roidery
+# Your Embroidery
 	Stitch View	Vista de puntadas
 	Realistic View	Vista realista
 	Vector View	Vista vectorial
@@ -4761,19 +4761,19 @@ mark-style	Japanese	Japonesas
 	Software Update	Actualización de software
 	Check for updates automatically	Buscar actualizaciones automáticamente
 	The browser version is always up to date.	La versión para navegador siempre está actualizada.
-	Updates aren't set up for this copy of Roidery.	Esta copia de Roidery no tiene configuradas las actualizaciones.
+	Updates aren't set up for this copy of Your Embroidery.	Esta copia de Your Embroidery no tiene configuradas las actualizaciones.
 	Checking for updates…	Buscando actualizaciones…
-	Roidery {version} is up to date.	Roidery {version} está actualizado.
+	Your Embroidery {version} is up to date.	Your Embroidery {version} está actualizado.
 	Couldn't check for updates.	No se pudieron buscar actualizaciones.
-	Roidery {version} is available	Roidery {version} está disponible
+	Your Embroidery {version} is available	Your Embroidery {version} está disponible
 	You have {version}.	Tienes la {version}.
 	Download and Install	Descargar e instalar
 	There's no installer for this computer in this release.	Esta versión no tiene instalador para este equipo.
-	Downloading Roidery {version}…	Descargando Roidery {version}…
-	Roidery {version} is ready to install.	Roidery {version} está listo para instalarse.
-	Roidery quits and the installer opens. Save your work first.	Roidery se cerrará y se abrirá el instalador. Guarda tu trabajo antes.
-	The disk image opens: drag Roidery to Applications.	Se abre la imagen de disco: arrastra Roidery a Aplicaciones.
-	Roidery is replaced; open it again to use the new version.	Roidery se reemplaza; ábrelo de nuevo para usar la versión nueva.
+	Downloading Your Embroidery {version}…	Descargando Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} está listo para instalarse.
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery se cerrará y se abrirá el instalador. Guarda tu trabajo antes.
+	The disk image opens: drag Your Embroidery to Applications.	Se abre la imagen de disco: arrastra Your Embroidery a Aplicaciones.
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery se reemplaza; ábrelo de nuevo para usar la versión nueva.
 	The download opens in its folder.	La descarga se muestra en su carpeta.
 	Install	Instalar
 	Satin Blocks Tool	Herramienta Bloques de satén
@@ -4895,11 +4895,11 @@ mark-style	Japanese	Japonesas
 	Sew Fill First	Coser primero el relleno
 	Sew Stroke First	Coser primero el trazo
 	Sewing Order of Fill and Stroke	Orden de costura del relleno y el trazo
-# Roidery: lettering in embroidery and computer fonts.
+# Your Embroidery: lettering in embroidery and computer fonts.
 	Add Lettering…	Añadir rotulación…
 	Lettering Fonts	Fuentes de rotulación
 	Add Ink/Stitch fonts of your own to {folder}	Añade tus propias fuentes de Ink/Stitch en {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Cualquier fuente instalada en esta computadora. Roidery rellena el contorno de cada letra con puntadas, lo que funciona mejor con letras grandes y gruesas.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Cualquier fuente instalada en esta computadora. Your Embroidery rellena el contorno de cada letra con puntadas, lo que funciona mejor con letras grandes y gruesas.
 	Built-in	Integrada
 	Built-in satin font	Fuente de satén integrada
 	Change Lettering Font	Cambiar fuente de la rotulación
@@ -4920,7 +4920,7 @@ mark-style	Japanese	Japonesas
 	Type the text to add.	Escribe el texto que quieres añadir.
 	Yours	Tuya
 	Line spacing	Interlineado
-# Roidery: the embroidery bar and stitch overlays.
+# Your Embroidery: the embroidery bar and stitch overlays.
 	Add this text as lettering in an embroidery font	Añadir este texto como rotulación en una fuente de bordado
 	Border	Borde
 	Center in Hoop	Centrar en el bastidor
@@ -4971,7 +4971,7 @@ mark-style	Japanese	Japonesas
 	Embroidery Bar	Barra de bordado
 	No stitches yet	Aún no hay puntadas
 
-# Roidery: messages.
+# Your Embroidery: messages.
 @msg	`.{ext}` is not a machine embroidery format	`.{ext}` no es un formato de bordado a máquina
 @msg	`advanced` must be true or false	`advanced` debe ser true o false
 @msg	`{h}` is not a #rrggbb colour	`{h}` no es un color #rrggbb
@@ -4988,11 +4988,11 @@ mark-style	Japanese	Japonesas
 @msg	the sequence changed while moving	la secuencia cambió durante el movimiento
 @msg	the sequence changed while sorting	la secuencia cambió durante la ordenación
 @msg	the {_1} file has no stitches	el archivo {_1} no tiene puntadas
-@msg	this copy of Roidery can't install updates	esta copia de Roidery no puede instalar actualizaciones
+@msg	this copy of Your Embroidery can't install updates	esta copia de Your Embroidery no puede instalar actualizaciones
 @msg	unknown view `{v}`: vector, stitches or realistic	vista desconocida `{v}`: vector, stitches o realistic
 @msg	{k} must be a number	{k} debe ser un número
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	Calcar la imagen en 3 colores, bordada como rellenos tatami
 	2 Color	2 colores
 	3 Color	3 colores
@@ -5000,15 +5000,15 @@ mark-style	Japanese	Japonesas
 	Detailed	Detallado
 	Images don't sew: trace them into stitches.	Las imágenes no se bordan: cálcalas para convertirlas en puntadas.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	Imagen calcada en rellenos de tatami (formas: {paths}, colores: {colors})
-	Hide Roidery	Ocultar Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que Roidery aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdelo con otro nombre para conservarlo.
-	Roidery copies the fonts to {folder}.	Roidery copia las fuentes en {folder}.
-	Roidery read this script without running it.	Roidery leyó este script sin ejecutarlo.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Ocultar Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que Your Embroidery aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdelo con otro nombre para conservarlo.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery copia las fuentes en {folder}.
+	Your Embroidery read this script without running it.	Your Embroidery leyó este script sin ejecutarlo.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	Parcialmente fuera del bastidor
 	{d} mm outside the hoop	{d} mm fuera del bastidor
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Revisar diseño
 	Errors	Errores
 	No problems found. The design is ready to sew.	No se encontraron problemas. El diseño está listo para bordar.
@@ -5028,26 +5028,26 @@ mark-style	Japanese	Japonesas
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Un satén tan estrecho se amontona en un nudo. Bórdelo con puntada recta.
 	This is too small to sew cleanly. Make it bigger, or delete it.	Es demasiado pequeño para bordarse limpiamente. Agrándelo o elimínelo.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Puntadas cortas
 	Short stitch distance	Distancia de puntadas cortas
 	Split satin over	Dividir satén a partir de
 	Split Satin	Dividir satén
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Puntadas de satén tan largas quedan sueltas y se enganchan. Dividir satén las parte en puntadas más cortas, o bórdelo como relleno tatami.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Muestras de prueba
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Puntadas
 	Compensation	Compensación
 	Curves and Splits	Curvas y divisiones
 	Sew underlay	Bordar base
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Trazo de satén
 	Satin Fill	Relleno de satén
 	Thread color: click for swatches, Shift-click for the color mixer	Color del hilo: clic para muestras, Shift+clic para el mezclador de colores
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Rieles de satén
 	Convert to Satin Rails	Convertir en rieles de satén
 	Convert to Satin Rails (Centerline)	Convertir en rieles de satén (línea central)
@@ -5056,3 +5056,8 @@ mark-style	Japanese	Japonesas
 	Sew as Satin Fill	Bordar como relleno satén
 	Keep New Objects with Their Color	Nuevos objetos junto a su color
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Un relleno tan fino se borda en unas pocas filas irregulares. Bórdelo mejor como relleno satén.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Punto inicial
+	End Point	Punto final
+	Pick on Page	Elegir en la página
+	Sew Points	Puntos de costura

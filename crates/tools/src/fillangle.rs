@@ -1,4 +1,4 @@
-//! Roidery: the Fill Angle tool (2).
+//! Your Embroidery: the Fill Angle tool (2).
 //!
 //! Drag across the selected fills to set the direction their rows run: the rows follow the line
 //! you draw, and the stitches update as you drag. Shift keeps the angle to steps of 15°. Escape

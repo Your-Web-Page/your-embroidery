@@ -1,7 +1,7 @@
-//! Roidery: Add Lettering (Type › Add Lettering…, Embroidery › Add Lettering…). Two kinds of
+//! Your Embroidery: Add Lettering (Type › Add Lettering…, Embroidery › Add Lettering…). Two kinds of
 //! font, on two tabs, each saying what it is:
 //!
-//! - **Embroidery Fonts**: fonts digitized for stitching (Roidery Sans and the embroidery font
+//! - **Embroidery Fonts**: fonts digitized for stitching (Your Embroidery Sans and the embroidery font
 //!   library, `stitch.fonts`), each shown with its sample, the stitches it uses and the sizes it
 //!   sews well at. Adds a lettering object (`stitch.createLettering`) that stays editable text.
 //! - **Computer Fonts**: any font installed on the computer, as a text object whose letters are
@@ -242,7 +242,7 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui, d: &mut Dialog) -> bool {
     widgets::dim_label(
         ui,
         if computer {
-            tl!("Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.")
+            tl!("Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.")
         } else {
             tl!("Fonts digitized for stitching, letter by letter. They sew cleanly at the sizes shown and stay editable as text.")
         },
@@ -303,8 +303,8 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui, d: &mut Dialog) -> bool {
     // A font the site carries but has not fetched yet (the web app): ask for it, and say so until
     // it arrives. The desktop app reads folders, so it never asks.
     if let Some(id) = font.filter(|f| f["folder"].is_null()).and_then(|f| f["id"].as_str())
-        && !roidery_fonts::library::is_loaded(id)
-        && roidery_fonts::library::request(id)
+        && !your_embroidery_fonts::library::is_loaded(id)
+        && your_embroidery_fonts::library::request(id)
     {
         let name = font.and_then(|f| f["name"].as_str()).unwrap_or(id);
         widgets::dim_label(ui, &tl!("Downloading {name}…").replace("{name}", name));
@@ -386,8 +386,8 @@ mod tests {
           <g inkscape:label="GlyphLayer-I"><path d="M 0,0 L 0,-37.8 M 8,0 L 8,-37.8" style="fill:none;stroke:#000" inkstitch:satin_column="True"/></g>
           <g inkscape:label="GlyphLayer-O"><path d="M 0,-19 A 15,19 0 1 0 30,-19 A 15,19 0 1 0 0,-19 Z" style="fill:#000"/></g>
         </svg>"##;
-        let info = roidery_fonts::FontInfo { name: "Dialog Test".into(), min_scale: 0.5, max_scale: 2.0, ..Default::default() };
-        roidery_fonts::library::insert(roidery_fonts::Font::from_parts("dialog_test", info, &[SVG.to_string()]).unwrap());
+        let info = your_embroidery_fonts::FontInfo { name: "Dialog Test".into(), min_scale: 0.5, max_scale: 2.0, ..Default::default() };
+        your_embroidery_fonts::library::insert(your_embroidery_fonts::Font::from_parts("dialog_test", info, &[SVG.to_string()]).unwrap());
     }
 
     fn app() -> VectorcraftApp {
@@ -423,7 +423,7 @@ mod tests {
         let mut app = app();
         app.run("type.addLettering", json!({})).unwrap();
         let texts = frame(&mut app);
-        for want in ["Add Lettering", "Embroidery Fonts", "Computer Fonts", "Roidery Sans", "Built-in", "Satin"] {
+        for want in ["Add Lettering", "Embroidery Fonts", "Computer Fonts", "Your Embroidery Sans", "Built-in", "Satin"] {
             assert!(texts.iter().any(|t| t == want), "{want} in {texts:?}");
         }
         assert!(texts.iter().any(|t| t.starts_with("Fonts digitized for stitching")), "{texts:?}");
@@ -488,6 +488,6 @@ mod tests {
         d.fields.insert("font".into(), json!("sans"));
         crate::dialogs::confirm(&mut app).unwrap();
         let info = app.run("stitch.info", json!({"ids": [id]})).unwrap();
-        assert_eq!((info["lettering"][0]["fontName"].clone(), info["objects"][0]["type"].clone()), (json!("Roidery Sans"), json!("satin")));
+        assert_eq!((info["lettering"][0]["fontName"].clone(), info["objects"][0]["type"].clone()), (json!("Your Embroidery Sans"), json!("satin")));
     }
 }

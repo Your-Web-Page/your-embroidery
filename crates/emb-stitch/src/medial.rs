@@ -1,4 +1,4 @@
-//! Roidery: Convert to Satin. Any closed shape becomes satin columns (Satin Blocks rails) whose
+//! Your Embroidery: Convert to Satin. Any closed shape becomes satin columns (Satin Blocks rails) whose
 //! stitches cross the shape square to its spine.
 //!
 //! 1. The shape's medial axis, the points as far from one side as from the other, is drawn into
@@ -66,7 +66,7 @@ pub enum Method {
     /// The exact medial axis (Voronoi, the `centerline` crate), with arms bisected into the
     /// column they leave and rungs sent to the outline's corners and an open end's tip.
     Centerline,
-    /// Roidery's first way, kept to compare: the grid thinned to its skeleton, and rungs only
+    /// Your Embroidery's first way, kept to compare: the grid thinned to its skeleton, and rungs only
     /// where they're cast along the spine.
     Classic,
 }

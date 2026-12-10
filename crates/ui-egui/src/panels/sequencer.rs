@@ -1,4 +1,4 @@
-//! Roidery: the Sequencer, the Embroidery workspace's one list of objects (it stands in for
+//! Your Embroidery: the Sequencer, the Embroidery workspace's one list of objects (it stands in for
 //! Layers there). Objects lists every embroidery object in sewing order, first sewn at the top,
 //! laid out as Layers lays out its rows: the eye and lock, a thumbnail of the object's stitches
 //! in its threads, its name (double-click to rename) and stitch type, and its stitch count. An

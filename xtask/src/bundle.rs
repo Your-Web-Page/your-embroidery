@@ -1,7 +1,7 @@
-//! `cargo xtask bundle`: build the release app and wrap it as `dist/Roidery.app` (macOS), with the
-//! committed app icon `assets/roidery-icon/roidery.icns` (regenerate it with `packaging/roidery-icons.sh`).
+//! `cargo xtask bundle`: build the release app and wrap it as `dist/Your Embroidery.app` (macOS), with the
+//! committed app icon `assets/your-embroidery-icon/your-embroidery.icns` (regenerate it with `packaging/your-embroidery-icons.sh`).
 //! Cargo builds `vectorcraft` and `vectorcraft-cli` (the upstream crate names); the bundle ships them
-//! as `Roidery` and `roidery-cli`.
+//! as `Your Embroidery` and `your-embroidery-cli`.
 
 use std::path::Path;
 use std::process::Command;
@@ -16,16 +16,16 @@ pub fn run(root: &Path) -> Result<(), String> {
         return Err("release build failed".into());
     }
     let target = std::env::var("CARGO_TARGET_DIR").map(std::path::PathBuf::from).unwrap_or_else(|_| root.join("target"));
-    let app = root.join("dist/Roidery.app/Contents");
-    let _ = std::fs::remove_dir_all(root.join("dist/Roidery.app"));
+    let app = root.join("dist/Your Embroidery.app/Contents");
+    let _ = std::fs::remove_dir_all(root.join("dist/Your Embroidery.app"));
     std::fs::create_dir_all(app.join("MacOS")).map_err(|e| e.to_string())?;
     std::fs::create_dir_all(app.join("Resources")).map_err(|e| e.to_string())?;
-    std::fs::copy(target.join("release/vectorcraft"), app.join("MacOS/Roidery")).map_err(|e| format!("copy app: {e}"))?;
-    std::fs::copy(target.join("release/vectorcraft-cli"), app.join("MacOS/roidery-cli")).map_err(|e| format!("copy cli: {e}"))?;
-    std::fs::copy(root.join("assets/roidery-icon/roidery.icns"), app.join("Resources/Roidery.icns")).map_err(|e| format!("copy icon: {e}"))?;
+    std::fs::copy(target.join("release/vectorcraft"), app.join("MacOS/Your Embroidery")).map_err(|e| format!("copy app: {e}"))?;
+    std::fs::copy(target.join("release/vectorcraft-cli"), app.join("MacOS/your-embroidery-cli")).map_err(|e| format!("copy cli: {e}"))?;
+    std::fs::copy(root.join("assets/your-embroidery-icon/your-embroidery.icns"), app.join("Resources/Your Embroidery.icns")).map_err(|e| format!("copy icon: {e}"))?;
     let sha = std::env::var("VECTORCRAFT_BUILD_SHA").unwrap_or_else(|_| "unknown".into());
     std::fs::write(app.join("Info.plist"), info_plist(env!("CARGO_PKG_VERSION"), &sha)).map_err(|e| e.to_string())?;
-    println!("built {}", root.join("dist/Roidery.app").display());
+    println!("built {}", root.join("dist/Your Embroidery.app").display());
     Ok(())
 }
 
@@ -70,8 +70,8 @@ mod tests {
         let read = |p: &str| std::fs::read_to_string(crate::root().join(p)).unwrap();
         let plist = read("packaging/macos/Info.plist.in");
         assert!(plist.contains("<array><string>vectorcraft</string><string>drawcraft</string></array>"), "native format extensions");
-        assert!(read("packaging/linux/app.roidery.Roidery.desktop").contains("Categories=Graphics;2DGraphics;VectorGraphics;"));
-        assert!(read("packaging/linux/app.roidery.Roidery.metainfo.xml.in").contains("<category>VectorGraphics</category>"));
+        assert!(read("packaging/linux/app.yourembroidery.YourEmbroidery.desktop").contains("Categories=Graphics;2DGraphics;VectorGraphics;"));
+        assert!(read("packaging/linux/app.yourembroidery.YourEmbroidery.metainfo.xml.in").contains("<category>VectorGraphics</category>"));
     }
 
     #[test]

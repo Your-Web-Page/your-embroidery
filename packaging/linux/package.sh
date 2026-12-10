@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build and package Roidery for Linux (<arch> is x86_64 or aarch64):
+# Build and package Your Embroidery for Linux (<arch> is x86_64 or aarch64):
 #
-#   $DIST/roidery-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/roidery-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/roidery-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/roidery-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/your-embroidery-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/your-embroidery-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/your-embroidery-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/your-embroidery-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
 #
 # Usage: packaging/linux/package.sh [--skip-build] [--formats "appimage deb rpm tar"]
 #
@@ -15,7 +15,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=app.roidery.Roidery
+APP_ID=app.yourembroidery.YourEmbroidery
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -34,10 +34,10 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export ROIDERY_MAINTAINER="${ROIDERY_MAINTAINER:-Roidery maintainers <maintainers@roidery.invalid>}"
-BASENAME="roidery-$VERSION-linux-$ARCH"
+export YOUR_EMBROIDERY_MAINTAINER="${YOUR_EMBROIDERY_MAINTAINER:-Your Embroidery maintainers <maintainers@your-embroidery.invalid>}"
+BASENAME="your-embroidery-$VERSION-linux-$ARCH"
 
-echo "==> Roidery $VERSION for Linux $ARCH ($FORMATS)"
+echo "==> Your Embroidery $VERSION for Linux $ARCH ($FORMATS)"
 
 if [ "$SKIP_BUILD" = 0 ]; then
   (cd "$ROOT" && cargo build --release --locked -p vectorcraft -p vectorcraft-cli)
@@ -48,26 +48,26 @@ STAGE="$WORK/root"
 rm -rf "$WORK"
 
 # ---- stage an FHS tree (shared by every format) -------------------------------------------------
-# Cargo builds vectorcraft and vectorcraft-cli (the upstream crate names); they ship as roidery and
-# roidery-cli.
-install -Dm755 "$BIN/vectorcraft" "$STAGE/usr/bin/roidery"
-install -Dm755 "$BIN/vectorcraft-cli" "$STAGE/usr/bin/roidery-cli"
-strip "$STAGE/usr/bin/roidery" "$STAGE/usr/bin/roidery-cli" 2>/dev/null || true
+# Cargo builds vectorcraft and vectorcraft-cli (the upstream crate names); they ship as your-embroidery and
+# your-embroidery-cli.
+install -Dm755 "$BIN/vectorcraft" "$STAGE/usr/bin/your-embroidery"
+install -Dm755 "$BIN/vectorcraft-cli" "$STAGE/usr/bin/your-embroidery-cli"
+strip "$STAGE/usr/bin/your-embroidery" "$STAGE/usr/bin/your-embroidery-cli" 2>/dev/null || true
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 install -Dm644 "$HERE/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$VECTORCRAFT_BUILD_DATE/g" \
   "$HERE/$APP_ID.metainfo.xml.in" >"$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
 mkdir -p "$STAGE/usr/share/icons"
-cp -R "$ROOT/assets/roidery-icon/hicolor" "$STAGE/usr/share/icons/"
-mkdir -p "$STAGE/usr/share/doc/roidery"
-copy_docs "$STAGE/usr/share/doc/roidery"
+cp -R "$ROOT/assets/your-embroidery-icon/hicolor" "$STAGE/usr/share/icons/"
+mkdir -p "$STAGE/usr/share/doc/your-embroidery"
+copy_docs "$STAGE/usr/share/doc/your-embroidery"
 
 if command -v desktop-file-validate >/dev/null; then
   desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
 if command -v appstreamcli >/dev/null; then
-  # Roidery has no website yet, so the metainfo has no homepage URL. AppStream 1.0 warns about that
+  # Your Embroidery has no website yet, so the metainfo has no homepage URL. AppStream 1.0 warns about that
   # (a failure); older versions (0.15 on the Ubuntu 22.04 release runner) have neither that check
   # nor --override.
   as_args=()
@@ -99,12 +99,12 @@ fi
 
 # ---- AppImage -----------------------------------------------------------------------------------
 if has appimage; then
-  APPDIR="$WORK/Roidery.AppDir"
+  APPDIR="$WORK/Your Embroidery.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
-  ln -s usr/bin/roidery "$APPDIR/AppRun"
+  ln -s usr/bin/your-embroidery "$APPDIR/AppRun"
   cp "$HERE/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
-  cp "$ROOT/assets/roidery-icon/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
+  cp "$ROOT/assets/your-embroidery-icon/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
   ln -s "$APP_ID.png" "$APPDIR/.DirIcon"
 
   TOOL="${APPIMAGETOOL:-$(command -v appimagetool || true)}"
@@ -122,6 +122,6 @@ if has appimage; then
   echo "wrote $OUT"
 fi
 
-"$STAGE/usr/bin/roidery-cli" --version
+"$STAGE/usr/bin/your-embroidery-cli" --version
 echo "==> done"
 ls -lh "$DIST"

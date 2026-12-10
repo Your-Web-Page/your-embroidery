@@ -592,7 +592,7 @@ impl PartialEq for Extras {
 }
 
 impl Node {
-    /// Roidery: whether this is Satin Rails (stitch type `satinBlocks`, as the one setting or in
+    /// Your Embroidery: whether this is Satin Rails (stitch type `satinBlocks`, as the one setting or in
     /// either part).
     pub fn is_satin_fill(&self) -> bool {
         let Some(v) = self.extras().attrs.as_ref().and_then(|a| a.stitch.as_ref()) else { return false };
@@ -600,7 +600,7 @@ impl Node {
         is(Some(v)) || is(v.get("fill")) || is(v.get("stroke"))
     }
 
-    /// Roidery: the area the fill of Satin Rails covers, between its two rails (the left one, then
+    /// Your Embroidery: the area the fill of Satin Rails covers, between its two rails (the left one, then
     /// the right one backwards, closed), or `None` when it isn't Satin Rails of two open rails.
     pub fn satin_band(&self) -> Option<BezPath> {
         let NodeKind::Path { path, .. } = &self.kind else { return None };
@@ -1650,7 +1650,7 @@ pub struct ObjectAttributes {
     /// The note shown in the Attributes panel.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub note: String,
-    /// Roidery: the object's embroidery stitch settings (`roidery_stitch::StitchSettings` as
+    /// Your Embroidery: the object's embroidery stitch settings (`your_embroidery_stitch::StitchSettings` as
     /// JSON; `None`: stitched by the automatic rule). Kept as JSON so the document model doesn't
     /// depend on the stitch crate.
     #[serde(default, skip_serializing_if = "Option::is_none")]

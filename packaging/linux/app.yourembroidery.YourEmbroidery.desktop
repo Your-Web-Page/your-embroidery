@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Your Embroidery
+GenericName=Embroidery Digitizer
+Comment=Digitize artwork into machine embroidery designs
+Exec=your-embroidery %F
+TryExec=your-embroidery
+Icon=app.yourembroidery.YourEmbroidery
+Terminal=false
+StartupNotify=true
+StartupWMClass=app.yourembroidery.YourEmbroidery
+Categories=Graphics;2DGraphics;VectorGraphics;
+Keywords=embroidery;digitizing;stitch;satin;machine embroidery;dst;pes;vector;svg;
+MimeType=image/svg+xml;application/pdf;

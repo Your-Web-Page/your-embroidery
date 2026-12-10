@@ -1,16 +1,16 @@
-//! Roidery's software updates.
+//! Your Embroidery's software updates.
 //!
 //! A release publishes an update feed next to its installers: a small JSON file naming the
 //! version, what's new, and each download with its SHA-256 and size.
 //!
 //! ```json
 //! {
-//!   "app": "Roidery",
+//!   "app": "Your Embroidery",
 //!   "version": "0.5.0",
 //!   "date": "2026-10-20",
 //!   "notes": "What's new in this version.",
 //!   "downloads": [
-//!     {"platform": "windows-x64", "kind": "msi", "url": "https://…/roidery-0.5.0-windows-x64.msi",
+//!     {"platform": "windows-x64", "kind": "msi", "url": "https://…/your-embroidery-0.5.0-windows-x64.msi",
 //!      "sha256": "…", "size": 31457280}
 //!   ]
 //! }
@@ -50,7 +50,7 @@ impl Download {
         let last = self.url.split(['?', '#']).next().unwrap_or("").rsplit('/').next().unwrap_or("");
         let clean: String = last.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_')).collect();
         let clean = clean.trim_start_matches('.').to_string();
-        if clean.is_empty() { format!("roidery-update.{}", self.kind) } else { clean }
+        if clean.is_empty() { format!("your-embroidery-update.{}", self.kind) } else { clean }
     }
 }
 
@@ -110,9 +110,9 @@ impl Manifest {
         }
         let raw: RawManifest = serde_json::from_slice(bytes).map_err(|e| format!("the update feed can't be read: {e}"))?;
         if let Some(app) = &raw.app
-            && !app.eq_ignore_ascii_case("roidery")
+            && !app.eq_ignore_ascii_case("your-embroidery")
         {
-            return Err(format!("the update feed is for {app}, not Roidery"));
+            return Err(format!("the update feed is for {app}, not Your Embroidery"));
         }
         let mut downloads = Vec::new();
         for d in raw.downloads {
@@ -191,10 +191,10 @@ pub fn verify(bytes: &[u8], sha256: &str) -> Result<(), String> {
     }
 }
 
-/// A release file's platform and kind from its name, `roidery-<version>-<os>-<arch>[-portable].<ext>`
+/// A release file's platform and kind from its name, `your-embroidery-<version>-<os>-<arch>[-portable].<ext>`
 /// (`None` for other files: the CLI archive, the web zip, checksums).
 pub fn describe_file(name: &str) -> Option<(String, String)> {
-    let rest = name.strip_prefix("roidery-")?;
+    let rest = name.strip_prefix("your-embroidery-")?;
     // The version is everything before `-<os>-`.
     let (os, version, after) =
         ["windows", "macos", "linux", "freebsd"].iter().find_map(|os| rest.split_once(&format!("-{os}-")).map(|(v, a)| (*os, v, a)))?;
@@ -223,7 +223,7 @@ pub fn feed_json(version: &str, date: &str, notes: &str, base_url: &str, files: 
     if downloads.is_empty() {
         return Err("no installers among the files".into());
     }
-    Ok(json!({"app": "Roidery", "version": version.trim_start_matches('v'), "date": date, "notes": notes, "downloads": downloads}))
+    Ok(json!({"app": "Your Embroidery", "version": version.trim_start_matches('v'), "date": date, "notes": notes, "downloads": downloads}))
 }
 
 /// Does `no_proxy` (NO_PROXY: comma-separated hosts or domain suffixes, `*` for all) say to reach
@@ -254,7 +254,7 @@ pub fn fetch(url: &str, limit: u64, progress: &mut dyn FnMut(u64, Option<u64>)) 
     let agent = ureq::AgentBuilder::new()
         .timeout_connect(std::time::Duration::from_secs(20))
         .timeout_read(std::time::Duration::from_secs(60))
-        .user_agent(concat!("Roidery/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("Your Embroidery/", env!("CARGO_PKG_VERSION")))
         // HTTPS_PROXY / ALL_PROXY, as offices often need, except for hosts NO_PROXY names.
         .try_proxy_from_env(!no_proxy(url, &std::env::var("NO_PROXY").or_else(|_| std::env::var("no_proxy")).unwrap_or_default()))
         .build();
@@ -291,13 +291,13 @@ mod tests {
     fn feed(version: &str) -> Vec<u8> {
         let sha = "ab".repeat(32);
         serde_json::to_vec(&json!({
-            "app": "Roidery", "version": version, "notes": "Faster fills.",
+            "app": "Your Embroidery", "version": version, "notes": "Faster fills.",
             "downloads": [
-                {"platform": "windows-x64", "kind": "zip", "url": "https://example.com/r/roidery-0.5.0-windows-x64-portable.zip", "sha256": sha, "size": 10},
-                {"platform": "windows-x64", "kind": "msi", "url": "https://example.com/r/roidery-0.5.0-windows-x64.msi", "sha256": sha, "size": 10},
-                {"platform": "macos-universal", "kind": "dmg", "url": "https://example.com/r/roidery-0.5.0-macos-universal.dmg", "sha256": sha, "size": 10},
-                {"platform": "linux-x86_64", "kind": "deb", "url": "https://example.com/r/roidery-0.5.0-linux-x86_64.deb", "sha256": sha, "size": 10},
-                {"platform": "linux-x86_64", "kind": "AppImage", "url": "https://example.com/r/roidery-0.5.0-linux-x86_64.AppImage", "sha256": sha, "size": 10}
+                {"platform": "windows-x64", "kind": "zip", "url": "https://example.com/r/your-embroidery-0.5.0-windows-x64-portable.zip", "sha256": sha, "size": 10},
+                {"platform": "windows-x64", "kind": "msi", "url": "https://example.com/r/your-embroidery-0.5.0-windows-x64.msi", "sha256": sha, "size": 10},
+                {"platform": "macos-universal", "kind": "dmg", "url": "https://example.com/r/your-embroidery-0.5.0-macos-universal.dmg", "sha256": sha, "size": 10},
+                {"platform": "linux-x86_64", "kind": "deb", "url": "https://example.com/r/your-embroidery-0.5.0-linux-x86_64.deb", "sha256": sha, "size": 10},
+                {"platform": "linux-x86_64", "kind": "AppImage", "url": "https://example.com/r/your-embroidery-0.5.0-linux-x86_64.AppImage", "sha256": sha, "size": 10}
             ]
         }))
         .unwrap()
@@ -324,7 +324,7 @@ mod tests {
         assert_eq!(kind("linux", "x86_64", true).as_deref(), Some("AppImage"));
         assert_eq!(kind("linux", "x86_64", false).as_deref(), Some("AppImage"));
         assert_eq!(kind("windows", "aarch64", false), None);
-        assert_eq!(m.pick(&platforms_for("windows", "x86_64"), false).unwrap().file_name(), "roidery-0.5.0-windows-x64.msi");
+        assert_eq!(m.pick(&platforms_for("windows", "x86_64"), false).unwrap().file_name(), "your-embroidery-0.5.0-windows-x64.msi");
     }
 
     #[test]
@@ -343,8 +343,8 @@ mod tests {
     fn file_names_stay_safe() {
         let d = |url: &str| Download { platform: "windows-x64".into(), kind: "msi".into(), url: url.into(), sha256: String::new(), size: 0 };
         assert_eq!(d("https://e.com/a/../..%2fevil.msi?x=1").file_name(), "2fevil.msi");
-        assert_eq!(d("https://e.com/").file_name(), "roidery-update.msi");
-        assert_eq!(d("https://e.com/..").file_name(), "roidery-update.msi");
+        assert_eq!(d("https://e.com/").file_name(), "your-embroidery-update.msi");
+        assert_eq!(d("https://e.com/..").file_name(), "your-embroidery-update.msi");
     }
 
     #[test]
@@ -368,19 +368,19 @@ mod tests {
     #[test]
     fn describes_release_files_and_writes_the_feed() {
         let d = |n: &str| describe_file(n).map(|(p, k)| format!("{p} {k}"));
-        assert_eq!(d("roidery-0.5.0-windows-x64.msi").as_deref(), Some("windows-x64 msi"));
-        assert_eq!(d("roidery-0.5.0-rc.1-windows-arm64-portable.zip").as_deref(), Some("windows-arm64 zip"));
-        assert_eq!(d("roidery-0.5.0-macos-universal.dmg").as_deref(), Some("macos-universal dmg"));
-        assert_eq!(d("roidery-0.5.0-linux-aarch64.AppImage").as_deref(), Some("linux-aarch64 AppImage"));
-        assert_eq!(d("roidery-0.5.0-freebsd-x86_64.tar.gz").as_deref(), Some("freebsd-x86_64 tar.gz"));
-        assert_eq!(d("roidery-web-0.5.0.zip"), None);
-        assert_eq!(d("roidery-cli-0.5.0-macos-universal.zip"), None);
+        assert_eq!(d("your-embroidery-0.5.0-windows-x64.msi").as_deref(), Some("windows-x64 msi"));
+        assert_eq!(d("your-embroidery-0.5.0-rc.1-windows-arm64-portable.zip").as_deref(), Some("windows-arm64 zip"));
+        assert_eq!(d("your-embroidery-0.5.0-macos-universal.dmg").as_deref(), Some("macos-universal dmg"));
+        assert_eq!(d("your-embroidery-0.5.0-linux-aarch64.AppImage").as_deref(), Some("linux-aarch64 AppImage"));
+        assert_eq!(d("your-embroidery-0.5.0-freebsd-x86_64.tar.gz").as_deref(), Some("freebsd-x86_64 tar.gz"));
+        assert_eq!(d("your-embroidery-web-0.5.0.zip"), None);
+        assert_eq!(d("your-embroidery-cli-0.5.0-macos-universal.zip"), None);
         assert_eq!(d("SHA256SUMS"), None);
-        let files = vec![("roidery-0.5.0-windows-x64.msi".to_string(), b"msi".to_vec()), ("notes.txt".to_string(), b"x".to_vec())];
+        let files = vec![("your-embroidery-0.5.0-windows-x64.msi".to_string(), b"msi".to_vec()), ("notes.txt".to_string(), b"x".to_vec())];
         let v = feed_json("v0.5.0", "2026-10-20", "New.", "https://example.com/r/", &files).unwrap();
         let m = Manifest::parse(&serde_json::to_vec(&v).unwrap()).unwrap();
         assert_eq!(m.downloads.len(), 1);
-        assert_eq!(m.downloads[0].url, "https://example.com/r/roidery-0.5.0-windows-x64.msi");
+        assert_eq!(m.downloads[0].url, "https://example.com/r/your-embroidery-0.5.0-windows-x64.msi");
         assert!(verify(b"msi", &m.downloads[0].sha256).is_ok());
         assert!(feed_json("0.5.0", "", "", "https://e.com", &[]).is_err());
     }

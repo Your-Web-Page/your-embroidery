@@ -1,4 +1,4 @@
-//! Roidery mockups: what a design will look like sewn, as a picture to show a customer.
+//! Your Embroidery mockups: what a design will look like sewn, as a picture to show a customer.
 //!
 //! Two steps on an RGBA image (straight alpha, row-major): [`texture`] gives the fabric under
 //! the design its weave (woven, knit, piqué, terry, fleece, denim, twill or leather), and
@@ -108,7 +108,7 @@ impl Texture {
         Texture::Smooth,
     ];
 
-    /// The texture for a fabric id (Roidery's fabric presets use the same ids); unknown: woven.
+    /// The texture for a fabric id (Your Embroidery's fabric presets use the same ids); unknown: woven.
     pub fn from_id(id: &str) -> Self {
         match id {
             "knit" => Texture::Knit,

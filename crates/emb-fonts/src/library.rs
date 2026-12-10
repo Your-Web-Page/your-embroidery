@@ -1,13 +1,13 @@
-//! The embroidery font library: the font folders Roidery finds, read once and kept.
+//! The embroidery font library: the font folders Your Embroidery finds, read once and kept.
 //!
 //! Fonts are folders in Ink/Stitch's layout (`font.json`, `ltr.svg`, either may be gzipped, `LICENSE`,
 //! `preview.png`), found in, first match wins:
 //!
-//! 1. the folders in `ROIDERY_EMBROIDERY_FONTS` (when Roidery runs, else when it was built);
+//! 1. the folders in `YOUR_EMBROIDERY_FONTS` (when Your Embroidery runs, else when it was built);
 //! 2. `embroidery-fonts` beside the program (where the installers put the bundled library),
-//!    or in the macOS bundle's `Resources` or Linux's `share/roidery`;
-//! 3. `roidery-fonts` beside the source checkout (a build from source);
-//! 4. the user's own folder, `embroidery-fonts` in Roidery's preferences folder, where any
+//!    or in the macOS bundle's `Resources` or Linux's `share/your-embroidery`;
+//! 3. `your-embroidery-fonts` beside the source checkout (a build from source);
+//! 4. the user's own folder, `embroidery-fonts` in Your Embroidery's preferences folder, where any
 //!    Ink/Stitch font can be added.
 //!
 //! A library folder may hold `index.json` (written when the library is packaged) with each
@@ -40,14 +40,14 @@ const MAX_FONTS: usize = 2_000;
 /// The user's own font folder (it may not exist yet).
 pub fn user_folder() -> Option<PathBuf> {
     let base = if cfg!(target_os = "macos") {
-        std::env::var_os("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/Roidery"))
+        std::env::var_os("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/Your Embroidery"))
     } else if cfg!(windows) {
-        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("Roidery"))
+        std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("Your Embroidery"))
     } else {
         std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))
-            .map(|c| c.join("roidery"))
+            .map(|c| c.join("your-embroidery"))
     };
     base.map(|b| b.join("embroidery-fonts"))
 }
@@ -59,17 +59,17 @@ pub fn folders() -> Vec<(PathBuf, bool)> {
         return out;
     }
     let listed = |v: &str| std::env::split_paths(v).collect::<Vec<_>>();
-    if let Ok(v) = std::env::var("ROIDERY_EMBROIDERY_FONTS") {
+    if let Ok(v) = std::env::var("YOUR_EMBROIDERY_FONTS") {
         out.extend(listed(&v).into_iter().map(|p| (p, false)));
-    } else if let Some(v) = option_env!("ROIDERY_EMBROIDERY_FONTS") {
+    } else if let Some(v) = option_env!("YOUR_EMBROIDERY_FONTS") {
         out.extend(listed(v).into_iter().map(|p| (p, false)));
     }
     if let Some(exe) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
         out.push((exe.join("embroidery-fonts"), false));
         out.push((exe.join("../Resources/embroidery-fonts"), false));
-        out.push((exe.join("../share/roidery/embroidery-fonts"), false));
+        out.push((exe.join("../share/your-embroidery/embroidery-fonts"), false));
     }
-    out.push((Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../roidery-fonts"), false));
+    out.push((Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../your-embroidery-fonts"), false));
     if let Some(u) = user_folder() {
         out.push((u, true));
     }

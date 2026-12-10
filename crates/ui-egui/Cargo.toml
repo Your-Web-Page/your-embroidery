@@ -12,11 +12,11 @@ workspace = true
 wgpu = ["dep:egui-wgpu"]
 
 [dependencies]
-roidery-update = { workspace = true }
+your-embroidery-update = { workspace = true }
 # The lettering window's list of digitized fonts: it asks the web app to fetch one when it is chosen.
-roidery-fonts = { workspace = true }
+your-embroidery-fonts = { workspace = true }
 # The realistic view's thread lighting, shared with mockups (the CPU painter's colours).
-roidery-mockup = { workspace = true }
+your-embroidery-mockup = { workspace = true }
 craft-ui = { workspace = true }
 vectorcraft-geom = { workspace = true }
 vectorcraft-color = { workspace = true }
@@ -35,7 +35,7 @@ vectorcraft-cad = { workspace = true }
 vectorcraft-eps = { workspace = true }
 vectorcraft-format = { workspace = true }
 egui = { workspace = true }
-# Roidery: the GPU realistic view (`thread_gpu`), with the apps' wgpu renderer.
+# Your Embroidery: the GPU realistic view (`thread_gpu`), with the apps' wgpu renderer.
 egui-wgpu = { workspace = true, optional = true }
 egui_extras = { workspace = true }
 image = { workspace = true }

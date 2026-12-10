@@ -1,9 +1,9 @@
 //! Read every font in a library folder and report what it sews with, its size range, and any
 //! satin column that couldn't be paired, to check a library before shipping it:
-//! `cargo run -p roidery-fonts --example check_fonts -- path/to/fonts`.
+//! `cargo run -p your-embroidery-fonts --example check_fonts -- path/to/fonts`.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use roidery_fonts::{convert, font, svg};
+use your_embroidery_fonts::{convert, font, svg};
 
 fn main() {
     let dir = std::env::args().nth(1).expect("usage: check_fonts FOLDER");

@@ -1,5 +1,5 @@
-//! Roidery: `cargo xtask icns <out.icns> <png>...`: pack square PNGs into a macOS `.icns` without
-//! `iconutil`, so the icon set can be made on any OS. Used by `packaging/roidery-icons.sh`.
+//! Your Embroidery: `cargo xtask icns <out.icns> <png>...`: pack square PNGs into a macOS `.icns` without
+//! `iconutil`, so the icon set can be made on any OS. Used by `packaging/your-embroidery-icons.sh`.
 //!
 //! Every entry is PNG data. Each PNG fills every icon type of its size: a 64 px PNG is both the
 //! 64 px icon and the 32 px icon at 2×.

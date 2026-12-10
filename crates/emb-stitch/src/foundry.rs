@@ -10,7 +10,7 @@
 //! one such record).
 //!
 //! The conversion from art to StitchFoundry objects follows StitchFoundry's own
-//! (`crates/embroidery/src/convert.rs` there), reading Roidery's flattened paths (millimetres, y
+//! (`crates/embroidery/src/convert.rs` there), reading Your Embroidery's flattened paths (millimetres, y
 //! down) instead of document nodes.
 
 use std::collections::HashSet;
@@ -62,13 +62,13 @@ fn points(l: &Polyline) -> Vec<SfPoint> {
     if l.closed { polyline::dedup_ring(&pts, 1e-6) } else { polyline::dedup(&pts, 1e-6) }
 }
 
-/// The filled regions (with their holes) of closed paths, by the even-odd rule, as Roidery fills.
+/// The filled regions (with their holes) of closed paths, by the even-odd rule, as Your Embroidery fills.
 fn regions(lines: &[Polyline]) -> Vec<Polygon> {
     let rings: Vec<Polygon> = lines.iter().map(points).filter(|p| p.len() >= 3).map(|outer| Polygon { outer, holes: Vec::new() }).collect();
     if rings.is_empty() { Vec::new() } else { poly::clean(&rings) }
 }
 
-/// Roidery's satin settings as StitchFoundry's.
+/// Your Embroidery's satin settings as StitchFoundry's.
 pub fn satin_params(s: &SatinSettings) -> SatinParams {
     let mut u = SatinUnderlay { auto: s.auto_underlay, center_run: false, edge_run: false, zigzag: false, ..SatinUnderlay::default() };
     for pass in &s.underlays {
@@ -163,9 +163,9 @@ fn key(s: &SfStitch) -> (i64, i64) {
     ((s.x * 1000.0).round() as i64, (s.y * 1000.0).round() as i64)
 }
 
-/// StitchFoundry's records as Roidery's stitches. A trim or a jump starts a separate part: its
-/// first stitch is a [`StitchKind::Jump`], as the parts of Roidery's own objects start (the plan
-/// trims when the move is long). A stop (to place appliqué fabric) has no place in Roidery's plan
+/// StitchFoundry's records as Your Embroidery's stitches. A trim or a jump starts a separate part: its
+/// first stitch is a [`StitchKind::Jump`], as the parts of Your Embroidery's own objects start (the plan
+/// trims when the move is long). A stop (to place appliqué fabric) has no place in Your Embroidery's plan
 /// yet and is left out.
 fn append(out: &mut Vec<Stitch>, sewn: &[SfStitch], top: Option<&HashSet<(i64, i64)>>) {
     // A piece after the first is a separate part too.
@@ -241,7 +241,7 @@ fn convert(art: &Art, e: &Embroidery) -> Vec<ObjectKind> {
     let lines: Vec<(Vec<SfPoint>, bool)> = art.lines.iter().map(|l| (points(l), l.closed)).filter(|(p, _)| p.len() >= 2).collect();
     match &e.stitch {
         // A branch group says how its members are sewn, lettering what they say, and decorations
-        // (sequins, beads) need a device Roidery's machine files don't drive: none sews here.
+        // (sequins, beads) need a device Your Embroidery's machine files don't drive: none sews here.
         SfType::Branch | SfType::Lettering(_) | SfType::Decoration(_) => {}
         SfType::Redwork(params) => {
             let lines: Vec<Contour> = lines.iter().map(|(p, closed)| Contour::from_points(p, *closed)).collect();
@@ -537,7 +537,7 @@ mod tests {
     }
 
     #[test]
-    fn stitchfoundry_types_sew_roiderys_art() {
+    fn stitchfoundry_types_sew_your_embroidery_art() {
         let square = ring(&[(0.0, 0.0), (20.0, 0.0), (20.0, 20.0), (0.0, 20.0)]);
         for name in
             ["run", "bean", "blanket", "satin", "fill", "satinfill", "contour", "spiral", "radial", "meander", "applique", "manual", "redwork"]

@@ -1,18 +1,18 @@
 //! The icon sheet: every interface icon (`assets/icons`) on its own artboard, labelled with what
-//! it does and its file name, for editing the icons in Roidery and writing them back.
+//! it does and its file name, for editing the icons in Your Embroidery and writing them back.
 //!
 //! ```text
-//! cargo run -p vectorcraft-ui-egui --example icon_sheet -- make roidery-icons.svg
-//! cargo run -p vectorcraft-ui-egui --example icon_sheet -- apply roidery-icons.svg [--dry-run]
+//! cargo run -p vectorcraft-ui-egui --example icon_sheet -- make your-embroidery-icons.svg
+//! cargo run -p vectorcraft-ui-egui --example icon_sheet -- apply your-embroidery-icons.svg [--dry-run]
 //! ```
 //!
-//! `make` writes an SVG that opens in Roidery as a document with one 96 × 96 pt artboard per icon
+//! `make` writes an SVG that opens in Your Embroidery as a document with one 96 × 96 pt artboard per icon
 //! (4× the icons' 24-unit grid, so the usual 2-unit stroke is 8 pt), named after the icon's file.
 //! The labels sit on the locked Labels layer and are never written back. The SVG carries the
-//! native document (Preserve Editing), so other apps show the whole sheet and Roidery reopens it
+//! native document (Preserve Editing), so other apps show the whole sheet and Your Embroidery reopens it
 //! with its artboards; a `.vectorcraft` output path writes the native file instead.
 //!
-//! `apply` reads the edited sheet (SVG saved by Roidery, `.vectorcraft`, or an SVG edited in
+//! `apply` reads the edited sheet (SVG saved by Your Embroidery, `.vectorcraft`, or an SVG edited in
 //! another app, matched to the artboards by position), takes the art on each artboard, scales it
 //! back to 24 units and writes `assets/icons/<artboard name>.svg` for every icon that changed.
 //! Black paint becomes `currentColor` (the app tints icons with the theme), stroke weights scale
@@ -150,7 +150,7 @@ fn icon_root_paint(svg: &str) -> String {
     out
 }
 
-/// The sheet as plain SVG (before Roidery's import turns it into a document).
+/// The sheet as plain SVG (before Your Embroidery's import turns it into a document).
 fn sheet_svg(icons: &[Icon]) -> String {
     let (boards, heads, page) = layout(icons);
     let mut labels = String::new();
@@ -208,7 +208,7 @@ fn sheet_doc(icons: &[Icon]) -> Document {
             Arc::make_mut(l).locked = true;
         }
     }
-    doc.title = "Roidery icons".into();
+    doc.title = "Your Embroidery icons".into();
     doc
 }
 
@@ -256,7 +256,7 @@ fn icon_file(doc: &Document, art: Vec<Arc<Node>>) -> String {
     normalize(&vectorcraft_svg::export(&d, &opts))
 }
 
-/// Roidery's SVG export of an icon in the icon files' shape.
+/// Your Embroidery's SVG export of an icon in the icon files' shape.
 fn normalize(svg: &str) -> String {
     let body_start = svg.find("<svg").and_then(|s| svg[s..].find('>').map(|e| s + e + 1)).unwrap_or(0);
     let body_end = svg.rfind("</svg>").unwrap_or(svg.len());
@@ -264,7 +264,7 @@ fn normalize(svg: &str) -> String {
     for (from, to) in [("#000000", "currentColor"), ("#000", "currentColor"), ("rgb(0,0,0)", "currentColor"), ("black", "currentColor")] {
         body = body.replace(&format!("\"{from}\""), "\"currentColor\"").replace(&format!(":{from}"), &format!(":{to}"));
     }
-    // The layer group Roidery writes around the art.
+    // The layer group Your Embroidery writes around the art.
     let body = body.trim();
     let body = match (body.strip_prefix(&format!("<g id=\"{ICON_LAYER}\">")), body.ends_with("</g>")) {
         (Some(b), true) => b[..b.len() - 4].trim().to_string(),
@@ -333,15 +333,15 @@ fn same_up_to_rounding(a: &str, b: &str) -> bool {
 fn read_sheet(path: &Path, icons: &[Icon]) -> Document {
     let bytes = std::fs::read(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     if vectorcraft_format::sniff(&bytes) {
-        return vectorcraft_format::load(&bytes).expect("Roidery document");
+        return vectorcraft_format::load(&bytes).expect("Your Embroidery document");
     }
     let text = vectorcraft_svg::text_of(&bytes).expect("SVG");
     if let Some(e) = vectorcraft_svg::editing(&text) {
         if e.intact {
             let native = vectorcraft_format::base64_decode(&e.data).expect("editing data");
-            return vectorcraft_format::load(&native).expect("Roidery document in the SVG");
+            return vectorcraft_format::load(&native).expect("Your Embroidery document in the SVG");
         }
-        eprintln!("The SVG was edited in another app since Roidery saved it: reading its art, artboards by position.");
+        eprintln!("The SVG was edited in another app since Your Embroidery saved it: reading its art, artboards by position.");
     }
     // Plain SVG (or edited elsewhere): its art, on the sheet's artboards. `make` wrote the art
     // with the top left of its bounds at 0, 0.

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Your Embroidery MSI (WiX Toolset v5: `dotnet tool install -g wix`). Built by package.ps1:
+
+    wix build your-embroidery.wxs -arch x64 -d Version=1.2.3 -d BinDir=... -d IconPath=... -o out.msi
+
+  Per-machine install into Program Files, a Start Menu shortcut and an App Paths entry (so
+  `Your Embroidery` starts from the Run dialog), plus your-embroidery-cli. BinDir holds the binaries already
+  renamed (Your Embroidery.exe, your-embroidery-cli.exe).
+
+  The UpgradeCode and component GUIDs are Your Embroidery's own, never VectorCraft's: a Your Embroidery install
+  must not upgrade, replace or share components with a VectorCraft install.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Your Embroidery"
+      Manufacturer="Your Embroidery authors"
+      Version="$(var.Version)"
+      UpgradeCode="71508DF6-DFA8-459C-8DD0-AAB493201C2D"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1033">
+    <SummaryInformation Description="Your Embroidery digitizing" Manufacturer="Your Embroidery authors" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="A newer version of Your Embroidery is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="Your EmbroideryIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="Your EmbroideryIcon.ico" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="Your Embroidery" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="Your Embroidery" Level="1">
+      <ComponentGroupRef Id="Your EmbroideryFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="Your EmbroideryFiles" Directory="INSTALLFOLDER">
+      <Component Id="Your EmbroideryApp" Guid="E81CD3A9-7627-4473-9C30-422C9195A0DD">
+        <File Id="Your EmbroideryExe" Source="$(var.BinDir)\Your Embroidery.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Your Embroidery"
+              Description="Your Embroidery digitizing" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+              Icon="Your EmbroideryIcon.ico" IconIndex="0" />
+        </File>
+
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\Your Embroidery.exe" Value="[#Your EmbroideryExe]" Type="string" />
+      </Component>
+
+      <Component Id="Your EmbroideryCli" Guid="9BBC9B96-6DC9-4B1E-B385-259E4B642630">
+        <File Id="Your EmbroideryCliExe" Source="$(var.BinDir)\your-embroidery-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

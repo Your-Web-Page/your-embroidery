@@ -1,4 +1,4 @@
-# Roidery icon sheet labels: group<TAB>icon file (without .svg)<TAB>what it does.
+# Your Embroidery icon sheet labels: group<TAB>icon file (without .svg)<TAB>what it does.
 # Groups: 1 Toolbar tools, 2 Panels, 3 Buttons in panels, 4 App window and dialogs, 5 Not used yet.
 1	dc-selection	Selection Tool (V)
 1	dc-direct	Direct Selection Tool (A)
@@ -239,7 +239,7 @@
 4	chevrons-left	First page · Expand the panel dock · Right-to-Left artboard layout (New Document)
 4	chevrons-right	Last page · Collapse the panel dock to icons · Close flyout panel
 4	folder-open	Choose a folder (Export for Screens)
-4	git-branch	Roidery on GitHub (Community)
+4	git-branch	Your Embroidery on GitHub (Community)
 4	house	Home screen
 4	search	Search commands and tools (top bar) · Locate Object (Layers)
 4	x	Close (tabs, Sew-out player)

@@ -1,4 +1,4 @@
-//! Roidery: a new object joins its thread colour's block. Objects sew bottom to top, so a shape
+//! Your Embroidery: a new object joins its thread colour's block. Objects sew bottom to top, so a shape
 //! drawn in a colour the design already sews earlier would start that thread a second time (one
 //! more colour change). Instead it is put straight after the last object of that colour, as long
 //! as nothing sewn in between overlaps it (it would then end up under what it was drawn over, so
@@ -19,7 +19,7 @@ use super::{all_objects, part_rgb, parts};
 /// The thread colours `n` starts and ends sewing in.
 fn colours(n: &Node, ds: &DesignSettings) -> Option<([u8; 3], [u8; 3])> {
     let sewn = parts::sewn(n, ds);
-    let rgb = |part: Option<&(parts::Part, roidery_stitch::StitchSettings, bool)>| part.and_then(|p| part_rgb(n, p.0)).map(|c| c.0);
+    let rgb = |part: Option<&(parts::Part, your_embroidery_stitch::StitchSettings, bool)>| part.and_then(|p| part_rgb(n, p.0)).map(|c| c.0);
     Some((rgb(sewn.first())?, rgb(sewn.last())?))
 }
 

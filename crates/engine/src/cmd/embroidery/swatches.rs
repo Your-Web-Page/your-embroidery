@@ -1,7 +1,7 @@
-//! Roidery: Test Swatches (`stitch.testSwatches`). A labelled grid of the same small shape sewn at
+//! Your Embroidery: Test Swatches (`stitch.testSwatches`). A labelled grid of the same small shape sewn at
 //! several densities (rows, `D…`) and pull compensations (columns, `P…`), to sew out once on the
 //! machine and fabric at hand and read off which settings suit them. Satin swatches are rings
-//! (straight runs and curves in one), fill swatches tatami squares. Labels are Roidery Sans
+//! (straight runs and curves in one), fill swatches tatami squares. Labels are Your Embroidery Sans
 //! lettering sewn in triple run, which stays legible this small where satin letters clog.
 
 use serde_json::{Value, json};

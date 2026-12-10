@@ -58,7 +58,7 @@ pub struct HitOptions {
     pub outline: bool,
     /// "Object Selection by Path Only" preference.
     pub path_only: bool,
-    /// Roidery: a click inside an unfilled closed path picks it too, as does one between the two
+    /// Your Embroidery: a click inside an unfilled closed path picks it too, as does one between the two
     /// rails of a Satin Blocks object, and open paths take a click twice the tolerance away. These
     /// count only where no edge or fill is hit ("Select Inside Unfilled Shapes").
     pub inside: bool,
@@ -85,7 +85,7 @@ pub fn hit_test_visible(doc: &Document, p: Point, opt: HitOptions) -> Option<Hit
     hit_test_skipping(doc, p, opt, &|_| false, false)
 }
 
-/// [`hit_test_skipping`] with Roidery's inside hits: an edge or fill anywhere wins, then the
+/// [`hit_test_skipping`] with Your Embroidery's inside hits: an edge or fill anywhere wins, then the
 /// inside of an unfilled shape.
 fn hit_test_inside(doc: &Document, p: Point, opt: HitOptions, skip: &dyn Fn(NodeId) -> bool, editable_only: bool) -> Option<Hit> {
     let plain = HitOptions { inside: false, ..opt };
@@ -320,7 +320,7 @@ fn hit_leaf(n: &Node, p: Point, opt: HitOptions, symbols: &SymbolBoxes) -> Optio
                 return Some(k);
             }
             let filled = !n.appearance.fill_paint().is_none();
-            // Roidery: the fill of Satin Rails covers the area between its rails.
+            // Your Embroidery: the fill of Satin Rails covers the area between its rails.
             let area = if filled { n.satin_band() } else { None };
             if !opt.outline && !opt.path_only && filled && fill_contains(area.as_ref().unwrap_or(&bp), *rule, p) {
                 return Some(HitKind::Fill);
@@ -360,7 +360,7 @@ fn hit_leaf(n: &Node, p: Point, opt: HitOptions, symbols: &SymbolBoxes) -> Optio
     }
 }
 
-/// Roidery's inside hit on an unfilled path: inside it when every subpath is closed, between the
+/// Your Embroidery's inside hit on an unfilled path: inside it when every subpath is closed, between the
 /// rails of a two-rail path (Satin Blocks), else near it at twice the tolerance.
 fn hit_inside(path: &vectorcraft_geom::PathData, bp: &vectorcraft_geom::BezPath, p: Point, tol: f64) -> Option<HitKind> {
     let subs = &path.subpaths;

@@ -123,9 +123,9 @@ impl App {
             // eframe can't give a window a new device: the user saves and starts again.
             self.graphics_lost = self.app.graphics_lost(&why);
             self.app.status(if self.graphics_lost {
-                "The graphics device was lost: unsaved changes are kept for Data Recovery. Save your documents and restart Roidery"
+                "The graphics device was lost: unsaved changes are kept for Data Recovery. Save your documents and restart Your Embroidery"
             } else {
-                "The graphics device was lost: save your documents and restart Roidery"
+                "The graphics device was lost: save your documents and restart Your Embroidery"
             });
         }
         if self.graphics_lost && ctx.input(|i| i.viewport().close_requested()) {
@@ -189,11 +189,11 @@ fn discard_marked_text() {
     }
 }
 
-/// Where UI preferences live: ~/Library/Application Support/Roidery (macOS),
-/// %APPDATA%\Roidery (Windows), $XDG_CONFIG_HOME or ~/.config/roidery (Linux). Roidery keeps
+/// Where UI preferences live: ~/Library/Application Support/Your Embroidery (macOS),
+/// %APPDATA%\Your Embroidery (Windows), $XDG_CONFIG_HOME or ~/.config/your-embroidery (Linux). Your Embroidery keeps
 /// its own, apart from a VectorCraft installed on the same machine.
 fn prefs_path() -> Option<std::path::PathBuf> {
-    prefs_dir::prefs_path_for("Roidery", "roidery")
+    prefs_dir::prefs_path_for("Your Embroidery", "your-embroidery")
 }
 
 /// The same place under the project's former name (DrawCraft): read once if there are no
@@ -259,7 +259,7 @@ fn decode_saved_prefs(bytes: &[u8]) -> Option<vectorcraft_ui_egui::UiState> {
 fn load_prefs(app: &mut VectorcraftApp, saved: Option<vectorcraft_ui_egui::UiState>) {
     match saved {
         Some(ui) if prefs_enabled() => app.ui = ui.sanitized(),
-        // Roidery: a first run opens on the Embroidery workspace.
+        // Your Embroidery: a first run opens on the Embroidery workspace.
         _ => vectorcraft_ui_egui::embroidery_workspace::first_run(app),
     }
     if !prefs_enabled() {
@@ -541,9 +541,9 @@ fn services(parent: Parent, ui: egui::Context) -> Services {
         pick_folder: Some(Box::new(move || pick_now(PickRequest::Folder, &p4).into_iter().next())),
         // File → Print: the system's printers and print queue.
         print: Some(Box::new(printing::SystemPrint)),
-        // Roidery: Help › Check for Updates… reads the update feed and fetches installers.
+        // Your Embroidery: Help › Check for Updates… reads the update feed and fetches installers.
         fetch: Some(std::sync::Arc::new(|url: &str, limit: u64, progress: &mut dyn FnMut(u64, Option<u64>)| {
-            roidery_update::fetch(url, limit, progress)
+            your_embroidery_update::fetch(url, limit, progress)
         })),
         install_update: Some(Box::new(update_install::install)),
         ..Default::default()
@@ -568,14 +568,14 @@ fn open_file(path: &str) -> Result<(), String> {
     c.spawn().map(|_| ()).map_err(|e| format!("can't open {path}: {e}"))
 }
 
-/// The window, Dock, taskbar and app-switcher icon (`assets/roidery-icon/`, see its README). macOS gets
+/// The window, Dock, taskbar and app-switcher icon (`assets/your-embroidery-icon/`, see its README). macOS gets
 /// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
-/// `packaging/linux/app.roidery.Roidery.desktop` so Wayland docks find the launcher icon.
+/// `packaging/linux/app.yourembroidery.YourEmbroidery.desktop` so Wayland docks find the launcher icon.
 fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
-    let png: &[u8] = include_bytes!("../../../assets/roidery-icon/roidery-macos-512.png");
+    let png: &[u8] = include_bytes!("../../../assets/your-embroidery-icon/your-embroidery-macos-512.png");
     #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = include_bytes!("../../../assets/roidery-icon/hicolor/256x256/apps/app.roidery.Roidery.png");
+    let png: &[u8] = include_bytes!("../../../assets/your-embroidery-icon/hicolor/256x256/apps/app.yourembroidery.YourEmbroidery.png");
     eframe::icon_data::from_png_bytes(png).unwrap_or_default()
 }
 
@@ -611,7 +611,7 @@ fn custom_titlebar(saved: Option<&vectorcraft_ui_egui::UiState>) -> bool {
 fn native_options(custom_titlebar: bool) -> eframe::NativeOptions {
     eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("Roidery")
+            .with_title("Your Embroidery")
             .with_inner_size(window::DEFAULT_SIZE)
             .with_min_inner_size(window::MIN_SIZE)
             .with_drag_and_drop(true)
@@ -620,7 +620,7 @@ fn native_options(custom_titlebar: bool) -> eframe::NativeOptions {
             .with_titlebar_shown(false)
             .with_title_shown(false)
             .with_icon(app_icon())
-            .with_app_id("app.roidery.Roidery"),
+            .with_app_id("app.yourembroidery.YourEmbroidery"),
         #[cfg(feature = "windows7")]
         renderer: eframe::Renderer::Glow,
         ..Default::default()
@@ -684,7 +684,7 @@ fn main() -> std::process::ExitCode {
     if let Some(logger) = logger {
         match log_dir().filter(|_| prefs_enabled()) {
             Some(dir) => match logger.attach_dir(&dir) {
-                Ok(path) => log::info!("Roidery {}, log file {}", env!("CARGO_PKG_VERSION"), path.display()),
+                Ok(path) => log::info!("Your Embroidery {}, log file {}", env!("CARGO_PKG_VERSION"), path.display()),
                 // Standard error only by now (`attach_dir` gave up on the file); unlike `eprintln!`, never panics.
                 Err(e) => log::warn!("no log file: {e}"),
             },
@@ -801,7 +801,7 @@ fn main() -> std::process::ExitCode {
     // A panic that ends the window (egui-wgpu's own, #502) is caught here: never a crash.
     let outcome = vectorcraft_engine::guard::catch_panic(|| {
         eframe::run_native(
-            "Roidery",
+            "Your Embroidery",
             options,
             Box::new(move |cc| {
                 let mut app = VectorcraftApp::new(Session::new(), services(cc.winit_window().cloned(), cc.egui_ctx.clone()));
@@ -843,11 +843,11 @@ fn main() -> std::process::ExitCode {
                             ""
                         };
                         app.status(format!(
-                            "The graphics processor tried first couldn't show the window, so Roidery started again on {summary}{hint}"
+                            "The graphics processor tried first couldn't show the window, so Your Embroidery started again on {summary}{hint}"
                         ));
                     }
                     app.graphics_adapter = Some(summary);
-                    // Roidery: the realistic view draws thread on the GPU.
+                    // Your Embroidery: the realistic view draws thread on the GPU.
                     vectorcraft_ui_egui::thread_gpu::install(rs);
                     let (loss, ctx) = (graphics_loss.clone(), cc.egui_ctx.clone());
                     rs.device.set_device_lost_callback(move |reason, msg| loss.report(&ctx, format!("{reason:?}: {msg}")));
@@ -894,7 +894,7 @@ fn main() -> std::process::ExitCode {
     match outcome {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
-            log::error!("Roidery stopped: {e}");
+            log::error!("Your Embroidery stopped: {e}");
             std::process::ExitCode::FAILURE
         }
     }

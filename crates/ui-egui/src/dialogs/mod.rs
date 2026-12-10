@@ -46,6 +46,7 @@ pub mod layer_options;
 pub mod layers_panel_options;
 pub mod lettering;
 pub mod liquify;
+pub mod machine_export;
 pub mod missing_fonts;
 pub mod missing_links;
 pub(crate) mod modal;
@@ -307,6 +308,7 @@ registry! {
     LayerOptions: [layer_options::KIND] => layer_options::SPEC,
     LayersPanelOptions: [layers_panel_options::KIND] => layers_panel_options::SPEC,
     ExportMockup: [export_mockup::KIND] => export_mockup::SPEC,
+    MachineExport: [machine_export::KIND] => machine_export::SPEC,
     Lettering: [lettering::KIND] => lettering::SPEC,
     SoftwareUpdate: [crate::updates::KIND] => DialogSpec { heading: |_| tl!("Software Update").into(), body: crate::updates::body, ok: None, min_width: 380.0, max_width: Some(460.0), ..DialogSpec::FORM },
     RearrangeArtboards: [rearrange_artboards::KIND] => rearrange_artboards::SPEC,

@@ -1,19 +1,19 @@
-//! Package Ink/Stitch's font library for Roidery: the fonts Roidery may ship and sews well, each
+//! Package Ink/Stitch's font library for Your Embroidery: the fonts Your Embroidery may ship and sews well, each
 //! with its licence, its sample picture, and its metrics and glyphs compressed, plus `index.json` (each
 //! font's stitch summary, for the font list) and `FONTS.md` (the credits).
 //!
 //! ```text
-//! cargo run --release -p roidery-fonts --example package_library -- <inkstitch-fonts>/src <out>
+//! cargo run --release -p your-embroidery-fonts --example package_library -- <inkstitch-fonts>/src <out>
 //! ```
 //!
 //! `<inkstitch-fonts>` is a checkout of https://github.com/inkstitch/inkstitch-fonts (or the
-//! `fonts` folder of Ink/Stitch). The fonts are never committed to Roidery's repository: the
+//! `fonts` folder of Ink/Stitch). The fonts are never committed to Your Embroidery's repository: the
 //! folder this writes is installed beside the program (`embroidery-fonts`) or used from beside
-//! the checkout (`roidery-fonts`).
+//! the checkout (`your-embroidery-fonts`).
 //!
-//! A font is left out when its licence doesn't let Roidery ship it to everyone (non-commercial,
+//! A font is left out when its licence doesn't let Your Embroidery ship it to everyone (non-commercial,
 //! no-derivatives, GPL or unclear), when it needs contextual shaping (Arabic), or when more than
-//! one element in twenty uses a stitch Roidery doesn't have (cross stitch, tartan) or sews
+//! one element in twenty uses a stitch Your Embroidery doesn't have (cross stitch, tartan) or sews
 //! differently (ripple, guided and meander fills). The fonts themselves are copied unchanged.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
@@ -21,10 +21,10 @@ use std::collections::BTreeMap;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use roidery_fonts::font::{Font, read_text, variant_files};
-use roidery_fonts::info::FontInfo;
+use your_embroidery_fonts::font::{Font, read_text, variant_files};
+use your_embroidery_fonts::info::FontInfo;
 
-/// Licences Roidery can ship to everyone, by how a font's licence files read.
+/// Licences Your Embroidery can ship to everyone, by how a font's licence files read.
 fn licence(dir: &Path) -> &'static str {
     let mut text = String::new();
     for e in std::fs::read_dir(dir).into_iter().flatten().flatten() {
@@ -65,12 +65,12 @@ fn shippable(lic: &str) -> bool {
     matches!(lic, "OFL-1.1" | "CC-BY-SA-4.0" | "CC-BY-4.0" | "Public domain")
 }
 
-/// Elements in all, and those whose stitches Roidery doesn't have or sews differently.
+/// Elements in all, and those whose stitches Your Embroidery doesn't have or sews differently.
 fn stitch_fit(svgs: &[String]) -> (usize, usize) {
     let mut all = 0;
     let mut off = 0;
     for text in svgs {
-        for g in roidery_fonts::svg::glyphs(text).unwrap_or_default() {
+        for g in your_embroidery_fonts::svg::glyphs(text).unwrap_or_default() {
             for e in &g.elements {
                 all += 1;
                 let fill = e.param("fill_method").unwrap_or_default();
@@ -126,7 +126,7 @@ fn main() {
         let svgs: Vec<String> = files.iter().filter_map(|f| read_text(f).ok()).collect();
         let (all, off) = stitch_fit(&svgs);
         if all == 0 || off * 20 > all {
-            left_out.push(format!("{id}: {off} of {all} elements need stitches Roidery doesn't have"));
+            left_out.push(format!("{id}: {off} of {all} elements need stitches Your Embroidery doesn't have"));
             continue;
         }
         let font = match Font::load(&dir) {
@@ -181,9 +181,9 @@ fn main() {
         "# Embroidery fonts\n\n\
          These embroidery fonts come from the Ink/Stitch font library \
          (<https://github.com/inkstitch/inkstitch-fonts>, <https://inkstitch.org/fonts/font-library/>), \
-         digitized by the Ink/Stitch community. Roidery ships them unchanged (their glyph files are \
+         digitized by the Ink/Stitch community. Your Embroidery ships them unchanged (their glyph files are \
          compressed). Each font keeps its own licence: the `LICENSE` file in its folder, named below. \
-         They are not covered by Roidery's own licence.\n\n\
+         They are not covered by Your Embroidery's own licence.\n\n\
          | Font | Licence | Based on | Credits |\n|---|---|---|---|\n",
     );
     let cell = |s: &str| s.replace('|', "\\|");

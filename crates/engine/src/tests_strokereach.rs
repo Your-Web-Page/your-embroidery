@@ -48,7 +48,7 @@ fn a_300_percent_arrowhead_grows_the_visual_bounds() {
 #[test]
 fn a_click_outside_an_outside_stroke_selects_it() {
     let mut s = session();
-    // Roidery picks unfilled shapes from inside too; this checks Illustrator's rule.
+    // Your Embroidery picks unfilled shapes from inside too; this checks Illustrator's rule.
     s.execute("prefs.set", &json!({"key": "selectInsideShapes", "value": false})).unwrap();
     let r = id_of(&s.execute("shape.rectangle", &json!({"x": 100, "y": 100, "width": 200, "height": 200})).unwrap());
     s.execute("paint.setFill", &json!({"none": true})).unwrap();

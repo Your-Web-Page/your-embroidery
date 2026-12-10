@@ -1,4 +1,4 @@
-//! Roidery: the Stitch Settings panel (Window → Stitch Settings), how the selected objects sew,
+//! Your Embroidery: the Stitch Settings panel (Window → Stitch Settings), how the selected objects sew,
 //! like Ember's object properties: the stitch type (Automatic follows the fill-or-stroke rule),
 //! the type's settings in mm, the underlay and the stitch count. With nothing selected it shows
 //! the design's totals. Everything reads `stitch.info` and acts through `stitch.set`.

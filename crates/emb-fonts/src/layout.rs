@@ -2,11 +2,11 @@
 //! with the font's kerning, ligatures are used where the text spells them, and a missing
 //! character sews the font's default glyph (or leaves a space).
 //!
-//! Sizes follow Roidery's lettering: the height is the cap height in mm, letter spacing is added
+//! Sizes follow Your Embroidery's lettering: the height is the cap height in mm, letter spacing is added
 //! in mm, and lines are `line_spacing` cap heights apart.
 
 use kurbo::{Affine, BezPath, Point};
-use roidery_stitch::{Lettering, StitchSettings, StitchType};
+use your_embroidery_stitch::{Lettering, StitchSettings, StitchType};
 
 use crate::font::{Font, FontGlyph};
 
@@ -112,7 +112,7 @@ pub fn layout(font: &Font, l: &Lettering) -> (Vec<Placed>, Vec<char>) {
                     Some(path) => {
                         // The letter's middle goes where it would be along a straight line.
                         let half = g.width * s / 2.0;
-                        let (at, dir) = roidery_stitch::lettering::along(path, x * s + half);
+                        let (at, dir) = your_embroidery_stitch::lettering::along(path, x * s + half);
                         Affine::new([dir.x, dir.y, -dir.y, dir.x, at.x, at.y]) * Affine::translate((-half, y))
                     }
                     None => Affine::translate((x * s, y)),

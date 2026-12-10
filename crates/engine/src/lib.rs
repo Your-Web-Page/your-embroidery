@@ -31,8 +31,8 @@ pub use cmd::params::{check_keys, check_params};
 pub use cmd::rasterfx::{export_pdf, flatten_raster_effects};
 pub use cmd::{CommandInfo, CommandSpec, PreviewStitch, StitchPreview, command_specs, find_command, stitch_preview};
 pub use journal::Journal;
-/// Roidery: sew time and thread density (View → Density Map).
-pub use roidery_plan::review as stitch_review;
+/// Your Embroidery: sew time and thread density (View → Density Map).
+pub use your_embroidery_plan::review as stitch_review;
 pub use tooling::{UiRequest, ViewInfo};
 pub use vectorcraft_doc as doc;
 pub use vectorcraft_tools as tools;
@@ -645,7 +645,7 @@ pub struct Prefs {
     // Selection & Anchor Display
     pub selection_tolerance: f64,
     pub object_selection_by_path_only: bool,
-    /// Roidery: a click inside an unfilled shape (or between a Satin Blocks object's rails) picks
+    /// Your Embroidery: a click inside an unfilled shape (or between a Satin Blocks object's rails) picks
     /// it, since embroidery outlines are often stroke only.
     pub select_inside_shapes: bool,
     pub snap_to_point_tolerance: f64,
@@ -1465,7 +1465,7 @@ impl Session {
             Ok(v) => match cmd::shaper::refresh(&before, Arc::make_mut(&mut st.doc)) {
                 Err(e) => Err(e),
                 Ok(()) => {
-                    // Roidery: a new object joins its thread colour's block.
+                    // Your Embroidery: a new object joins its thread colour's block.
                     cmd::embroidery::join::join_new(&before, Arc::make_mut(&mut st.doc));
                     // Inline graphics in text follow their symbols.
                     cmd::inline::refresh(&before, Arc::make_mut(&mut st.doc));

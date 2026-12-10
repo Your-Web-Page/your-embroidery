@@ -1,10 +1,15 @@
-//! Roidery: File → Export Machine File… (`file.exportMachine`). Picks a file, sews the document
-//! with `stitch.export` and writes the machine file there (the web downloads it).
+//! Your Embroidery: File → Export Machine File… (`file.exportMachine`). Opens the machine file dialog
+//! first ([`open`]): the machine format and the design's sewing start and end points (a 3×3 grid
+//! of the design's nine points, or a point picked on the page). The points are the document's
+//! (`stitch.setPoints`), so the start point is where the needle starts at the machine. Then it
+//! picks a file, sews the document with `stitch.export` and writes the machine file there (the web
+//! downloads it).
 
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 use vectorcraft_engine::cmd::fileio;
 
+use crate::state::Dialog;
 use crate::{FilePick, VectorcraftApp, io};
 
 /// The machine formats `stitch.export` writes: (extension, save-panel label, extensions).
@@ -20,7 +25,7 @@ pub const FORMATS: [(&str, &str, &[&str]); 8] = [
 ];
 
 /// `ext` when it names a machine format, ignoring case.
-fn known(ext: &str) -> Option<&'static str> {
+pub(crate) fn known(ext: &str) -> Option<&'static str> {
     FORMATS.iter().map(|f| f.0).find(|f| f.eq_ignore_ascii_case(ext))
 }
 
@@ -37,14 +42,55 @@ fn pick(app: &mut VectorcraftApp, pick: FilePick) -> Result<String, String> {
     Ok(format!("{picked}.{}", fileio::extension(&pick.name)))
 }
 
-/// `{path?, format?, …stitch.export options}`. Without a path, a save panel opens on the format
-/// used last (DST at first), its filter list holding every machine format. The format comes from
-/// `format`, else the path's extension, else the one used last → `{path, format, stitches, …}`.
+/// Open the machine file dialog on the document's points and the format used last.
+pub fn open(app: &mut VectorcraftApp) -> Result<Value, String> {
+    app.session.active().ok_or("no document open")?;
+    // The dialog's fields: the format, then each point's grid cell (-1: none, 0-8: a point of the
+    // design, 9: picked on the page) and, for a picked one, where it is (document units).
+    let points = app.session.execute("stitch.design", &json!({})).ok().map_or(Value::Null, |q| q["points"].clone());
+    let mut fields = Map::new();
+    fields.insert("format".into(), json!(known(&app.ui.machine_format).unwrap_or("dst")));
+    for (point, cell, x, y) in [("start", "startCell", "startX", "startY"), ("end", "endCell", "endX", "endY")] {
+        let p = points.get(point).cloned().unwrap_or(Value::Null);
+        let picked = p.get("picked").and_then(Value::as_bool).unwrap_or(false);
+        let index = if p.is_null() {
+            -1
+        } else if picked {
+            9
+        } else {
+            p.get("cell").and_then(Value::as_i64).unwrap_or(-1)
+        };
+        fields.insert(cell.into(), json!(index.clamp(-1, 9)));
+        fields.insert(x.into(), json!(p.get("x").and_then(Value::as_f64).unwrap_or(0.0)));
+        fields.insert(y.into(), json!(p.get("y").and_then(Value::as_f64).unwrap_or(0.0)));
+    }
+    app.ui.dialog = Some(Dialog::new(crate::dialogs::machine_export::KIND, Value::Object(fields)));
+    Ok(Value::Null)
+}
+
+/// `{path?, format?, start?, end?, …stitch.export options}`. Without a path, the machine file
+/// dialog opens. With `__go` (its Export button), a save panel opens on the format used last (DST
+/// at first), its filter list holding every machine format. The format comes from `format`, else
+/// the path's extension, else the one used last → `{path, format, stitches, …}`. `start` and `end`
+/// are the dialog's points (`{cell}` or `{x, y}`, null for none): `stitch.setPoints` keeps them in
+/// the document first.
 pub fn export(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let mut params = p.as_object().cloned().unwrap_or_default();
+    let start = params.remove("start");
+    let end = params.remove("end");
+    let go = params.remove("__go").and_then(|v| v.as_bool()).unwrap_or(false);
+    if start.is_some() || end.is_some() {
+        let mut points = Map::new();
+        points.extend(start.map(|v| ("start".to_string(), v)));
+        points.extend(end.map(|v| ("end".to_string(), v)));
+        app.session.execute("stitch.setPoints", &Value::Object(points)).map_err(|e| e.to_string())?;
+    }
     let last = known(&app.ui.machine_format).unwrap_or("dst");
     let given = params.remove("path").and_then(|v| v.as_str().map(str::to_string));
     let asked = params.get("format").and_then(Value::as_str).map(str::to_string);
+    if given.is_none() && !go {
+        return open(app);
+    }
     let path = match given {
         Some(path) => path,
         None => {
@@ -109,50 +155,76 @@ mod tests {
             ..Default::default()
         };
         let mut app = VectorcraftApp::new(Session::new(), services);
-        app.session.execute("file.new", &json!({"width": 60, "height": 40})).unwrap();
-        app.session.execute("shape.rectangle", &json!({"x": 5, "y": 5, "width": 20, "height": 10})).unwrap();
+        app.session.execute("file.new", &json!({ "width": 60, "height": 40 })).unwrap();
+        app.session.execute("shape.rectangle", &json!({ "x": 5, "y": 5, "width": 20, "height": 10 })).unwrap();
         (app, written)
+    }
+
+    #[test]
+    fn a_plain_export_opens_the_dialog_first() {
+        let (mut app, written) = app();
+        app.run("file.exportMachine", json!({})).unwrap();
+        let d = app.ui.dialog.clone().expect("the dialog opens");
+        assert_eq!(d.kind, crate::dialogs::machine_export::KIND);
+        assert_eq!(d.fields["format"], json!("dst"));
+        assert_eq!(d.fields["startCell"], json!(-1));
+        assert_eq!(d.fields["endCell"], json!(-1));
+        assert!(written.borrow().is_empty(), "nothing is written before Export…");
     }
 
     #[test]
     fn writes_the_format_of_the_picked_name_and_remembers_it() {
         let (mut app, written) = app();
-        let seen = Rc::new(RefCell::new(Vec::new()));
-        let s = seen.clone();
-        app.services.pick_save = Some(Box::new(move |f: &FilePick| {
-            s.borrow_mut().push((f.name.clone(), f.filters.first().map(|x| x.0)));
-            Some("/tmp/badge.pes".into())
-        }));
-        let r = app.run("file.exportMachine", json!({})).unwrap();
+        app.services.pick_save = Some(Box::new(|_: &FilePick| Some("/tmp/badge.pes".into())));
+        let r = app.run("file.exportMachine", json!({ "__go": true })).unwrap();
         assert_eq!((r["path"].as_str(), r["format"].as_str()), (Some("/tmp/badge.pes"), Some("pes")), "{r}");
         assert!(r["stitches"].as_u64().unwrap() > 0 && r.get("dataBase64").is_none());
         assert!(written.borrow()[0].1.starts_with(b"#PES"));
         assert_eq!(app.ui.machine_format, "pes");
-        // The panel suggested DST first; next time it suggests PES.
+        // The next dialog opens on the format used last.
         app.run("file.exportMachine", json!({})).unwrap();
-        let seen = seen.borrow();
-        assert_eq!(seen[0].1, Some("Tajima DST"));
-        assert!(seen[1].0.ends_with(".pes") && seen[1].1 == Some("Brother PES"), "{:?}", seen[1]);
+        assert_eq!(app.ui.dialog.clone().unwrap().fields["format"], json!("pes"));
     }
 
     #[test]
     fn a_given_path_and_format_need_no_panel() {
         let (mut app, written) = app();
-        app.run("file.exportMachine", json!({"path": "/tmp/a.jef"})).unwrap();
-        app.run("file.exportMachine", json!({"path": "/tmp/b.bin", "format": "exp"})).unwrap();
+        app.run("file.exportMachine", json!({ "path": "/tmp/a.jef" })).unwrap();
+        app.run("file.exportMachine", json!({ "path": "/tmp/b.bin", "format": "exp" })).unwrap();
         let w = written.borrow();
         assert_eq!(w[0].0, "/tmp/a.jef");
         let offset = u32::from_le_bytes(w[0].1[..4].try_into().unwrap());
         assert!(offset > 0x74 && (offset - 0x74) % 8 == 0, "JEF header: 0x74 + 8 per colour, not {offset}");
         assert_eq!(w[1].0, "/tmp/b.bin");
-        assert!(app.run("file.exportMachine", json!({"path": "/tmp/c.dst", "format": "xyz"})).is_err());
+        assert!(app.run("file.exportMachine", json!({ "path": "/tmp/c.dst", "format": "xyz" })).is_err());
+        assert!(app.ui.dialog.is_none(), "a path needs no dialog");
     }
 
     #[test]
     fn cancelling_the_panel_writes_nothing() {
         let (mut app, written) = app();
         app.services.pick_save = Some(Box::new(|_: &FilePick| None));
-        assert!(app.run("file.exportMachine", json!({})).is_err());
+        assert!(app.run("file.exportMachine", json!({ "__go": true })).is_err());
         assert!(written.borrow().is_empty());
+    }
+
+    #[test]
+    fn the_points_are_kept_in_the_document_and_seed_the_dialog() {
+        let (mut app, written) = app();
+        app.run("file.exportMachine", json!({ "path": "/tmp/a.dst", "start": { "cell": 0 }, "end": { "x": 8.0, "y": 9.0 } })).unwrap();
+        assert_eq!(written.borrow().len(), 1);
+        let points = app.session.execute("stitch.design", &json!({})).unwrap()["points"].clone();
+        assert_eq!(points["start"]["cell"], json!(0));
+        assert_eq!(points["end"]["picked"], json!(true));
+        app.run("file.exportMachine", json!({})).unwrap();
+        let d = app.ui.dialog.clone().unwrap();
+        assert_eq!(d.fields["startCell"], json!(0));
+        assert_eq!(d.fields["endCell"], json!(9));
+        assert_eq!(d.fields["endX"].as_f64(), Some(8.0));
+        assert_eq!(d.fields["endY"].as_f64(), Some(9.0));
+        // Back to automatic: null clears both.
+        app.run("file.exportMachine", json!({ "path": "/tmp/b.dst", "start": null, "end": null })).unwrap();
+        let points = app.session.execute("stitch.design", &json!({})).unwrap()["points"].clone();
+        assert!(points["start"].is_null() && points["end"].is_null(), "{points}");
     }
 }

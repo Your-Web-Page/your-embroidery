@@ -1,14 +1,14 @@
 <#
 .SYNOPSIS
-  Build, sign and package Roidery for Windows.
+  Build, sign and package Your Embroidery for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
-    roidery-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
-    roidery-<version>-windows-<arch>-portable.zip   Roidery.exe + roidery-cli.exe
+    your-embroidery-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
+    your-embroidery-<version>-windows-<arch>-portable.zip   Your Embroidery.exe + your-embroidery-cli.exe
 
   Cargo builds vectorcraft.exe and vectorcraft-cli.exe (the upstream crate names); they are
-  staged, signed and shipped as Roidery.exe and roidery-cli.exe.
+  staged, signed and shipped as Your Embroidery.exe and your-embroidery-cli.exe.
 
   The binaries link the C runtime statically (+crt-static), so neither the MSI nor the portable
   zip needs the Visual C++ redistributable. Signing is delegated to sign.ps1 (skipped with a
@@ -56,7 +56,7 @@ New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 if (-not $env:VECTORCRAFT_BUILD_SHA) { $env:VECTORCRAFT_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
 if (-not $env:VECTORCRAFT_BUILD_DATE) { $env:VECTORCRAFT_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
 
-Write-Output "Roidery $Version for Windows $Arch ($Target)"
+Write-Output "Your Embroidery $Version for Windows $Arch ($Target)"
 
 if (-not $SkipBuild) {
   # Static CRT: no VC++ redistributable needed. Scoped to the target so host build scripts and
@@ -89,17 +89,17 @@ foreach ($check in @(@('vectorcraft.exe', 2), @('vectorcraft-cli.exe', 3))) {
 $Stage = Join-Path $TargetDir "windows-package\$Arch"
 Remove-Item -Recurse -Force $Stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
-# Ship the binaries under Roidery's names.
-Copy-Item (Join-Path $Bin 'vectorcraft.exe') (Join-Path $Stage 'Roidery.exe')
-Copy-Item (Join-Path $Bin 'vectorcraft-cli.exe') (Join-Path $Stage 'roidery-cli.exe')
+# Ship the binaries under Your Embroidery's names.
+Copy-Item (Join-Path $Bin 'vectorcraft.exe') (Join-Path $Stage 'Your Embroidery.exe')
+Copy-Item (Join-Path $Bin 'vectorcraft-cli.exe') (Join-Path $Stage 'your-embroidery-cli.exe')
 
-& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'Roidery.exe') (Join-Path $Stage 'roidery-cli.exe')
+& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'Your Embroidery.exe') (Join-Path $Stage 'your-embroidery-cli.exe')
 
 # ---- MSI ---------------------------------------------------------------------------------------
-$Msi = Join-Path $Dist "roidery-$Version-windows-$Arch.msi"
+$Msi = Join-Path $Dist "your-embroidery-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {
-  wix build (Join-Path $PSScriptRoot 'roidery.wxs') -arch $Arch `
-    -d "Version=$MsiVersion" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\roidery-icon\roidery.ico')" `
+  wix build (Join-Path $PSScriptRoot 'your-embroidery.wxs') -arch $Arch `
+    -d "Version=$MsiVersion" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\your-embroidery-icon\your-embroidery.ico')" `
     -o $Msi
 }
 # wix writes its debug symbols (.wixpdb) next to the MSI; keep them out of the release assets.
@@ -107,7 +107,7 @@ Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Ms
 & (Join-Path $PSScriptRoot 'sign.ps1') $Msi
 
 # ---- portable zip ------------------------------------------------------------------------------
-$Portable = Join-Path $TargetDir "windows-package\roidery-$Version-windows-$Arch-portable"
+$Portable = Join-Path $TargetDir "windows-package\your-embroidery-$Version-windows-$Arch-portable"
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
 Copy-Item (Join-Path $Stage '*.exe') $Portable
@@ -121,7 +121,7 @@ if ($env:CRAFT_FONTS_DIR) {
     Copy-Item $ofl.FullName (Join-Path $Portable "OFL-$($ofl.Directory.Name).txt")
   }
 }
-$Zip = Join-Path $Dist "roidery-$Version-windows-$Arch-portable.zip"
+$Zip = Join-Path $Dist "your-embroidery-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip
 
@@ -129,8 +129,8 @@ Compress-Archive -Path $Portable -DestinationPath $Zip
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
 $HostArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
 if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
-  Invoke-Native 'roidery-cli --version' { & (Join-Path $Stage 'roidery-cli.exe') --version }
+  Invoke-Native 'your-embroidery-cli --version' { & (Join-Path $Stage 'your-embroidery-cli.exe') --version }
 } else {
-  Write-Output "skipping roidery-cli --version: an $Arch build doesn't run on this $HostArch machine"
+  Write-Output "skipping your-embroidery-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }
 Get-Item $Msi, $Zip | Format-Table Name, Length

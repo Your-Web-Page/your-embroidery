@@ -369,7 +369,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
             }
         }
     }
-    // Roidery: the stitch and realistic views cover the art with fabric and thread.
+    // Your Embroidery: the stitch and realistic views cover the art with fabric and thread.
     crate::stitchview::paint(app, &painter, &xf, rect);
     if let Some(look) = grid_look.filter(|_| !grids_in_back) {
         grid(&painter, &xf, doc.grid.spacing, doc.grid.subdivisions, look);
@@ -461,14 +461,14 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         }
         rulers(ui, full, &xf, app.hover_doc, app.session.general_unit(), origin_preview.unwrap_or_else(|| app.ruler_origin()), &t);
     }
-    // Roidery: the Embroidery workspace has no floating task bar.
+    // Your Embroidery: the Embroidery workspace has no floating task bar.
     if app.ui.task_bar && !revolve_edit && !crate::embroidery_workspace::hides_task_bar(app) && !app.session.tool_busy() && app.ui.screen_mode < 3 {
         task_bar(app, ui, &xf);
     }
     if app.ui.screen_mode < 3 {
         crate::free_transform::show(app, ui, xf.rect);
     }
-    // Roidery: View → Sew-Out Player.
+    // Your Embroidery: View → Sew-Out Player.
     crate::stitchview::player(app, ui, rect);
     // Cursor.
     if resp.hovered() {
@@ -572,6 +572,35 @@ fn handle_input(app: &mut VectorcraftApp, ui: &Ui, resp: &egui::Response, rect: 
     // double-taps) where it was seen last (#491).
     let at = hover.or_else(|| pointer.interact_pos().filter(|p| rect.contains(*p)));
     app.hover_doc = hover.map(|p| xf.to_doc(p));
+    // The machine file's start or end point is being picked: this click on the page sets it, and
+    // the Machine File dialog comes back. Escape drops the pick.
+    if let Some(what) = app.ui.pick_sew_point {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::Crosshair);
+        if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+            app.ui.pick_sew_point = None;
+            if let Err(e) = crate::machine_export::open(app) {
+                app.status(e);
+            }
+        } else if resp.clicked()
+            && let Some(p) = at
+        {
+            let d = xf.to_doc(p);
+            let key = match what {
+                crate::state::SewPointPick::Start => "start",
+                crate::state::SewPointPick::End => "end",
+            };
+            match app.run("stitch.setPoints", json!({ key: { "x": d.x, "y": d.y } })) {
+                Ok(_) => {
+                    app.ui.pick_sew_point = None;
+                    if let Err(e) = crate::machine_export::open(app) {
+                        app.status(e);
+                    }
+                }
+                Err(e) => app.status(e),
+            }
+        }
+        return;
+    }
     let view = app.view_info();
     touch_gestures(app, ui, rect, view);
     let drag: Option<Drag> = ui.data(|d| d.get_temp(drag_id()));
@@ -2033,7 +2062,7 @@ fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     let inner = rect.shrink2(vec2((rect.width() - 820.0).max(40.0) / 2.0, 60.0));
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(inner).layout(egui::Layout::top_down(egui::Align::Min)));
     let ui = &mut child;
-    ui.label(egui::RichText::new(tl!("Welcome to Roidery")).font(theme::semibold(26.0)).color(t.text));
+    ui.label(egui::RichText::new(tl!("Welcome to Your Embroidery")).font(theme::semibold(26.0)).color(t.text));
     ui.add_space(4.0);
     ui.label(egui::RichText::new(tl!("Embroidery digitizing — fast, open, scriptable.")).size(14.0).color(t.text_dim));
     ui.add_space(22.0);
@@ -2050,7 +2079,7 @@ fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     ui.add_space(28.0);
     ui.label(egui::RichText::new(tl!("Quickly start a new file")).font(theme::semibold(14.0)).color(t.text));
     ui.add_space(10.0);
-    // A few of New Document's presets (`file.newPresets`), as its cards: Roidery's hoops.
+    // A few of New Document's presets (`file.newPresets`), as its cards: Your Embroidery's hoops.
     let presets = ["Hoop 100 × 100 mm", "Hoop 130 × 180 mm", "Hoop 160 × 260 mm", "Hoop 200 × 200 mm", "Left Chest 95 × 95 mm", "Cap 130 × 60 mm"];
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = vec2(14.0, 14.0);

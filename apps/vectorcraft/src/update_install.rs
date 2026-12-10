@@ -1,8 +1,8 @@
-//! Roidery: install a downloaded, checked update (Help › Check for Updates…).
+//! Your Embroidery: install a downloaded, checked update (Help › Check for Updates…).
 //!
 //! - Windows: the `.msi` is saved in the temp folder and Windows Installer runs it with a
-//!   progress window; Roidery quits so the installer can replace it.
-//! - macOS: the `.dmg` is saved in Downloads and opened; the user drags Roidery to Applications.
+//!   progress window; Your Embroidery quits so the installer can replace it.
+//! - macOS: the `.dmg` is saved in Downloads and opened; the user drags Your Embroidery to Applications.
 //! - Linux AppImage: the running AppImage (`$APPIMAGE`) is replaced; the next start is the new
 //!   version.
 //! - Anything else (a `.deb`, a `.zip`…): saved in Downloads and shown in its folder.
@@ -30,7 +30,7 @@ pub fn install(name: &str, kind: &str, bytes: &[u8]) -> Result<Installed, String
     match kind {
         #[cfg(windows)]
         "msi" => {
-            let dir = std::env::temp_dir().join("Roidery Update");
+            let dir = std::env::temp_dir().join("Your Embroidery Update");
             std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
             let path = save(&dir, name, bytes)?;
             std::process::Command::new("msiexec")
@@ -45,7 +45,7 @@ pub fn install(name: &str, kind: &str, bytes: &[u8]) -> Result<Installed, String
         "AppImage" if std::env::var_os("APPIMAGE").is_some() => {
             let current = std::env::var_os("APPIMAGE").map(PathBuf::from).ok_or("not running from an AppImage")?;
             replace_appimage(&current, bytes)?;
-            Ok(Installed { quit: false, message: format!("Updated {}: open Roidery again to use the new version", current.display()) })
+            Ok(Installed { quit: false, message: format!("Updated {}: open Your Embroidery again to use the new version", current.display()) })
         }
         _ => {
             let path = save(&downloads(), name, bytes)?;
@@ -61,12 +61,12 @@ pub fn install(name: &str, kind: &str, bytes: &[u8]) -> Result<Installed, String
 }
 
 /// Write the new AppImage beside the running one, make it executable, then rename it over the
-/// old one (a running AppImage can be replaced: the old file stays open until Roidery quits).
+/// old one (a running AppImage can be replaced: the old file stays open until Your Embroidery quits).
 #[cfg(target_os = "linux")]
 fn replace_appimage(current: &Path, bytes: &[u8]) -> Result<(), String> {
     use std::os::unix::fs::PermissionsExt as _;
     let dir = current.parent().ok_or("the AppImage has no folder")?;
-    let tmp = dir.join(".roidery-update.AppImage");
+    let tmp = dir.join(".your-embroidery-update.AppImage");
     std::fs::write(&tmp, bytes).map_err(|e| format!("can't write {}: {e}", tmp.display()))?;
     std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o755)).map_err(|e| e.to_string())?;
     std::fs::rename(&tmp, current).map_err(|e| format!("can't replace {}: {e}", current.display()))
@@ -78,9 +78,9 @@ mod tests {
 
     #[test]
     fn other_kinds_are_saved() {
-        let dir = std::env::temp_dir().join(format!("roidery-update-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("your-embroidery-update-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let p = save(&dir, "roidery-9.0.0-linux-x86_64.deb", b"deb").unwrap();
+        let p = save(&dir, "your-embroidery-9.0.0-linux-x86_64.deb", b"deb").unwrap();
         assert_eq!(std::fs::read(&p).unwrap(), b"deb");
         std::fs::remove_dir_all(&dir).unwrap();
     }
@@ -89,9 +89,9 @@ mod tests {
     #[test]
     fn an_appimage_is_replaced_in_place() {
         use std::os::unix::fs::PermissionsExt as _;
-        let dir = std::env::temp_dir().join(format!("roidery-appimage-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("your-embroidery-appimage-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let app = dir.join("Roidery.AppImage");
+        let app = dir.join("Your Embroidery.AppImage");
         std::fs::write(&app, b"old").unwrap();
         replace_appimage(&app, b"new").unwrap();
         assert_eq!(std::fs::read(&app).unwrap(), b"new");

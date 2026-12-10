@@ -1,4 +1,4 @@
-//! Roidery: File → Export Worksheet… (`file.exportWorksheet`). Picks a file (PDF, PNG or SVG),
+//! Your Embroidery: File → Export Worksheet… (`file.exportWorksheet`). Picks a file (PDF, PNG or SVG),
 //! draws the production worksheet with `stitch.worksheet` in the interface language and writes it
 //! there (the web downloads it).
 

@@ -419,12 +419,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "",
         "{} opens the Save PDF dialog; with params = document.exportPdf options written to path (asked when missing; viewAfterSaving opens the file) → {path, bytes, warnings}",
     ),
-    ("help.about", "About Roidery", "", "{}"),
+    ("help.about", "About Your Embroidery", "", "{}"),
     (
         "help.checkForUpdates",
         "Check for Updates…",
         "",
-        "{quiet?} Roidery: read the update feed off the UI thread; not quiet: the Software Update dialog shows the answer (help.updateStatus follows it) → {checking}",
+        "{quiet?} Your Embroidery: read the update feed off the UI thread; not quiet: the Software Update dialog shows the answer (help.updateStatus follows it) → {checking}",
     ),
     (
         "help.updateStatus",
@@ -442,11 +442,11 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "help.installUpdate",
         "Install Update",
         "",
-        "{} hand the checked download to the system (Windows: the installer runs and Roidery quits) → {version, quit, message}",
+        "{} hand the checked download to the system (Windows: the installer runs and Your Embroidery quits) → {version, quit, message}",
     ),
     ("help.skipUpdate", "Skip This Version", "", "{} the daily check stops offering the version found"),
     ("help.commandPalette", "Search Commands…", "Cmd+Shift+/", "{}"),
-    ("app.quit", "Quit Roidery", "Cmd+Q", "{}"),
+    ("app.quit", "Quit Your Embroidery", "Cmd+Q", "{}"),
     (
         "ui.swatchOptions",
         "Swatch Options…",
@@ -2244,8 +2244,8 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
             // App menu from this entry and the other menus (About from Help, Settings from Edit,
             // Quit from File, Language and Appearance synthesized). It stays first: `from_tree`
             // gives the first menu the App role.
-            "Roidery",
-            vec![c("About Roidery", "help.about")],
+            "Your Embroidery",
+            vec![c("About Your Embroidery", "help.about")],
         ),
         (
             "File",
@@ -2925,10 +2925,10 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
                 c("VectorCraft on GitHub", "help.github"),
                 Sep,
                 c("Search Commands…", "help.commandPalette"),
-                todos("Roidery Help…", "F1"),
+                todos("Your Embroidery Help…", "F1"),
                 Sep,
                 c("Check for Updates…", "help.checkForUpdates"),
-                c("About Roidery", "help.about"),
+                c("About Your Embroidery", "help.about"),
             ],
         ),
     ]
@@ -3109,8 +3109,8 @@ pub fn menu_bar(app: &mut VectorcraftApp, ui: &mut egui::Ui) -> f32 {
     let mut clicked: Option<(String, Value)> = None;
     let tree = visible_tree(app);
     // No application menu in the window (as in Illustrator): the bar starts at File on every
-    // platform. The Roidery menu stays in the tree: the native Mac bar takes it from there.
-    let tree: Vec<(&str, Vec<Item>)> = tree.into_iter().filter(|(title, _)| *title != "Roidery").collect();
+    // platform. The app menu stays in the tree: the native Mac bar takes it from there.
+    let tree: Vec<(&str, Vec<Item>)> = tree.into_iter().filter(|(title, _)| *title != "Your Embroidery").collect();
     let (end, open) = egui::MenuBar::new()
         .ui(ui, |ui| {
             let mut titles = Vec::with_capacity(tree.len());
@@ -3540,7 +3540,7 @@ pub struct MenuEntry {
 }
 
 /// Flattened menu for `ui.menu.list`.
-/// The menus as the current workspace shows them (Roidery's Embroidery workspace hides some).
+/// The menus as the current workspace shows them (Your Embroidery's Embroidery workspace hides some).
 pub fn visible_tree(app: &VectorcraftApp) -> Vec<(&'static str, Vec<Item>)> {
     menu_tree_named(app.session.prefs.font_names_in_english)
         .into_iter()
@@ -3997,7 +3997,7 @@ mod tests {
         for t in titles {
             assert!(shown.iter().any(|s| s == t), "{t} missing from {shown:?}");
         }
-        assert!(!shown.iter().any(|s| s == "Roidery"), "{shown:?}");
+        assert!(!shown.iter().any(|s| s == "Your Embroidery"), "{shown:?}");
     }
 
     #[test]

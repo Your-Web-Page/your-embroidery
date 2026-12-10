@@ -1,4 +1,4 @@
-//! Roidery: the Check Design panel. Lists what will sew badly (`stitch.check`), errors first:
+//! Your Embroidery: the Check Design panel. Lists what will sew badly (`stitch.check`), errors first:
 //! clicking a problem selects its objects and brings it into view, and Fix runs the command that
 //! fixes it. While the panel is open the canvas rings each problem where it is (`paint`).
 

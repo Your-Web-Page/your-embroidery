@@ -50,7 +50,7 @@ pub fn app_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
             let menus_end = if app.services.native_menu.is_some() { ui.cursor().min.x } else { menus::menu_bar(app, ui) };
             // The right-side group fills the space after the menus from the right; when it runs
             // short, the search icon goes first (the palette stays under its shortcut), then the
-            // workspace switcher narrows (Roidery has no Discord button).
+            // workspace switcher narrows (Your Embroidery has no Discord button).
             let full = ui.max_rect();
             let right_edge = if custom { full.right() - titlebar::WIDTH - 10.0 } else { full.right() };
             let right = egui::Rect::from_min_max(egui::pos2(menus_end + 8.0, full.top()), egui::pos2(right_edge, full.bottom()));
@@ -87,7 +87,7 @@ pub fn app_bar(app: &mut VectorcraftApp, ui: &mut Ui) {
                 }
             }
             if app.services.native_menu.is_some() {
-                let title = ui.painter().layout_no_wrap("Roidery".into(), egui::FontId::proportional(13.5), t.text);
+                let title = ui.painter().layout_no_wrap("Your Embroidery".into(), egui::FontId::proportional(13.5), t.text);
                 let title_rect = egui::Rect::from_center_size(full.center(), title.size());
                 // Keep the title centered only while the interactive groups leave room for it.
                 if title_rect.left() >= menus_end + 8.0 && title_rect.right() <= ui.min_rect().left() - 8.0 {
@@ -114,7 +114,7 @@ pub fn system_title_bar(app: &VectorcraftApp) -> bool {
 /// marks unsaved changes, like the `*` in the document tabs), or just the app name with no
 /// document open.
 pub fn window_title(app: &VectorcraftApp) -> String {
-    app.session.active().map(|d| format!("{}{} \u{2014} Roidery", if d.is_dirty() { "*" } else { "" }, d.title())).unwrap_or_else(|| "Roidery".into())
+    app.session.active().map(|d| format!("{}{} \u{2014} Your Embroidery", if d.is_dirty() { "*" } else { "" }, d.title())).unwrap_or_else(|| "Your Embroidery".into())
 }
 
 /// Keep the OS window title (and the taskbar / Alt-Tab entry) on the active file. Sends
@@ -1189,17 +1189,17 @@ mod tests {
 
     #[test]
     fn window_title_with_no_document_is_the_app_name() {
-        assert_eq!(super::window_title(&title_test_app(true)), "Roidery");
+        assert_eq!(super::window_title(&title_test_app(true)), "Your Embroidery");
     }
 
     #[test]
     fn window_title_follows_the_active_file() {
         let mut app = title_test_app(true);
         app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
-        assert_eq!(super::window_title(&app), "foo.svg \u{2014} Roidery");
+        assert_eq!(super::window_title(&app), "foo.svg \u{2014} Your Embroidery");
         // Unsaved changes gain a `*` prefix, like the `*` in the document tabs.
         app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-        assert_eq!(super::window_title(&app), "*foo.svg \u{2014} Roidery");
+        assert_eq!(super::window_title(&app), "*foo.svg \u{2014} Your Embroidery");
     }
 
     #[test]
@@ -1233,11 +1233,11 @@ mod tests {
         let ctx = egui::Context::default();
         crate::theme::install_fonts(&ctx);
         super::sync_window_title(&mut app, &ctx);
-        assert_eq!(app.last_window_title, "Roidery");
+        assert_eq!(app.last_window_title, "Your Embroidery");
         let mut out = ctx.run_ui(egui::RawInput::default(), |_| {});
         out.textures_delta.clear();
         let cmds = out.viewport_output.remove(&egui::ViewportId::ROOT).map(|v| v.commands).unwrap_or_default();
-        assert!(cmds.iter().any(|c| matches!(c, egui::ViewportCommand::Title(t) if t == "Roidery")), "{cmds:?}");
+        assert!(cmds.iter().any(|c| matches!(c, egui::ViewportCommand::Title(t) if t == "Your Embroidery")), "{cmds:?}");
         // Same document state again: the cached title stops a repeat command.
         super::sync_window_title(&mut app, &ctx);
         let mut out = ctx.run_ui(egui::RawInput::default(), |_| {});
@@ -1246,7 +1246,7 @@ mod tests {
         assert!(!cmds.iter().any(|c| matches!(c, egui::ViewportCommand::Title(_))), "repeat Title: {cmds:?}");
         app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
         super::sync_window_title(&mut app, &ctx);
-        assert_eq!(app.last_window_title, "foo.svg \u{2014} Roidery");
+        assert_eq!(app.last_window_title, "foo.svg \u{2014} Your Embroidery");
     }
 }
 
@@ -1353,12 +1353,12 @@ mod visual_regressions {
                             _ => None,
                         })
                         .collect();
-                    let title = texts.iter().find(|text| text.galley.job.text == "Roidery");
+                    let title = texts.iter().find(|text| text.galley.job.text == "Your Embroidery");
                     if width >= 1280.0 {
                         assert!(title.is_some(), "the title remains visible when the header has room");
                     }
                     if let Some(title) = title {
-                        for text in texts.iter().filter(|text| text.galley.job.text != "Roidery") {
+                        for text in texts.iter().filter(|text| text.galley.job.text != "Your Embroidery") {
                             assert!(
                                 !title.visual_bounding_rect().intersects(text.visual_bounding_rect()),
                                 "{width}: title overlaps {:?}",

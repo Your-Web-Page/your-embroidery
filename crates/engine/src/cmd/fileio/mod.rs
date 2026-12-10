@@ -577,7 +577,7 @@ pub const FORMATS: &[Format] = &[
         raster: false,
         options: eps::OPTIONS,
     },
-    // Roidery: machine embroidery files open for editing (they're written by stitch.export).
+    // Your Embroidery: machine embroidery files open for editing (they're written by stitch.export).
     Format {
         id: "dst",
         label: "Tajima DST",
@@ -723,7 +723,7 @@ pub const OPEN_EXTS: &[&str] = &[
     "emf",
     "wmf",
     "eps",
-    // Roidery: machine embroidery files.
+    // Your Embroidery: machine embroidery files.
     "dst",
     "pes",
     "jef",

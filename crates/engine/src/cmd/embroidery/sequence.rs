@@ -1,9 +1,9 @@
-//! Roidery: the sewing sequence behind the Sequencer panel. Objects sew in paint order (bottom to
+//! Your Embroidery: the sewing sequence behind the Sequencer panel. Objects sew in paint order (bottom to
 //! top), so changing the sequence moves objects in the layer stack.
 
 use std::collections::HashMap;
 
-use roidery_plan::PlanSettings;
+use your_embroidery_plan::PlanSettings;
 use serde_json::{Value, json};
 use vectorcraft_doc::{Document, NodeId, NodeKind};
 
@@ -13,7 +13,7 @@ use crate::cmd::{EngineError, Result, bad, id_param};
 
 /// One row of the sequence: an object's sewn part (no part: it sews nothing), its settings,
 /// whether they're automatic, and its stitches.
-type Step<'a> = (NodeId, Option<super::Part>, roidery_stitch::StitchSettings, bool, Option<&'a roidery_plan::PlanObject>);
+type Step<'a> = (NodeId, Option<super::Part>, your_embroidery_stitch::StitchSettings, bool, Option<&'a your_embroidery_plan::PlanObject>);
 
 /// Points of a row's thumbnail at most.
 const THUMB_POINTS: usize = 240;
@@ -35,7 +35,7 @@ fn listed_objects(d: &Document) -> Vec<NodeId> {
 }
 
 /// A row's stitches for its thumbnail: every k-th, mm.
-fn thumb(o: &roidery_plan::PlanObject) -> Value {
+fn thumb(o: &your_embroidery_plan::PlanObject) -> Value {
     let n = o.stitches.len();
     let k = n.div_ceil(THUMB_POINTS).max(1);
     let pts: Vec<[f64; 2]> = o.stitches.iter().step_by(k).map(|p| [(p.x * 10.0).round() / 10.0, (p.y * 10.0).round() / 10.0]).collect();
@@ -64,7 +64,7 @@ pub(super) fn sequence(s: &mut Session, p: &Value) -> Result<Value> {
     let mut rows = vec![];
     // Colour blocks: runs of objects that sew in the same thread (objects without stitches
     // don't break a run).
-    let mut colors: Vec<(roidery_formats::Thread, Vec<u64>, usize)> = vec![];
+    let mut colors: Vec<(your_embroidery_formats::Thread, Vec<u64>, usize)> = vec![];
     for (id, part, st, auto, o) in &steps {
         // Unnamed text goes by its words.
         let name = d

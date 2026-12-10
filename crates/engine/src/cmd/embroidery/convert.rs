@@ -1,10 +1,10 @@
-//! Roidery: Convert to Satin Rails. Each closed shape becomes Satin Rails columns (two rails with
-//! rungs, stitch type `satinBlocks`) along its spine (`roidery_stitch::medial`), filled and sewn in
+//! Your Embroidery: Convert to Satin Rails. Each closed shape becomes Satin Rails columns (two rails with
+//! rungs, stitch type `satinBlocks`) along its spine (`your_embroidery_stitch::medial`), filled and sewn in
 //! the shape's colour just above it; the shape stays, hidden, so showing it again goes back. A
 //! Satin Rails is the object's fill part: it covers the shape, as tatami would.
 
-use roidery_stitch::medial::{self, WIDE_MM};
-use roidery_stitch::{StitchSettings, StitchType};
+use your_embroidery_stitch::medial::{self, WIDE_MM};
+use your_embroidery_stitch::{StitchSettings, StitchType};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::Node;
@@ -19,7 +19,7 @@ pub(super) fn convert(s: &mut Session, p: &Value) -> Result<Value> {
     convert_by(s, p, "stitch.convertToSatin", medial::Method::Centerline)
 }
 
-/// `stitch.convertToSatinClassic`: Roidery's first way, kept to compare.
+/// `stitch.convertToSatinClassic`: Your Embroidery's first way, kept to compare.
 pub(super) fn convert_classic(s: &mut Session, p: &Value) -> Result<Value> {
     convert_by(s, p, "stitch.convertToSatinClassic", medial::Method::Classic)
 }

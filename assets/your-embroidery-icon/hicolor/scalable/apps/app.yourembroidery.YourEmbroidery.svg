@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="tile"><polygon points="256,18 462,136 462,376 256,494 50,376 50,136"/></clipPath>
+    <radialGradient id="cloth" cx="0.42" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#fbf6ff"/>
+      <stop offset="1" stop-color="#eadff4"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="#2e2156"/>
+    <!-- A hexagonal badge replaces the circular hoop. -->
+    <polygon points="256,18 462,136 462,376 256,494 50,376 50,136" fill="#c58ec8"/>
+    <polygon points="256,44 438,149 438,363 256,468 74,363 74,149" fill="#9b67b2"/>
+    <polygon points="256,70 414,161 414,351 256,442 98,351 98,161" fill="#d0a8dd"/>
+    <polygon points="256,96 388,172 388,340 256,416 124,340 124,172" fill="url(#cloth)"/>
+    <!-- A running stitch follows the hexagon. -->
+    <polygon points="256,112 376,181 376,331 256,400 136,331 136,181" fill="none" stroke="#ec4899" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 12" opacity="0.85"/>
+    <!-- An original EY monogram, sewn in paired purple and pink satin. -->
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Purple E. -->
+      <path d="M178 196 V364 M178 196 H278 M178 280 H258 M178 364 H278" stroke="#4c1d95" stroke-width="56" transform="translate(4 6)" opacity="0.35"/>
+      <path d="M178 196 V364 M178 196 H278 M178 280 H258 M178 364 H278" stroke="#7c3aed" stroke-width="52"/>
+      <path d="M178 196 V364 M178 196 H278 M178 280 H258 M178 364 H278" stroke="#a78bfa" stroke-width="18" opacity="0.5" transform="translate(-7 -7)"/>
+      <path d="M178 196 V364 M178 196 H278 M178 280 H258 M178 364 H278" stroke="#4c1d95" stroke-width="52" stroke-linecap="butt" stroke-dasharray="2.2 6.8" opacity="0.4"/>
+      <!-- Pink Y woven through the E. -->
+      <path d="M268 196 L318 258 L368 196 M318 258 V364" stroke="#831843" stroke-width="56" transform="translate(4 6)" opacity="0.35"/>
+      <path d="M268 196 L318 258 L368 196 M318 258 V364" stroke="#db2777" stroke-width="52"/>
+      <path d="M268 196 L318 258 L368 196 M318 258 V364" stroke="#f472b6" stroke-width="18" opacity="0.5" transform="translate(-7 -7)"/>
+      <path d="M268 196 L318 258 L368 196 M318 258 V364" stroke="#9d174d" stroke-width="52" stroke-linecap="butt" stroke-dasharray="2.2 6.8" opacity="0.4"/>
+    </g>
+  </g>
+</svg>

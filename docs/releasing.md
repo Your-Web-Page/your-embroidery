@@ -1,12 +1,12 @@
-# Releasing Roidery
+# Releasing Your Embroidery
 
 Every push to the `release` branch runs `.github/workflows/release.yml`. The workflow builds
 installers for macOS, Windows, Linux and FreeBSD, plus the web build, and creates or updates a
-**draft** GitHub Release named `Roidery v<version>`. Nobody sees a draft until a maintainer
+**draft** GitHub Release named `Your Embroidery v<version>`. Nobody sees a draft until a maintainer
 publishes it.
 
-User-facing names say **Roidery**. Files, binaries and ids stay lowercase
-(`roidery-<version>-<platform>-<arch>.<ext>`, `app.roidery.Roidery`).
+User-facing names say **Your Embroidery**. Files, binaries and ids stay lowercase
+(`your-embroidery-<version>-<platform>-<arch>.<ext>`, `app.yourembroidery.YourEmbroidery`).
 
 ## The CI build on every push (a pre-release, not the official release)
 
@@ -45,10 +45,10 @@ The release job then fails with `HTTP 403: Resource not accessible by integratio
    ```
 
    Commit the change (`Cargo.toml` + `Cargo.lock`) through the normal review flow, as a
-   `Release: Roidery v0.4.0` commit whose message says what changed for users.
+   `Release: Your Embroidery v0.4.0` commit whose message says what changed for users.
 2. **Merge `main` into `release`** (or fast-forward it) and push. The workflow starts by itself.
 3. **Wait for the draft.** When every job is done (macOS notarization is the slow part), the
-   Releases page has a draft `Roidery v0.4.0`, targeting the pushed commit, with every
+   Releases page has a draft `Your Embroidery v0.4.0`, targeting the pushed commit, with every
    artifact and `SHA256SUMS.txt`. The notes are generated from the merged pull requests.
 4. **Check it.** Download an installer or two and read the job summaries. A `::warning::` there
    means a signing secret was missing and that artifact is unsigned.
@@ -67,18 +67,18 @@ environment, which only the `release` branch can use, so pick that branch in the
 
 | Platform | Artifacts | Built on |
 |---|---|---|
-| macOS 11+ (universal: Apple silicon and Intel) | `roidery-<v>-macos-universal.dmg`, `roidery-cli-<v>-macos-universal.zip` | `macos-15` |
-| Windows x64 | `roidery-<v>-windows-x64.msi`, `roidery-<v>-windows-x64-portable.zip` | `windows-latest` |
-| Windows x86 (32-bit) | `roidery-<v>-windows-x86.msi`, `roidery-<v>-windows-x86-portable.zip` | `windows-latest` |
-| Windows on ARM64 | `roidery-<v>-windows-arm64.msi`, `roidery-<v>-windows-arm64-portable.zip` | `windows-latest` (cross-compiled) |
-| Linux x86_64 | `roidery-<v>-linux-x86_64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04` |
-| Linux aarch64 | `roidery-<v>-linux-aarch64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04-arm` |
-| FreeBSD 14 x86_64 | `roidery-<v>-freebsd-x86_64.tar.gz` | a FreeBSD 14.3 VM on `ubuntu-latest` |
-| Web | `roidery-web-<v>.zip`, a static site (see [`packaging/web/README.md`](../packaging/web/README.md)) | `ubuntu-latest` |
+| macOS 11+ (universal: Apple silicon and Intel) | `your-embroidery-<v>-macos-universal.dmg`, `your-embroidery-cli-<v>-macos-universal.zip` | `macos-15` |
+| Windows x64 | `your-embroidery-<v>-windows-x64.msi`, `your-embroidery-<v>-windows-x64-portable.zip` | `windows-latest` |
+| Windows x86 (32-bit) | `your-embroidery-<v>-windows-x86.msi`, `your-embroidery-<v>-windows-x86-portable.zip` | `windows-latest` |
+| Windows on ARM64 | `your-embroidery-<v>-windows-arm64.msi`, `your-embroidery-<v>-windows-arm64-portable.zip` | `windows-latest` (cross-compiled) |
+| Linux x86_64 | `your-embroidery-<v>-linux-x86_64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04` |
+| Linux aarch64 | `your-embroidery-<v>-linux-aarch64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04-arm` |
+| FreeBSD 14 x86_64 | `your-embroidery-<v>-freebsd-x86_64.tar.gz` | a FreeBSD 14.3 VM on `ubuntu-latest` |
+| Web | `your-embroidery-web-<v>.zip`, a static site (see [`packaging/web/README.md`](../packaging/web/README.md)) | `ubuntu-latest` |
 
-`roidery --version` and `roidery-cli --version` print the version from `Cargo.toml`. (Cargo still
+`your-embroidery --version` and `your-embroidery-cli --version` print the version from `Cargo.toml`. (Cargo still
 builds them as `vectorcraft` and `vectorcraft-cli`, VectorCraft's names, so merges from upstream
-stay clean; the packaging scripts install them under Roidery's names.)
+stay clean; the packaging scripts install them under Your Embroidery's names.)
 
 **Fonts.** Every build job checks out [craft-fonts](https://github.com/storytold/craft-fonts) at a
 pinned commit (the `ref:` of its craft-fonts checkout step) and builds with `CRAFT_FONTS_DIR` and
@@ -91,14 +91,14 @@ The rules are in craftrules `standards/fonts.md`, the build option in
 ### macOS
 
 `packaging/macos/package.sh` builds `aarch64-apple-darwin` and `x86_64-apple-darwin` with
-`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo` and assembles `Roidery.app`:
+`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo` and assembles `Your Embroidery.app`:
 
-- `Info.plist` is generated from `Info.plist.in` (bundle id `app.roidery.Roidery`,
+- `Info.plist` is generated from `Info.plist.in` (bundle id `app.yourembroidery.YourEmbroidery`,
   `LSMinimumSystemVersion` 11.0, the version and the build commit). The icon is
-  `assets/roidery-icon/roidery.icns`. `cargo xtask bundle` fills in the same template for its
+  `assets/your-embroidery-icon/your-embroidery.icns`. `cargo xtask bundle` fills in the same template for its
   development app.
 - **Document types:** `Info.plist.in` declares every format File › Open reads, so Finder opens
-  them with Roidery (double-click, Open With, a drop on the Dock icon). Roidery owns its own
+  them with Your Embroidery (double-click, Open With, a drop on the Dock icon). Your Embroidery owns its own
   formats and is an alternate for the others. A test keeps the list in step with the engine's
   `OPEN_EXTS`. AppKit hands the files to the app as open-document events, which
   `apps/vectorcraft/src/open_documents.rs` opens like files named on the command line.
@@ -109,7 +109,7 @@ The rules are in craftrules `standards/fonts.md`, the build option in
   ticket is stapled and checked with `stapler validate` and `spctl`. The app goes on a DMG
   (`hdiutil makehybrid` and `convert`, with an `Applications` link to drag onto), which is signed,
   notarized and stapled too.
-- **CLI:** the universal `roidery-cli` is signed the same way, zipped, and the zip is
+- **CLI:** the universal `your-embroidery-cli` is signed the same way, zipped, and the zip is
   notarized. A bare executable can't hold a stapled ticket, so Gatekeeper looks the CLI's ticket up
   online the first time a downloaded copy runs.
 
@@ -128,14 +128,14 @@ so neither the MSI nor the portable zip needs the Visual C++ redistributable. Th
 to the target triple, so host build scripts aren't affected.
 
 - Before packaging, the script checks each binary's PE machine type against `-Arch` (an x64 build
-  can never ship labelled arm64), that `Roidery.exe` is a GUI program (no console window) and
-  that `roidery-cli.exe` is a console program.
-- `roidery.wxs` (WiX) is a per-machine install into Program Files with a Start Menu shortcut
-  and an App Paths entry (Win+R `Roidery`). Same-version upgrades are allowed, so release
+  can never ship labelled arm64), that `Your Embroidery.exe` is a GUI program (no console window) and
+  that `your-embroidery-cli.exe` is a console program.
+- `your-embroidery.wxs` (WiX) is a per-machine install into Program Files with a Start Menu shortcut
+  and an App Paths entry (Win+R `Your Embroidery`). Same-version upgrades are allowed, so release
   candidates replace each other.
 - The ARM64 build is cross-compiled on the x64 runner. `.github/workflows/windows-arm64.yml`
   installs that MSI on a Windows 11 ARM64 runner, checks that both installed programs are ARM64,
-  runs `roidery-cli --version` natively and uninstalls.
+  runs `your-embroidery-cli --version` natively and uninstalls.
 - **Signing:** `packaging/windows/sign.ps1` signs both `.exe` files and then the `.msi` with
   `signtool` (SHA-256, RFC 3161 timestamp), using whichever material is present:
   1. a `.pfx` certificate (`WINDOWS_CERTIFICATE`, base64, and `WINDOWS_CERTIFICATE_PASSWORD`), or
@@ -158,7 +158,7 @@ glibc 2.35 or newer: Ubuntu 22.04+, Debian 12+, Fedora 36+ and RHEL 10. Moving t
 image raises that floor, so do it deliberately. After packaging, the job prints the `.deb`'s
 metadata and contents, runs `ldd` on the binary and runs each AppImage with `--version`.
 
-`packaging/linux/flatpak/app.roidery.Roidery.yml` is a Flatpak manifest ready for a
+`packaging/linux/flatpak/app.yourembroidery.YourEmbroidery.yml` is a Flatpak manifest ready for a
 Flathub submission (its header says how to build it). The release doesn't build a Flatpak; the
 workflows only check the manifest's id.
 
@@ -167,7 +167,7 @@ workflows only check the manifest's id.
 GitHub has no FreeBSD runners, so the job builds in a FreeBSD 14.3 VM on `ubuntu-latest` (the same
 image as `.github/workflows/freebsd.yml`). `packaging/freebsd/package.sh` writes a
 `/usr/local`-style tree; users install it with
-`tar -xzf roidery-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
+`tar -xzf your-embroidery-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
 
 ### Web
 
@@ -179,7 +179,7 @@ files for common hosts.
 ## The draft release
 
 The last job waits for every build, downloads their artifacts, writes `SHA256SUMS.txt` and creates
-the draft `Roidery v<version>` with notes generated from the merged pull requests. If the draft
+the draft `Your Embroidery v<version>` with notes generated from the merged pull requests. If the draft
 already exists, it replaces its assets and keeps it a draft. If that version is already published,
 the job fails and asks for a version bump (`cargo xtask version set`).
 
@@ -198,15 +198,15 @@ warning, never a failed build.
 
 ## Update feed
 
-Roidery's Help › Check for Updates… reads an update feed: `roidery-update.json`, published with the
+Your Embroidery's Help › Check for Updates… reads an update feed: `your-embroidery-update.json`, published with the
 release. Write it from the release's files once they're built:
 
 ```sh
 cargo xtask update-feed --base-url https://github.com/<owner>/<repo>/releases/download/v<version> \
-  --notes notes.txt --date 2026-10-20 --out dist/release/roidery-update.json dist/release/roidery-*
+  --notes notes.txt --date 2026-10-20 --out dist/release/your-embroidery-update.json dist/release/your-embroidery-*
 ```
 
 Upload it as a release asset with the installers. Build the app with
-`ROIDERY_UPDATE_URL=https://github.com/<owner>/<repo>/releases/latest/download/roidery-update.json`
+`YOUR_EMBROIDERY_UPDATE_URL=https://github.com/<owner>/<repo>/releases/latest/download/your-embroidery-update.json`
 so every copy finds the newest release's feed. Each download in the feed carries its SHA-256 and
 size; the app refuses a download that doesn't match.

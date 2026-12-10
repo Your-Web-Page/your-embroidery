@@ -1,6 +1,6 @@
-//! Roidery: the realistic view on the GPU. Each stitch is drawn as a thread: a capsule as wide
+//! Your Embroidery: the realistic view on the GPU. Each stitch is drawn as a thread: a capsule as wide
 //! as the thread, shaded as two twisted plies lit from the top left with a sheen along the
-//! fibres, over a soft shadow on the fabric. The lighting is `roidery_mockup::shade`'s, in WGSL
+//! fibres, over a soft shadow on the fabric. The lighting is `your_embroidery_mockup::shade`'s, in WGSL
 //! (keep the two in step): it shows on white and black thread, and a colour looks the same at
 //! every zoom. Stitches are uploaded once per document revision as instances; panning, zooming
 //! and the sew-out player only change a few uniforms.
@@ -194,9 +194,9 @@ struct Resources {
 pub fn install(rs: &egui_wgpu::RenderState) {
     let device = &rs.device;
     let shader =
-        device.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("roidery threads"), source: wgpu::ShaderSource::Wgsl(SHADER.into()) });
+        device.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("your-embroidery threads"), source: wgpu::ShaderSource::Wgsl(SHADER.into()) });
     let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-        label: Some("roidery threads"),
+        label: Some("your-embroidery threads"),
         entries: &[wgpu::BindGroupLayoutEntry {
             binding: 0,
             visibility: wgpu::ShaderStages::VERTEX_FRAGMENT,
@@ -205,7 +205,7 @@ pub fn install(rs: &egui_wgpu::RenderState) {
         }],
     });
     let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-        label: Some("roidery threads"),
+        label: Some("your-embroidery threads"),
         bind_group_layouts: &[Some(&layout)],
         immediate_size: 0,
     });
@@ -215,7 +215,7 @@ pub fn install(rs: &egui_wgpu::RenderState) {
         operation: wgpu::BlendOperation::Add,
     };
     let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-        label: Some("roidery threads"),
+        label: Some("your-embroidery threads"),
         layout: Some(&pipeline_layout),
         vertex: wgpu::VertexState {
             module: &shader,
@@ -251,10 +251,10 @@ pub fn install(rs: &egui_wgpu::RenderState) {
             mapped_at_creation: false,
         })
     };
-    let uniforms = [uniform("roidery thread shadows"), uniform("roidery threads")];
+    let uniforms = [uniform("your-embroidery thread shadows"), uniform("your-embroidery threads")];
     let bind = |b: &wgpu::Buffer| {
         device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: Some("roidery threads"),
+            label: Some("your-embroidery threads"),
             layout: &layout,
             entries: &[wgpu::BindGroupEntry { binding: 0, resource: b.as_entire_binding() }],
         })
@@ -353,7 +353,7 @@ impl egui_wgpu::CallbackTrait for Callback {
             let (bytes, before) = instances(&self.preview);
             r.instances = (!bytes.is_empty()).then(|| {
                 device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
-                    label: Some("roidery stitches"),
+                    label: Some("your-embroidery stitches"),
                     contents: &bytes,
                     usage: wgpu::BufferUsages::VERTEX,
                 })

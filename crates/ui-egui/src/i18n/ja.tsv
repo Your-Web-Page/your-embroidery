@@ -14,7 +14,7 @@
 # tested) — and the status and error messages (`@msg` rows at the end, `COMPLETE_MESSAGES`, tested).
 # Left in English on purpose (`MENU_KEEP_AS_IS` in the tests): the product name, language
 # names, OpenType, the built-in workspace names and the bracketed perspective grid preset names.
-	About Roidery	Roidery について
+	About Your Embroidery	Your Embroidery について
 	All Scripts	すべての文字
 	Anchors:	アンカー:
 	Any Kind	すべての種類
@@ -68,7 +68,7 @@
 	Medium Dark	やや暗い
 	Medium Light	やや明るい
 	Light	明るい
-	Quit Roidery	Roidery を終了
+	Quit Your Embroidery	Your Embroidery を終了
 	File	ファイル
 	New…	新規…
 	New from Template…	テンプレートから新規…
@@ -646,7 +646,7 @@
 	Help	ヘルプ
 	VectorCraft on GitHub	GitHub の VectorCraft
 	Search Commands…	コマンドを検索…
-	Roidery Help…	Roidery ヘルプ…
+	Your Embroidery Help…	Your Embroidery ヘルプ…
 	Preview	プレビュー
 	Show Edges	エッジを表示
 	Show Corner Widget	コーナーウィジェットを表示
@@ -831,7 +831,7 @@
 	Appearance Panel	アピアランスパネル
 	Appearance of Black	ブラックのアピアランス
 	Appearance panel	アピアランスパネル
-	Applies the next time Roidery starts.	Roidery の次回起動時に適用されます。
+	Applies the next time Your Embroidery starts.	Your Embroidery の次回起動時に適用されます。
 	Applies when the linked file is relinked or updated.	リンクファイルを再リンクまたは更新したときに適用されます。
 	Apply Brush	ブラシを適用
 	Apply Character Style	文字スタイルを適用
@@ -2828,7 +2828,7 @@
 	Variable Width Profile	可変幅プロファイル
 	Variation:	バリエーション:
 	Vector Halftone	ベクトルハーフトーン
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Roidery は前回正常に終了しませんでした。次のドキュメントに未保存の変更があります:
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Your Embroidery は前回正常に終了しませんでした。次のドキュメントに未保存の変更があります:
 	Vectors	ベクター
 	Version {version} — open-source embroidery digitizing in pure Rust.	バージョン {version} — Rust だけで書かれたオープンソースの刺繍デジタイズアプリ。
 	Version:	バージョン:
@@ -2849,7 +2849,7 @@
 	Web Shift	Web シフト
 	Web Snap:	Web スナップ:
 	Weight:	線幅:
-	Welcome to Roidery	Roidery へようこそ
+	Welcome to Your Embroidery	Your Embroidery へようこそ
 	When pasting text	テキストをペーストするとき
 	White	白
 	Widget Position:	ウィジェットの位置:
@@ -4324,7 +4324,7 @@ lighting	Light	ライト
 	Softness	柔らかさ
 	Ambient Light	環境光
 	Light behind the object	オブジェクトの背後のライト
-# Roidery
+# Your Embroidery
 	Stitch View	ステッチ表示
 	Realistic View	リアル表示
 	Vector View	ベクター表示
@@ -4384,19 +4384,19 @@ lighting	Light	ライト
 	Software Update	ソフトウェアアップデート
 	Check for updates automatically	アップデートを自動的に確認
 	The browser version is always up to date.	ブラウザー版は常に最新です。
-	Updates aren't set up for this copy of Roidery.	この Roidery ではアップデートが設定されていません。
+	Updates aren't set up for this copy of Your Embroidery.	この Your Embroidery ではアップデートが設定されていません。
 	Checking for updates…	アップデートを確認中…
-	Roidery {version} is up to date.	Roidery {version} は最新です。
+	Your Embroidery {version} is up to date.	Your Embroidery {version} は最新です。
 	Couldn't check for updates.	アップデートを確認できませんでした。
-	Roidery {version} is available	Roidery {version} を利用できます
+	Your Embroidery {version} is available	Your Embroidery {version} を利用できます
 	You have {version}.	現在のバージョンは {version} です。
 	Download and Install	ダウンロードしてインストール
 	There's no installer for this computer in this release.	このリリースにはこのコンピューター用のインストーラーがありません。
-	Downloading Roidery {version}…	Roidery {version} をダウンロード中…
-	Roidery {version} is ready to install.	Roidery {version} をインストールする準備ができました。
-	Roidery quits and the installer opens. Save your work first.	Roidery が終了してインストーラーが開きます。先に作業を保存してください。
-	The disk image opens: drag Roidery to Applications.	ディスクイメージが開きます。Roidery をアプリケーションにドラッグしてください。
-	Roidery is replaced; open it again to use the new version.	Roidery が置き換えられます。新しいバージョンを使うにはもう一度開いてください。
+	Downloading Your Embroidery {version}…	Your Embroidery {version} をダウンロード中…
+	Your Embroidery {version} is ready to install.	Your Embroidery {version} をインストールする準備ができました。
+	Your Embroidery quits and the installer opens. Save your work first.	Your Embroidery が終了してインストーラーが開きます。先に作業を保存してください。
+	The disk image opens: drag Your Embroidery to Applications.	ディスクイメージが開きます。Your Embroidery をアプリケーションにドラッグしてください。
+	Your Embroidery is replaced; open it again to use the new version.	Your Embroidery が置き換えられます。新しいバージョンを使うにはもう一度開いてください。
 	The download opens in its folder.	ダウンロードしたファイルがフォルダーに表示されます。
 	Install	インストール
 	Satin Blocks Tool	サテンブロックツール
@@ -4518,11 +4518,11 @@ lighting	Light	ライト
 	Sew Fill First	塗りを先に縫う
 	Sew Stroke First	線を先に縫う
 	Sewing Order of Fill and Stroke	塗りと線の縫い順
-# Roidery: lettering in embroidery and computer fonts.
+# Your Embroidery: lettering in embroidery and computer fonts.
 	Add Lettering…	文字を追加…
 	Lettering Fonts	文字刺繍フォント
 	Add Ink/Stitch fonts of your own to {folder}	自分の Ink/Stitch フォントは {folder} に追加できます
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	このコンピューターにインストールされている任意のフォント。Roidery が各文字の輪郭をステッチで埋めるため、大きく太い文字に最適です。
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	このコンピューターにインストールされている任意のフォント。Your Embroidery が各文字の輪郭をステッチで埋めるため、大きく太い文字に最適です。
 	Built-in	内蔵
 	Built-in satin font	内蔵のサテンフォント
 	Change Lettering Font	文字刺繍のフォントを変更
@@ -4543,7 +4543,7 @@ lighting	Light	ライト
 	Type the text to add.	追加するテキストを入力してください。
 	Yours	自分のフォント
 	Line spacing	行間
-# Roidery: the embroidery bar and stitch overlays.
+# Your Embroidery: the embroidery bar and stitch overlays.
 	Add this text as lettering in an embroidery font	このテキストを刺繍フォントの文字として追加
 	Border	縁取り
 	Center in Hoop	フープの中央に配置
@@ -4594,7 +4594,7 @@ lighting	Light	ライト
 	Embroidery Bar	刺繍バー
 	No stitches yet	まだステッチがありません
 
-# Roidery: messages.
+# Your Embroidery: messages.
 @msg	`.{ext}` is not a machine embroidery format	`.{ext}` はミシン刺繍の形式ではありません
 @msg	`advanced` must be true or false	`advanced` には true または false を指定してください
 @msg	`{h}` is not a #rrggbb colour	`{h}` は #rrggbb 形式の色ではありません
@@ -4611,11 +4611,11 @@ lighting	Light	ライト
 @msg	the sequence changed while moving	移動中に縫い順が変更されました
 @msg	the sequence changed while sorting	並べ替え中に縫い順が変更されました
 @msg	the {_1} file has no stitches	{_1} ファイルに針目がありません
-@msg	this copy of Roidery can't install updates	この Roidery ではアップデートをインストールできません
+@msg	this copy of Your Embroidery can't install updates	この Your Embroidery ではアップデートをインストールできません
 @msg	unknown view `{v}`: vector, stitches or realistic	不明な表示 `{v}`: vector、stitches、realistic のいずれかを指定してください
 @msg	{k} must be a number	{k} には数値を指定してください
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	画像を 3 色でトレースし、タタミ塗りとして縫う
 	2 Color	2 色
 	3 Color	3 色
@@ -4623,15 +4623,15 @@ lighting	Light	ライト
 	Detailed	詳細
 	Images don't sew: trace them into stitches.	画像は縫えません。トレースしてステッチにしてください。
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	画像をタタミの塗りにトレースしました（形: {paths}、色: {colors}）
-	Hide Roidery	Roidery を隠す
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開いたときに Roidery がまだ読み込めない内容（{what}）が除外されたため、置き換えるとそれは完全に失われます。保持するには別の名前で保存してください。
-	Roidery copies the fonts to {folder}.	Roidery はフォントを {folder} にコピーします。
-	Roidery read this script without running it.	Roidery はこのスクリプトを実行せずに読み取りました。
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Your Embroidery を隠す
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開いたときに Your Embroidery がまだ読み込めない内容（{what}）が除外されたため、置き換えるとそれは完全に失われます。保持するには別の名前で保存してください。
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery はフォントを {folder} にコピーします。
+	Your Embroidery read this script without running it.	Your Embroidery はこのスクリプトを実行せずに読み取りました。
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	一部が枠からはみ出しています
 	{d} mm outside the hoop	枠から {d} mm はみ出します
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	デザインをチェック
 	Errors	エラー
 	No problems found. The design is ready to sew.	問題は見つかりません。このデザインは刺しゅうできます。
@@ -4651,26 +4651,26 @@ lighting	Light	ライト
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	これほど細いサテンは糸が絡まって玉になります。ランニングステッチで刺してください。
 	This is too small to sew cleanly. Make it bigger, or delete it.	小さすぎてきれいに刺しゅうできません。大きくするか、削除してください。
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	ショートステッチ
 	Short stitch distance	ショートステッチの間隔
 	Split satin over	サテンを分割する長さ
 	Split Satin	サテンを分割
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	これほど長いサテンの針目は緩んで引っかかります。「サテンを分割」で短い針目に分けるか、タタミ塗りで刺してください。
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	テスト見本
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	縫い方
 	Compensation	補正
 	Curves and Splits	カーブと分割
 	Sew underlay	下縫いする
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	サテン線
 	Satin Fill	サテン塗り
 	Thread color: click for swatches, Shift-click for the color mixer	糸の色: クリックでスウォッチ、Shift キーを押しながらクリックでカラーミキサー
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	サテンレール
 	Convert to Satin Rails	サテンレールに変換
 	Convert to Satin Rails (Centerline)	サテンレールに変換（センターライン）
@@ -4679,3 +4679,8 @@ lighting	Light	ライト
 	Sew as Satin Fill	サテン塗りで縫う
 	Keep New Objects with Their Color	新しいオブジェクトを同じ色にまとめる
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	これほど細い塗りは、ほつれた数本の列になります。サテン塗りで縫ってください。
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	開始点
+	End Point	終了点
+	Pick on Page	ページ上で指定
+	Sew Points	縫製ポイント

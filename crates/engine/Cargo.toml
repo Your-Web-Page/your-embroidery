@@ -25,11 +25,11 @@ vectorcraft-cad = { workspace = true }
 vectorcraft-eps = { workspace = true }
 vectorcraft-metafile = { workspace = true }
 vectorcraft-plugins = { workspace = true }
-roidery-formats = { workspace = true }
-roidery-stitch = { workspace = true }
-roidery-plan = { workspace = true }
-roidery-mockup = { workspace = true }
-roidery-fonts = { workspace = true }
+your-embroidery-formats = { workspace = true }
+your-embroidery-stitch = { workspace = true }
+your-embroidery-plan = { workspace = true }
+your-embroidery-mockup = { workspace = true }
+your-embroidery-fonts = { workspace = true }
 vectorcraft-affinity = { workspace = true }
 vectorcraft-scriptcheck = { workspace = true }
 image = { workspace = true }

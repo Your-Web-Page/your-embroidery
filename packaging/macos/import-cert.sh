@@ -18,8 +18,8 @@ if [ -z "${APPLE_CERTIFICATE:-}" ]; then
 fi
 
 TMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
-KEYCHAIN="$TMP/roidery-signing.keychain-db"
-CERT="$TMP/roidery-signing.p12"
+KEYCHAIN="$TMP/your-embroidery-signing.keychain-db"
+CERT="$TMP/your-embroidery-signing.p12"
 KC_PASS="${KEYCHAIN_PASSWORD:-$(openssl rand -hex 24)}"
 
 trap 'rm -f "$CERT"' EXIT

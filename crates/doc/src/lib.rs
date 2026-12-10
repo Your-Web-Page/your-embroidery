@@ -682,7 +682,7 @@ pub struct Document {
     /// export settings are Export for Screens' ([`Document::export_settings`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub assets: Vec<ExportAsset>,
-    /// Roidery: the design's embroidery settings (fabric, thread chart) as JSON; the embroidery
+    /// Your Embroidery: the design's embroidery settings (fabric, thread chart) as JSON; the embroidery
     /// commands above this crate define it. `None` until they are set.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub embroidery: Option<serde_json::Value>,

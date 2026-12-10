@@ -1,0 +1,12 @@
+Your Embroidery app icon (your-embroidery.svg and every file derived from it in this directory: your-embroidery-1024.png,
+your-embroidery-macos-512.png, your-embroidery.icns, your-embroidery.ico, favicon.ico, apple-touch-icon.png, hicolor/).
+
+Original artwork drawn for Your Embroidery by its contributors (no third-party material). Licensed like
+the rest of Your Embroidery, under either of
+
+  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (https://opensource.org/licenses/MIT)
+
+at your option.
+
+Regenerate the derived files with packaging/your-embroidery-icons.sh.

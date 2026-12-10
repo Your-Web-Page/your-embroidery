@@ -282,7 +282,7 @@ pub struct ToolContext<'a> {
     /// Selection & Anchor Display → Object Selection by Path Only: a click inside a filled path
     /// doesn't pick it, only one on its path does.
     pub path_only: bool,
-    /// Roidery: Selection & Anchor Display → Select Inside Unfilled Shapes (`HitOptions::inside`).
+    /// Your Embroidery: Selection & Anchor Display → Select Inside Unfilled Shapes (`HitOptions::inside`).
     pub inside: bool,
     /// Type → Type Object Selection by Path Only: type is picked on its type path only (point
     /// type's baseline, area type's frame, type on a path's path), not anywhere in its bounds.

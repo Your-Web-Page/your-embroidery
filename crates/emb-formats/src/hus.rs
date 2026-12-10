@@ -1,4 +1,4 @@
-//! Husqvarna Viking HUS (read only; Roidery writes Husqvarna designs as VP3).
+//! Husqvarna Viking HUS (read only; Your Embroidery writes Husqvarna designs as VP3).
 //!
 //! Header (little-endian): `u32` magic, `u32` stitch count, `u32` colour count, `i16` extents
 //! (+x, +y, -x, -y), `u32` offsets of the command, x and y streams, an 8-byte string, a `u16`,

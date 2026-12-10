@@ -1,9 +1,9 @@
 [package]
-name = "roidery-update"
+name = "your-embroidery-update"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Roidery software updates: the update feed, picking this computer's download, checking it, fetching it over HTTPS"
+description = "Your Embroidery software updates: the update feed, picking this computer's download, checking it, fetching it over HTTPS"
 
 [lints]
 workspace = true

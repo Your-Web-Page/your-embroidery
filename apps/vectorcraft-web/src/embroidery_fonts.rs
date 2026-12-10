@@ -1,12 +1,12 @@
 //! The embroidery font library in the browser: `embroidery-fonts/web.json` lists the fonts (a small
 //! file, so the font list shows at once), and a font's glyph files are fetched the first time it is
-//! chosen ([`roidery_fonts::library::request`]). A font that fails is logged: the app runs without
+//! chosen ([`your_embroidery_fonts::library::request`]). A font that fails is logged: the app runs without
 //! it. Copied beside the site by the packaging job (`scripts/inkstitch-fonts.sh --out …`).
 
 use std::cell::RefCell;
 
-use roidery_fonts::font::bytes_text;
-use roidery_fonts::{Font, FontInfo, library};
+use your_embroidery_fonts::font::bytes_text;
+use your_embroidery_fonts::{Font, FontInfo, library};
 use wasm_bindgen::JsCast as _;
 use wasm_bindgen_futures::JsFuture;
 
@@ -51,7 +51,7 @@ struct Row {
     #[serde(default)]
     info: FontInfo,
     #[serde(default)]
-    summary: Option<roidery_fonts::Summary>,
+    summary: Option<your_embroidery_fonts::Summary>,
 }
 
 /// Fetch font `id`'s files and add it to the library.

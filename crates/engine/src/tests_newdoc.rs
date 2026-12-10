@@ -149,7 +149,7 @@ fn categories_list_generated_presets_with_neutral_names() {
     let r = s.execute("file.newPresets", &json!({})).unwrap();
     let names: Vec<&str> = r["categories"].as_array().unwrap().iter().map(|c| c["name"].as_str().unwrap()).collect();
     assert_eq!(names, ["Recent", "Saved", "Embroidery", "Mobile", "Web", "Print", "Film & Video", "Art & Illustration", "Branding", "Social"]);
-    // Roidery's hoops: sewing fields, shown in the General unit (points by default).
+    // Your Embroidery's hoops: sewing fields, shown in the General unit (points by default).
     let hoop = presets(&mut s, "Embroidery").into_iter().find(|p| p["name"] == "Hoop 130 × 180 mm").unwrap();
     assert_eq!((hoop["size"].as_str(), hoop["colorMode"].as_str()), (Some("368.504 × 510.236 pt"), Some("rgb")));
     let print = presets(&mut s, "print");

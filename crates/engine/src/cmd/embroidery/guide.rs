@@ -2,8 +2,8 @@
 //! becomes the curve their rows follow (guided fill). The line is stored with each fill, scaled
 //! to the fill's bounds so it moves and scales with it, and taken out of the artwork.
 
-use roidery_stitch::guided::guide_points;
-use roidery_stitch::{GuidedSettings, StitchType};
+use your_embroidery_stitch::guided::guide_points;
+use your_embroidery_stitch::{GuidedSettings, StitchType};
 
 use super::*;
 

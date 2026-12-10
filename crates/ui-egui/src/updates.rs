@@ -1,12 +1,12 @@
-//! Roidery: software updates (Help › Check for Updates…).
+//! Your Embroidery: software updates (Help › Check for Updates…).
 //!
-//! The app reads Roidery's update feed ([`roidery_update`]) off the UI thread, tells you when a
+//! The app reads Your Embroidery's update feed ([`your_embroidery_update`]) off the UI thread, tells you when a
 //! newer version is out, downloads the installer for this computer, checks its SHA-256 and hands
 //! it to the host to install ([`Services::install_update`]): the Windows installer runs and
-//! Roidery quits, macOS opens the disk image, an AppImage is replaced in place.
+//! Your Embroidery quits, macOS opens the disk image, an AppImage is replaced in place.
 //!
 //! It checks by itself once a day (Preferences › General › Check for updates automatically) when
-//! the build has a feed: `ROIDERY_UPDATE_URL` when it was built, or at run time, or the
+//! the build has a feed: `YOUR_EMBROIDERY_UPDATE_URL` when it was built, or at run time, or the
 //! `updates.feed` setting. Without one, Check for Updates says updates aren't set up. The browser
 //! version is always current and has no updates.
 //!
@@ -16,7 +16,7 @@
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use roidery_update::{Download, MAX_DOWNLOAD, MAX_FEED, Manifest};
+use your_embroidery_update::{Download, MAX_DOWNLOAD, MAX_FEED, Manifest};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -27,7 +27,7 @@ use crate::{VectorcraftApp, widgets};
 /// background thread.
 pub type FetchFn = Arc<dyn Fn(&str, u64, &mut dyn FnMut(u64, Option<u64>)) -> Result<Vec<u8>, String> + Send + Sync>;
 
-/// Install a checked download: (file name, kind, bytes) → whether Roidery should now quit, and
+/// Install a checked download: (file name, kind, bytes) → whether Your Embroidery should now quit, and
 /// what to tell the user.
 pub type InstallFn = Box<dyn FnMut(&str, &str, &[u8]) -> Result<Installed, String>>;
 
@@ -103,19 +103,19 @@ pub fn current_version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
 
-/// The feed to read: the setting, else `ROIDERY_UPDATE_URL` now, else when built.
+/// The feed to read: the setting, else `YOUR_EMBROIDERY_UPDATE_URL` now, else when built.
 pub fn feed_url(app: &VectorcraftApp) -> Option<String> {
     let set = app.ui.updates.feed.trim();
     if !set.is_empty() {
         return Some(set.to_string());
     }
     #[cfg(not(target_arch = "wasm32"))]
-    if let Ok(v) = std::env::var("ROIDERY_UPDATE_URL")
+    if let Ok(v) = std::env::var("YOUR_EMBROIDERY_UPDATE_URL")
         && !v.trim().is_empty()
     {
         return Some(v.trim().to_string());
     }
-    option_env!("ROIDERY_UPDATE_URL").map(str::trim).filter(|v| !v.is_empty()).map(str::to_string)
+    option_env!("YOUR_EMBROIDERY_UPDATE_URL").map(str::trim).filter(|v| !v.is_empty()).map(str::to_string)
 }
 
 fn now_unix() -> u64 {
@@ -135,7 +135,7 @@ fn spawn(app: &mut VectorcraftApp, job: impl FnOnce(&Sender<Event>) + Send + 'st
     app.updates.rx = Some(rx);
     #[cfg(not(target_arch = "wasm32"))]
     {
-        std::thread::Builder::new().name("roidery-update".into()).spawn(move || job(&tx)).map_err(|e| e.to_string())?;
+        std::thread::Builder::new().name("your-embroidery-update".into()).spawn(move || job(&tx)).map_err(|e| e.to_string())?;
         Ok(())
     }
     #[cfg(target_arch = "wasm32")]
@@ -154,7 +154,7 @@ pub fn check(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
         let why = if app.services.fetch.is_none() {
             tl!("The browser version is always up to date.")
         } else {
-            tl!("Updates aren't set up for this copy of Roidery.")
+            tl!("Updates aren't set up for this copy of Your Embroidery.")
         };
         if !quiet {
             app.updates.phase = Phase::Failed(why.into());
@@ -192,7 +192,7 @@ pub fn download(app: &mut VectorcraftApp) -> Result<Value, String> {
         let r = fetch(&d.url, limit, &mut |n, total| {
             let _ = progress_tx.send(Event::Progress(n, total));
         })
-        .and_then(|b| roidery_update::verify(&b, &d.sha256).map(|_| b));
+        .and_then(|b| your_embroidery_update::verify(&b, &d.sha256).map(|_| b));
         let _ = tx.send(Event::Downloaded(r));
     })?;
     Ok(json!({"downloading": true}))
@@ -202,7 +202,7 @@ pub fn download(app: &mut VectorcraftApp) -> Result<Value, String> {
 /// over.
 pub fn install(app: &mut VectorcraftApp) -> Result<Value, String> {
     let Phase::Ready(m, d, bytes) = app.updates.phase.clone() else { return Err("no update downloaded".into()) };
-    let installer = app.services.install_update.as_mut().ok_or("this copy of Roidery can't install updates")?;
+    let installer = app.services.install_update.as_mut().ok_or("this copy of Your Embroidery can't install updates")?;
     let done = installer(&d.file_name(), &d.kind, &bytes)?;
     app.status(done.message.clone());
     app.ui.dialog = None;
@@ -257,7 +257,7 @@ pub fn poll(app: &mut VectorcraftApp, now: f64) {
         match e {
             Event::Checked(Ok(m)) => {
                 if m.is_newer_than(current_version()) {
-                    let d = m.pick(&roidery_update::platforms(), running_from_appimage()).cloned();
+                    let d = m.pick(&your_embroidery_update::platforms(), running_from_appimage()).cloned();
                     let offer = !app.updates.quiet || m.version.to_string() != app.ui.updates.skip;
                     app.updates.phase = Phase::Available(Box::new(m), d);
                     if app.updates.quiet && offer {
@@ -333,14 +333,14 @@ pub(crate) fn body(app: &mut VectorcraftApp, ui: &mut egui::Ui, _d: &mut Dialog)
             });
         }
         Phase::UpToDate => {
-            ui.label(tl!("Roidery {version} is up to date.").replace("{version}", current));
+            ui.label(tl!("Your Embroidery {version} is up to date.").replace("{version}", current));
         }
         Phase::Failed(e) => {
             ui.label(tl!("Couldn't check for updates."));
             widgets::dim_label(ui, &e);
         }
         Phase::Available(m, d) => {
-            ui.heading(tl!("Roidery {version} is available").replace("{version}", &m.version.to_string()));
+            ui.heading(tl!("Your Embroidery {version} is available").replace("{version}", &m.version.to_string()));
             widgets::dim_label(ui, &tl!("You have {version}.").replace("{version}", current));
             notes(ui, &m.notes);
             ui.add_space(8.0);
@@ -363,16 +363,16 @@ pub(crate) fn body(app: &mut VectorcraftApp, ui: &mut egui::Ui, _d: &mut Dialog)
             }
         }
         Phase::Downloading(m, _, n, total) => {
-            ui.label(tl!("Downloading Roidery {version}…").replace("{version}", &m.version.to_string()));
+            ui.label(tl!("Downloading Your Embroidery {version}…").replace("{version}", &m.version.to_string()));
             let frac = total.filter(|t| *t > 0).map_or(0.0, |t| n as f32 / t as f32);
             ui.add(egui::ProgressBar::new(frac.clamp(0.0, 1.0)).desired_width(320.0).text(format!("{} MB", megabytes(n))));
         }
         Phase::Ready(m, d, _) => {
-            ui.label(tl!("Roidery {version} is ready to install.").replace("{version}", &m.version.to_string()));
+            ui.label(tl!("Your Embroidery {version} is ready to install.").replace("{version}", &m.version.to_string()));
             let what = match d.kind.as_str() {
-                "msi" => tl!("Roidery quits and the installer opens. Save your work first."),
-                "dmg" => tl!("The disk image opens: drag Roidery to Applications."),
-                "AppImage" if running_from_appimage() => tl!("Roidery is replaced; open it again to use the new version."),
+                "msi" => tl!("Your Embroidery quits and the installer opens. Save your work first."),
+                "dmg" => tl!("The disk image opens: drag Your Embroidery to Applications."),
+                "AppImage" if running_from_appimage() => tl!("Your Embroidery is replaced; open it again to use the new version."),
                 _ => tl!("The download opens in its folder."),
             };
             widgets::dim_label(ui, what);
@@ -410,7 +410,7 @@ mod tests {
     use crate::Services;
 
     fn feed(version: &str, installer: &[u8]) -> Vec<u8> {
-        let platform = roidery_update::platforms().remove(0);
+        let platform = your_embroidery_update::platforms().remove(0);
         let kind = match std::env::consts::OS {
             "windows" => "msi",
             "macos" => "dmg",
@@ -418,9 +418,9 @@ mod tests {
             _ => "tar.gz",
         };
         serde_json::to_vec(&json!({
-            "app": "Roidery", "version": version, "notes": "Faster fills.",
-            "downloads": [{"platform": platform, "kind": kind, "url": format!("https://example.com/roidery-{version}.{kind}"),
-                "sha256": roidery_update::sha256_hex(installer), "size": installer.len()}]
+            "app": "Your Embroidery", "version": version, "notes": "Faster fills.",
+            "downloads": [{"platform": platform, "kind": kind, "url": format!("https://example.com/your-embroidery-{version}.{kind}"),
+                "sha256": your_embroidery_update::sha256_hex(installer), "size": installer.len()}]
         }))
         .unwrap()
     }

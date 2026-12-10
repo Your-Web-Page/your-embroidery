@@ -1,4 +1,4 @@
-//! How an Ink/Stitch element sews in Roidery: satin columns become Satin Blocks (two rails whose
+//! How an Ink/Stitch element sews in Your Embroidery: satin columns become Satin Blocks (two rails whose
 //! anchors pair up as rungs), fills tatami, strokes running stitches, with the element's own
 //! parameters (density, underlay, angle, stitch length) carried over.
 //!
@@ -9,17 +9,17 @@
 //! fraction of the section's length), which pairs the rails in proportion as Ink/Stitch does.
 
 use kurbo::{BezPath, CubicBez, ParamCurve, ParamCurveArclen, PathEl, Point, Shape};
-use roidery_stitch::{StitchSettings, StitchType, Underlay};
+use your_embroidery_stitch::{StitchSettings, StitchType, Underlay};
 
 use crate::svg::Element;
 
-/// A piece of a glyph: one Roidery object, in font units.
+/// A piece of a glyph: one Your Embroidery object, in font units.
 #[derive(Clone, Debug)]
 pub struct Piece {
     pub path: BezPath,
     /// The fill part's settings, `None` when the fill doesn't sew.
     pub fill: Option<StitchSettings>,
-    /// The stroke part's settings, or a satin column's Satin Rails (`satinBlocks`, which Roidery
+    /// The stroke part's settings, or a satin column's Satin Rails (`satinBlocks`, which Your Embroidery
     /// sews as the fill part, drawn by the rails' stroke); Satin Rails or manual stitches are the
     /// whole object.
     pub stroke: Option<StitchSettings>,
@@ -29,7 +29,7 @@ pub struct Piece {
     pub satin_width: Option<f64>,
 }
 
-/// What an element's stitches need that Roidery doesn't have yet.
+/// What an element's stitches need that Your Embroidery doesn't have yet.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Unsupported {
     CrossStitch,
@@ -41,7 +41,7 @@ pub const MM_PER_PX: f64 = 25.4 / 96.0;
 
 const ACCURACY: f64 = 1e-3;
 
-/// The pieces `e` sews as, or what it needs that Roidery lacks.
+/// The pieces `e` sews as, or what it needs that Your Embroidery lacks.
 pub fn convert(e: &Element) -> Result<Vec<Piece>, Unsupported> {
     let fill_method = e.param("fill_method").unwrap_or("auto_fill");
     match fill_method {
@@ -65,7 +65,7 @@ pub fn convert(e: &Element) -> Result<Vec<Piece>, Unsupported> {
             s.satin.underlays.clear();
             s
         }
-        // Ripple stitches sew as a running stitch along the shape until Roidery has them.
+        // Ripple stitches sew as a running stitch along the shape until Your Embroidery has them.
         _ => run_settings(e),
     });
     // A manual stitch is the whole object: its fill doesn't sew.

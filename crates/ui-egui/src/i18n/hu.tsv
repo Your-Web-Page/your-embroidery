@@ -4738,7 +4738,7 @@ imageTrace	Outline	Körvonal
 	Ambient Light	Környezeti fény
 	Light behind the object	Fény az objektum mögött
 
-# Roidery
+# Your Embroidery
 	Stitch View	Öltésnézet
 	Realistic View	Valósághű nézet
 	Vector View	Vektoros nézet
@@ -4797,19 +4797,19 @@ imageTrace	Outline	Körvonal
 	Software Update	Szoftverfrissítés
 	Check for updates automatically	Frissítések automatikus keresése
 	The browser version is always up to date.	A böngészős verzió mindig naprakész.
-	Updates aren't set up for this copy of Roidery.	A Roidery ezen példányán nincs beállítva a frissítés.
+	Updates aren't set up for this copy of Your Embroidery.	A Your Embroidery ezen példányán nincs beállítva a frissítés.
 	Checking for updates…	Frissítések keresése…
-	Roidery {version} is up to date.	A Roidery naprakész (verzió: {version}).
+	Your Embroidery {version} is up to date.	A Your Embroidery naprakész (verzió: {version}).
 	Couldn't check for updates.	Nem sikerült frissítéseket keresni.
-	Roidery {version} is available	Elérhető új verzió: Roidery {version}
+	Your Embroidery {version} is available	Elérhető új verzió: Your Embroidery {version}
 	You have {version}.	A jelenlegi verzió: {version}.
 	Download and Install	Letöltés és telepítés
 	There's no installer for this computer in this release.	Ebben a kiadásban nincs telepítő ehhez a számítógéphez.
-	Downloading Roidery {version}…	Letöltés: Roidery {version}…
-	Roidery {version} is ready to install.	Telepítésre kész: Roidery {version}.
-	Roidery quits and the installer opens. Save your work first.	A Roidery kilép, és megnyílik a telepítő. Előbb mentsd a munkádat.
-	The disk image opens: drag Roidery to Applications.	Megnyílik a lemezkép: húzd a Roidery alkalmazást az Alkalmazások mappába.
-	Roidery is replaced; open it again to use the new version.	A Roidery lecserélődik; nyisd meg újra az új verzió használatához.
+	Downloading Your Embroidery {version}…	Letöltés: Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Telepítésre kész: Your Embroidery {version}.
+	Your Embroidery quits and the installer opens. Save your work first.	A Your Embroidery kilép, és megnyílik a telepítő. Előbb mentsd a munkádat.
+	The disk image opens: drag Your Embroidery to Applications.	Megnyílik a lemezkép: húzd a Your Embroidery alkalmazást az Alkalmazások mappába.
+	Your Embroidery is replaced; open it again to use the new version.	A Your Embroidery lecserélődik; nyisd meg újra az új verzió használatához.
 	The download opens in its folder.	A letöltött fájl a mappájában nyílik meg.
 	Install	Telepítés
 	Satin Blocks Tool	Szaténblokkok
@@ -4934,7 +4934,7 @@ imageTrace	Outline	Körvonal
 	Add Lettering…	Felirat hozzáadása…
 	Lettering Fonts	Feliratbetűtípusok
 	Add Ink/Stitch fonts of your own to {folder}	Saját Ink/Stitch betűtípusokat ebbe a mappába tehetsz: {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Bármely, a számítógépre telepített betűtípus. A Roidery minden betű körvonalát öltésekkel tölti ki, ez a nagy, vastag betűkhöz illik a legjobban.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Bármely, a számítógépre telepített betűtípus. A Your Embroidery minden betű körvonalát öltésekkel tölti ki, ez a nagy, vastag betűkhöz illik a legjobban.
 	Built-in	Beépített
 	Built-in satin font	Beépített szaténbetűtípus
 	Change Lettering Font	Felirat betűtípusának módosítása
@@ -5020,11 +5020,11 @@ imageTrace	Outline	Körvonal
 @msg	the sequence changed while moving	a hímzési sorrend megváltozott áthelyezés közben
 @msg	the sequence changed while sorting	a hímzési sorrend megváltozott rendezés közben
 @msg	the {_1} file has no stitches	a fájlban nincsenek öltések ({_1})
-@msg	this copy of Roidery can't install updates	a Roidery ezen példánya nem tud frissítéseket telepíteni
+@msg	this copy of Your Embroidery can't install updates	a Your Embroidery ezen példánya nem tud frissítéseket telepíteni
 @msg	unknown view `{v}`: vector, stitches or realistic	ismeretlen nézet: `{v}`; lehetséges: vector, stitches, realistic
 @msg	{k} must be a number	{k}: szám kell
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	A kép átrajzolása 3 színnel, tatami kitöltésként hímezve
 	2 Color	2 szín
 	3 Color	3 szín
@@ -5032,23 +5032,23 @@ imageTrace	Outline	Körvonal
 	Detailed	Részletes
 	Images don't sew: trace them into stitches.	A képek nem hímezhetők: rajzolja át őket öltésekké.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	A kép tatamikitöltésekké átrajzolva (alakzatok: {paths}, színek: {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	About Roidery	A Roidery névjegye
-	Applies the next time Roidery starts.	A Roidery következő indításakor lép életbe.
-	Quit Roidery	Kilépés a Roideryból
-	Roidery didn't quit normally last time. These documents had unsaved changes:	A Roidery legutóbb nem szabályosan lépett ki. Ezekben a dokumentumokban mentetlen módosítások voltak:
-	Roidery Help…	Roidery súgó…
-	Welcome to Roidery	Üdvözöl a Roidery
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	About Your Embroidery	A Your Embroidery névjegye
+	Applies the next time Your Embroidery starts.	A Your Embroidery következő indításakor lép életbe.
+	Quit Your Embroidery	Kilépés a Your Embroideryból
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	A Your Embroidery legutóbb nem szabályosan lépett ki. Ezekben a dokumentumokban mentetlen módosítások voltak:
+	Your Embroidery Help…	Your Embroidery súgó…
+	Welcome to Your Embroidery	Üdvözöl a Your Embroidery
 	Version {version} — open-source embroidery digitizing in pure Rust.	{version}. verzió – nyílt forráskódú hímzés-digitalizálás tiszta Rustban.
-	Hide Roidery	Roidery elrejtése
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Megnyitáskor kimaradt, amit a Roidery még nem tud beolvasni ({what}), ezért a fájl felülírásával ez végleg elvész. A megtartásához mentsd más néven.
-	Roidery copies the fonts to {folder}.	A Roidery ide másolja a betűtípusokat: {folder}.
-	Roidery read this script without running it.	A Roidery futtatás nélkül olvasta be ezt a szkriptet.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Your Embroidery elrejtése
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Megnyitáskor kimaradt, amit a Your Embroidery még nem tud beolvasni ({what}), ezért a fájl felülírásával ez végleg elvész. A megtartásához mentsd más néven.
+	Your Embroidery copies the fonts to {folder}.	A Your Embroidery ide másolja a betűtípusokat: {folder}.
+	Your Embroidery read this script without running it.	A Your Embroidery futtatás nélkül olvasta be ezt a szkriptet.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	Részben a hímzőkereten kívül
 	{d} mm outside the hoop	{d} mm-rel a hímzőkereten kívül
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Minta ellenőrzése
 	Errors	Hibák
 	No problems found. The design is ready to sew.	Nincs probléma. A minta hímezhető.
@@ -5068,26 +5068,26 @@ imageTrace	Outline	Körvonal
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Az ilyen keskeny szatén csomóba gyűrődik. Hímezze inkább egyenes öltéssel.
 	This is too small to sew cleanly. Make it bigger, or delete it.	Ez túl kicsi a tiszta hímzéshez. Nagyítsa meg, vagy törölje.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Rövid öltések
 	Short stitch distance	Rövid öltés távolsága
 	Split satin over	Szatén felosztása e fölött
 	Split Satin	Szatén felosztása
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Az ilyen hosszú szaténöltések lazák és beakadnak. A Szatén felosztása rövidebb öltésekre bontja őket, vagy hímezze tatami kitöltésként.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Próbaminták
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Öltések
 	Compensation	Kompenzáció
 	Curves and Splits	Ívek és felosztás
 	Sew underlay	Alátöltés varrása
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Szatén körvonal
 	Satin Fill	Szatén kitöltés
 	Thread color: click for swatches, Shift-click for the color mixer	Cérnaszín: kattintás – színminták, Shift+kattintás – színkeverő
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Szatén sínek
 	Convert to Satin Rails	Átalakítás szatén sínekké
 	Convert to Satin Rails (Centerline)	Átalakítás szatén sínekké (középvonal)
@@ -5096,3 +5096,8 @@ imageTrace	Outline	Körvonal
 	Sew as Satin Fill	Varrás szatén kitöltésként
 	Keep New Objects with Their Color	Új objektumok a színükhöz
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Ilyen vékony kitöltés néhány rojtos sorként varródik. Varrja inkább szatén kitöltésként.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Kezdőpont
+	End Point	Végpont
+	Pick on Page	Kiválasztás az oldalon
+	Sew Points	Varrási pontok

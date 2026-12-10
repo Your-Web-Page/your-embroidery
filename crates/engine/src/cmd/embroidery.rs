@@ -1,4 +1,4 @@
-//! Roidery: embroidery. Every visible path and compound path is an embroidery object, sewn in
+//! Your Embroidery: embroidery. Every visible path and compound path is an embroidery object, sewn in
 //! paint order (bottom to top). Each object has two parts (`parts`): its fill sews with a fill
 //! stitch in the fill colour, then its stroke with a line stitch in the stroke colour. Each part
 //! has stitch settings of its own (`stitch.set`) or, without them, the automatic rule: a fill is
@@ -12,9 +12,9 @@
 
 use std::collections::BTreeSet;
 
-use roidery_formats::{Design, Format, Thread};
-use roidery_plan::{PlanObject, PlanSettings, plan, review};
-use roidery_stitch::{Point as SPoint, Polyline, Shape, StitchSettings, StitchType, generate_from, polylines_from_bezpath};
+use your_embroidery_formats::{Design, Format, Thread};
+use your_embroidery_plan::{PlanObject, PlanSettings, plan, review};
+use your_embroidery_stitch::{Point as SPoint, Polyline, Shape, StitchSettings, StitchType, generate_from, polylines_from_bezpath};
 use serde_json::{Value, json};
 use vectorcraft_color::Paint;
 use vectorcraft_doc::{Document, Node, NodeKind};
@@ -82,7 +82,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Export Machine File…",
             [],
             None,
-            "{path?: string, format?: \"dst\"|\"pes\"|\"jef\"|\"exp\"|\"vp3\"|\"xxx\"|\"u01\"|\"tap\" (default: from the path's extension, else dst), name?: string (the design name in the file), trimAt?: mm, tieIn?: bool, tieOff?: bool, travelUnder?: bool (default true: travel where fills sewn later hide it is sewn as running stitches instead of a jump and trim)} sew every visible object in paint order and write the machine file to path (with a hoop, the needle starts at the first artboard's centre, so the design keeps its place in the hoop; without one, the design is centred) (without a path: return it as dataBase64) → {path?, dataBase64?, format, stitches, trims, colorChanges, widthMm, heightMm}",
+            "{path?: string, format?: \"dst\"|\"pes\"|\"jef\"|\"exp\"|\"vp3\"|\"xxx\"|\"u01\"|\"tap\" (default: from the path's extension, else dst), name?: string (the design name in the file), trimAt?: mm, tieIn?: bool, tieOff?: bool, travelUnder?: bool (default true: travel where fills sewn later hide it is sewn as running stitches instead of a jump and trim)} sew every visible object in paint order and write the machine file to path (the needle starts at the design's start point when one is set (stitch.setPoints); else, with a hoop, at the first artboard's centre, so the design keeps its place in the hoop; without one, the design is centred) (without a path: return it as dataBase64) → {path?, dataBase64?, format, stitches, trims, colorChanges, widthMm, heightMm, endGapMm? (how far the last stitch is from the end point)}",
             has_doc,
             export
         ),
@@ -154,7 +154,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Embroidery Design",
             [],
             None,
-            "{} the design's fabric and thread chart, the choices for each, and the design's thread colours (first sewn first) with the chart thread each is, or is nearest to → {fabric, fabricLabel, joinColors (a new object joins its thread colour's block: stitch.setDesign), fabrics: [{id, label}], chart: {name, threads: count} | null, charts: [{id, name}], threads: [{rgb, name, code, inChart, nearest: {rgb, name, code, deltaE} | null, objects: [id…]}], hoop: {id, brand, name, widthMm, heightMm, round} | null (the page is the hoop: a first artboard resized by hand makes it a custom hoop of the page's size), field: {x, y, width, height} | null (the sewing field, the first artboard, in document units), hoops: [{id, brand, name, widthMm, heightMm, round}] (sewing fields by machine brand)}",
+            "{} the design's fabric and thread chart, the choices for each, and the design's thread colours (first sewn first) with the chart thread each is, or is nearest to → {fabric, fabricLabel, joinColors (a new object joins its thread colour's block: stitch.setDesign), fabrics: [{id, label}], chart: {name, threads: count} | null, charts: [{id, name}], threads: [{rgb, name, code, inChart, nearest: {rgb, name, code, deltaE} | null, objects: [id…]}], hoop: {id, brand, name, widthMm, heightMm, round} | null (the page is the hoop: a first artboard resized by hand makes it a custom hoop of the page's size), field: {x, y, width, height} | null (the sewing field, the first artboard, in document units; centred on the start point when one is set), points: {start, end} (the machine's start and the design's end point: {cell: 0-8 | null, picked, x, y} in document units, or null), hoops: [{id, brand, name, widthMm, heightMm, round}] (sewing fields by machine brand)}",
             has_doc,
             design::design
         ),
@@ -166,6 +166,15 @@ pub fn specs() -> Vec<CommandSpec> {
             "{fabric?: \"woven\"|\"knit\"|\"pique\"|\"terry\"|\"fleece\"|\"denim\"|\"twill\"|\"leather\" (sets the density, pull compensation and underlay of automatic objects, and, unless applyToObjects is false, of objects with settings of their own), chart?: \"brother\"|\"janome\"|\"none\"|{name?, threads: [{rgb: [r, g, b], name, code}]}|{name?, text: GIMP palette or CSV}|{name?, path}, applyToObjects?: bool, joinColors?: bool (on unless false: one new object drawn, pasted or duplicated in a thread colour the design already sews is put straight after the last object of that colour, so the colour isn't threaded twice, unless something sewn in between overlaps it; designs with a hoop only), hoop?: hoop id (see stitch.design)|\"none\"|{width, height, name?, round?} (mm)} (the first artboard is the hoop: it takes the hoop's sewing field, about its centre, with its centre mark) set the design's fabric, thread chart (machine files name threads whose colour is in the chart) and hoop (Stitch Settings and stitch.export say whether the design fits it); one undo step → {fabric, chart, hoop, changed}",
             has_doc,
             design::set_design
+        ),
+        cmd!(
+            "stitch.setPoints",
+            "Sew Points",
+            [],
+            None,
+            "{start?: {cell: 0-8}|{x, y}|null, end?: the same} where the machine starts (it becomes the machine's origin: with a hoop, the hoop is centred there; null: the page's centre) and where the design should end (a second mark for lining the work up; the export says how far its last stitch is from it); a missing key leaves that point as it is → {start, end} (the points in document units, null when unset)",
+            has_doc,
+            design::set_points
         ),
         cmd!(
             "stitch.matchThreads",
@@ -190,7 +199,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Lettering Fonts",
             [],
             None,
-            "{rescan?: bool (look for fonts added since)} the lettering fonts: the built-in satin fonts (digitized: false) and the digitized embroidery fonts in the font library (digitized: true; Ink/Stitch's font format, found beside Roidery and in userFolder) → {fonts: [{id, name, digitized, description, keywords?, license?, satin, fill, run, multicolor (sews in its own several colours), glyphs?, size? (mm cap height new lettering starts at: the size it was digitized at, brought into its range), sizeMin?, sizeMax? (mm cap heights it sews well at), preview? (image file), user? (in the user's folder), folder?}], userFolder}",
+            "{rescan?: bool (look for fonts added since)} the lettering fonts: the built-in satin fonts (digitized: false) and the digitized embroidery fonts in the font library (digitized: true; Ink/Stitch's font format, found beside Your Embroidery and in userFolder) → {fonts: [{id, name, digitized, description, keywords?, license?, satin, fill, run, multicolor (sews in its own several colours), glyphs?, size? (mm cap height new lettering starts at: the size it was digitized at, brought into its range), sizeMin?, sizeMax? (mm cap heights it sews well at), preview? (image file), user? (in the user's folder), folder?}], userFolder}",
             has_doc,
             lettering::fonts
         ),
@@ -271,7 +280,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Convert to Satin Rails (Classic)",
             [],
             None,
-            "{ids?} as stitch.convertToSatin, the way Roidery first did it, kept to compare: the shape is drawn into a grid and thinned (Zhang–Suen) to its skeleton, and rungs are only those cast along the spine (no extra rungs to the outline's corners or an end's tip) → {ids, skipped, widestMm, warning?}",
+            "{ids?} as stitch.convertToSatin, the way Your Embroidery first did it, kept to compare: the shape is drawn into a grid and thinned (Zhang–Suen) to its skeleton, and rungs are only those cast along the spine (no extra rungs to the outline's corners or an end's tip) → {ids, skipped, widestMm, warning?}",
             has_doc,
             convert::convert_classic
         ),
@@ -307,7 +316,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Center in Hoop",
             [],
             None,
-            "{ids?} move the objects in ids or the selection (everything unlocked when nothing is selected) together so their middle sits in the middle of the artboard they are on, which in Roidery is the hoop's sewing field; one undo step → {dx, dy} (document units)",
+            "{ids?} move the objects in ids or the selection (everything unlocked when nothing is selected) together so their middle sits in the middle of the artboard they are on, which in Your Embroidery is the hoop's sewing field; one undo step → {dx, dy} (document units)",
             has_doc,
             center_in_hoop
         ),
@@ -334,7 +343,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Test Swatches",
             [],
             None,
-            "{type?: \"satin\"|\"fill\" (default satin: Satin Stroke rings), densities?: [mm…] (rows, default [0.3, 0.4, 0.5]; satin density or tatami row spacing), pulls?: [mm…] (columns, default [0, 0.2, 0.4]; pull compensation)} add a grid of test swatches to sew out and compare, centred on the first artboard and grouped: 14 mm satin rings or tatami squares in the current stroke colour (else the fill colour), the rows labelled D and the density, the columns P and the pull compensation, in Roidery Sans lettering sewn in triple run; 1 to 6 values per axis → {id: the group, swatches}",
+            "{type?: \"satin\"|\"fill\" (default satin: Satin Stroke rings), densities?: [mm…] (rows, default [0.3, 0.4, 0.5]; satin density or tatami row spacing), pulls?: [mm…] (columns, default [0, 0.2, 0.4]; pull compensation)} add a grid of test swatches to sew out and compare, centred on the first artboard and grouped: 14 mm satin rings or tatami squares in the current stroke colour (else the fill colour), the rows labelled D and the density, the columns P and the pull compensation, in Your Embroidery Sans lettering sewn in triple run; 1 to 6 values per axis → {id: the group, swatches}",
             has_doc,
             swatches::test_swatches
         ),
@@ -768,10 +777,14 @@ fn totals(d: &Design) -> Value {
     })
 }
 
-/// The stitch plan's settings for `d`: when the page is the hoop, the needle starts at the
-/// page's centre, so the design keeps its place in the hoop; otherwise it is centred.
+/// The stitch plan's settings for `d`: the needle starts at the design's start point when one is
+/// set (with a hoop, the hoop is centred there); otherwise, when the page is the hoop, at the
+/// page's centre, so the design keeps its place in the hoop; without one, the design is centred.
 fn plan_settings(d: &Document) -> PlanSettings {
-    PlanSettings { origin: HoopField::of(d).map(|f| f.origin_mm()), ..PlanSettings::default() }
+    let ds = DesignSettings::of(d);
+    let start = ds.start_point.as_ref().and_then(|p| p.resolve(design::design_rect(d)));
+    let origin = start.map(|p| (p.x * MM_PER_PT, p.y * MM_PER_PT)).or_else(|| HoopField::of(d).map(|f| f.origin_mm()));
+    PlanSettings { origin, ..PlanSettings::default() }
 }
 
 /// [`totals`], with how the design sits in the document's hoop when it has one
@@ -865,7 +878,7 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
         (None, None) => Format::Dst,
     };
     if !format.can_write() {
-        return Err(bad(C, format!("{} files open in Roidery but can't be written; pick another format", format.label())));
+        return Err(bad(C, format!("{} files open in Your Embroidery but can't be written; pick another format", format.label())));
     }
     let mut ps = plan_settings(&s.doc()?.doc);
     if let Some(v) = p.get("trimAt").and_then(Value::as_f64) {
@@ -883,12 +896,20 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     let name = str_param(p, "name")
         .map(str::to_string)
         .or_else(|| path.and_then(|f| std::path::Path::new(f).file_stem()).map(|s| s.to_string_lossy().into_owned()))
-        .unwrap_or_else(|| "Roidery".into());
+        .unwrap_or_else(|| "Your Embroidery".into());
     let d = &s.doc()?.doc;
     let (_, design) = sew(d, &all_objects(d), &ps, &name);
     let bytes = format.write(&design).map_err(|e| bad(C, e.to_string()))?;
     let mut out = totals_in_hoop(d, &design);
     out["format"] = json!(format.extension());
+    // How far the last stitch is from the design's end point (a second mark to line the work up by).
+    if let Some(end) = DesignSettings::of(d).end_point.as_ref().and_then(|p| p.resolve(design::design_rect(d)))
+        && let Some(last) = design.stitches.last()
+    {
+        let (ox, oy) = ps.origin.unwrap_or((0.0, 0.0));
+        let gap = (end.x * MM_PER_PT - ox - last.x).hypot(end.y * MM_PER_PT - oy - last.y);
+        out["endGapMm"] = json!((gap * 10.0).round() / 10.0);
+    }
     match path {
         Some(path) => {
             fileio::write_file(path, &bytes)?;
@@ -931,12 +952,12 @@ pub struct StitchPreview {
 /// The stitch preview of every visible object, in document units (stitch plan applied, not
 /// centred).
 pub fn stitch_preview(d: &Document) -> StitchPreview {
-    use roidery_formats::Command;
+    use your_embroidery_formats::Command;
     let ps = PlanSettings { center: false, ..PlanSettings::default() };
     let sewn = sewn_parts(d, &all_objects(d));
     let outside = outside_boxes(d, &sewn);
     let objs: Vec<PlanObject> = sewn.into_iter().map(|o| o.obj).collect();
-    let (design, kinds) = roidery_plan::plan_kinds(&objs, &ps, "");
+    let (design, kinds) = your_embroidery_plan::plan_kinds(&objs, &ps, "");
     let mut thread = 0;
     let mut trim = false;
     let mut stitches = Vec::with_capacity(design.stitches.len());
@@ -949,7 +970,7 @@ pub fn stitch_preview(d: &Document) -> StitchPreview {
             Command::Trim => trim = true,
             Command::End => {}
             c => {
-                let underlay = kinds.get(i) == Some(&roidery_stitch::StitchKind::Underlay);
+                let underlay = kinds.get(i) == Some(&your_embroidery_stitch::StitchKind::Underlay);
                 let sew = c == Command::Stitch;
                 stitches.push(PreviewStitch { x: s.x / MM_PER_PT, y: s.y / MM_PER_PT, sew, thread, underlay, trim: std::mem::take(&mut trim) });
             }
@@ -986,7 +1007,7 @@ fn outside_boxes(d: &Document, sewn: &[Sewn]) -> Vec<[f64; 4]> {
         let Some(b) = boxes.get_mut(i) else { continue };
         for st in o.obj.stitches.iter().filter(|st| st.x.is_finite() && st.y.is_finite()) {
             b.1 = [b.1[0].min(st.x), b.1[1].min(st.y), b.1[2].max(st.x), b.1[3].max(st.y)];
-            b.2 |= st.kind != roidery_stitch::StitchKind::Jump && out(st.x, st.y);
+            b.2 |= st.kind != your_embroidery_stitch::StitchKind::Jump && out(st.x, st.y);
         }
     }
     boxes.into_iter().filter(|b| b.2).map(|(_, b, _)| b.map(|v| v / MM_PER_PT)).collect()

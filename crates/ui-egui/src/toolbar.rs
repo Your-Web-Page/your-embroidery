@@ -52,7 +52,7 @@ pub const BASIC: &[(&str, &[&[&str]])] = &[
             &["curvature"],
         ],
     ),
-    // Roidery: the embroidery tools.
+    // Your Embroidery: the embroidery tools.
     ("Embroidery", &[&["satinBlocks"], &["fillAngle"]]),
     (
         "Modify",
@@ -464,7 +464,7 @@ fn bottom_controls(app: &mut VectorcraftApp, ui: &mut Ui, t: &Tokens, cols: usiz
     let (chip, gap) = if two { (17.0, 4.0) } else { (11.0, 2.0) };
     if show.coloring {
         ui.horizontal(|ui| {
-            // Roidery: thread can't sew a gradient, so the Embroidery workspace leaves it out.
+            // Your Embroidery: thread can't sew a gradient, so the Embroidery workspace leaves it out.
             let chips: Vec<(&str, &str)> = [("Color (,)", "paint.lastColor"), ("Gradient (.)", "paint.lastGradient"), ("None (/)", "paint.none")]
                 .into_iter()
                 .filter(|c| c.1 != "paint.lastGradient" || !crate::embroidery_workspace::hides_gradient_paint(app))

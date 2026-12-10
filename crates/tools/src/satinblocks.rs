@@ -1,4 +1,4 @@
-//! Roidery: the Satin Blocks tool (1).
+//! Your Embroidery: the Satin Blocks tool (1).
 //!
 //! Click on alternate sides of a column: the first click is on the left edge, the second on the
 //! right edge across from it, and so on, each pair making a rung that sets the stitch angle there

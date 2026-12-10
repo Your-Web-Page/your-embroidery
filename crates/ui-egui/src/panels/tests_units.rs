@@ -111,7 +111,7 @@ fn new_documents_start_in_the_general_preference() {
     app.run("file.newDialog", json!({})).unwrap();
     assert_eq!(app.ui.dialog.as_ref().unwrap().fields["units"], json!("Millimeters"));
     let t = dialog_texts(&mut app);
-    // Roidery opens New Document on its 100 × 100 mm hoop.
+    // Your Embroidery opens New Document on its 100 × 100 mm hoop.
     let hoop = 100.0 / 25.4 * 72.0;
     assert!(shows(&t, &Unit::Millimeters.format(hoop)), "the hoop in mm: {t:?}");
     crate::dialogs::confirm(&mut app).unwrap();

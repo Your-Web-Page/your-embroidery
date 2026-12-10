@@ -1,5 +1,5 @@
 //! Stitch settings, as stored on an object. Every field has a default, so a project saved by an
-//! older or newer Roidery still opens: missing values take the defaults and unknown ones are
+//! older or newer Your Embroidery still opens: missing values take the defaults and unknown ones are
 //! ignored.
 
 use serde::{Deserialize, Serialize};

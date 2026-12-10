@@ -241,7 +241,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
             let (doc, warnings) = super::dxfimport::import(bytes, &opts.dxf)?;
             (doc, warnings, false)
         }
-        // Roidery: machine embroidery files.
+        // Your Embroidery: machine embroidery files.
         "dst" | "pes" | "jef" | "exp" | "vp3" | "xxx" | "u01" | "tap" | "dsb" | "dsz" | "hus" => {
             let (doc, warnings) = super::super::embroidery::machine::import(format.id, bytes)?;
             (doc, warnings, false)

@@ -1,4 +1,4 @@
-//! Roidery: Image Trace for embroidery (the Embroidery bar's Image Trace button). The image is
+//! Your Embroidery: Image Trace for embroidery (the Embroidery bar's Image Trace button). The image is
 //! traced with one of four of VectorCraft's presets and expanded into paths, white left out so
 //! the fabric shows there (the colour presets then trace one colour more, so 3 Color sews three
 //! threads), and the paths sew as tatami fills.
@@ -8,7 +8,7 @@ use serde_json::{Value, json};
 use crate::Session;
 use crate::cmd::{Result, bad, str_param};
 
-/// The presets the Embroidery bar offers: (Roidery's name, VectorCraft's preset, the thread
+/// The presets the Embroidery bar offers: (Your Embroidery's name, VectorCraft's preset, the thread
 /// colours it sews when it counts them: VectorCraft's colour presets count the white left out).
 pub const PRESETS: [(&str, &str, Option<u64>); 4] =
     [("2 Color", "Default", None), ("3 Color", "3 Colors", Some(3)), ("6 Color", "6 Colors", Some(6)), ("Detailed", "Flat Logo", None)];

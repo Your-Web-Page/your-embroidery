@@ -1,7 +1,7 @@
 //! Lettering: text sewn as satin columns along each letter's centre line, as embroidery fonts
 //! do (a TrueType outline filled with tatami sews poorly at lettering sizes).
 //!
-//! The built-in font, Roidery Sans, is original work drawn for Roidery as centre-line strokes:
+//! The built-in font, Your Embroidery Sans, is original work drawn for Your Embroidery as centre-line strokes:
 //! cap height 100 units, x-height 70, descenders to 30 below the baseline, y down. Each stroke
 //! (one SVG subpath) becomes one satin column, so strokes break wherever a letter has a sharp
 //! corner and the columns overlap at joins, as hand-digitized lettering does.
@@ -31,7 +31,7 @@ pub struct Lettering {
 
 impl Default for Lettering {
     fn default() -> Self {
-        Self { text: "Roidery".into(), font: FONTS[0].0.into(), height: 10.0, spacing: 0.0, line_spacing: 1.6, path: None }
+        Self { text: "Your Embroidery".into(), font: FONTS[0].0.into(), height: 10.0, spacing: 0.0, line_spacing: 1.6, path: None }
     }
 }
 
@@ -82,7 +82,7 @@ const UNITS: f64 = 100.0;
 const GAP: f64 = 14.0;
 
 /// The built-in lettering fonts.
-pub const FONTS: [Font; 1] = [("sans", "Roidery Sans", SANS)];
+pub const FONTS: [Font; 1] = [("sans", "Your Embroidery Sans", SANS)];
 
 /// Whether `id` can name a font in the embroidery font library (a folder name: letters, digits,
 /// `_`, `-`, `.` and spaces, not starting with a dot).
@@ -94,7 +94,7 @@ pub fn font(id: &str) -> Option<&'static Font> {
     FONTS.iter().find(|f| f.0.eq_ignore_ascii_case(id) || f.1.eq_ignore_ascii_case(id))
 }
 
-/// Roidery Sans: original centre-line strokes, drawn for Roidery.
+/// Your Embroidery Sans: original centre-line strokes, drawn for Your Embroidery.
 const SANS: &[Glyph] = &[
     (' ', 34.0, ""),
     ('A', 70.0, "M0,0 L35,-100 M35,-100 L70,0 M14,-36 L56,-36"),

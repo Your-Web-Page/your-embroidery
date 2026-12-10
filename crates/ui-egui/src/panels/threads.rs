@@ -1,4 +1,4 @@
-//! Roidery: the Threads panel. Choose the design's thread chart (Brother, Janome, or one imported
+//! Your Embroidery: the Threads panel. Choose the design's thread chart (Brother, Janome, or one imported
 //! from a GIMP palette or CSV) and fabric, see each thread colour the design sews with the chart
 //! thread it is (or is nearest to), click one to select what sews in it, and Match to Chart to
 //! change every colour to its nearest chart thread. Reads `stitch.design`; acts through
@@ -404,7 +404,7 @@ mod tests {
     #[test]
     fn importing_a_chart_reads_the_file() {
         let mut app = app();
-        let dir = std::env::temp_dir().join(format!("roidery-chart-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("your-embroidery-chart-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("Polyneon.csv");
         std::fs::write(&path, "code,name,hex\n1800,Black,#000000\n").unwrap();

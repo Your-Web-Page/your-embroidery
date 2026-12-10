@@ -262,10 +262,10 @@ pub struct Services {
     /// File → Print: the system's printers and print queue (desktop), the browser's print dialog
     /// (web). Without it Print saves the job as a PDF.
     pub print: Option<Box<dyn print::PrintService>>,
-    /// Roidery: fetch a URL off the UI thread (desktop), for Check for Updates ([`updates`]).
+    /// Your Embroidery: fetch a URL off the UI thread (desktop), for Check for Updates ([`updates`]).
     /// Without it (the web, tests) there are no updates.
     pub fetch: Option<updates::FetchFn>,
-    /// Roidery: install a downloaded update (desktop).
+    /// Your Embroidery: install a downloaded update (desktop).
     pub install_update: Option<updates::InstallFn>,
     /// The macOS menu bar, when the desktop app installed one: the in-window menus are hidden then.
     pub native_menu: Option<native_menu::NativeMenu>,
@@ -303,7 +303,7 @@ pub struct CanvasCache {
     pub hidden_chars: canvas::HiddenChars,
     /// [`VectorcraftApp::selection_box`] for (document uid, revision, Use Preview Bounds).
     pub selection_box: Option<((u64, u64, bool), Option<vectorcraft_doc::OrientedBox>)>,
-    /// Roidery: the stitch preview for (document uid, revision), drawn by the embroidery views.
+    /// Your Embroidery: the stitch preview for (document uid, revision), drawn by the embroidery views.
     pub stitches: Option<stitchview::StitchCache>,
     /// [`VectorcraftApp::selection_bounds`] for (document uid, revision).
     pub selection_bounds: Option<((u64, u64), Option<vectorcraft_geom::Rect>)>,
@@ -434,7 +434,7 @@ pub struct VectorcraftApp {
     pub opening: opening::Opening,
     /// Data Recovery's timer and startup question ([`recovery`]).
     pub recovery: recovery::Timer,
-    /// Roidery: Check for Updates and the daily check ([`updates`]).
+    /// Your Embroidery: Check for Updates and the daily check ([`updates`]).
     pub updates: updates::Updater,
     /// Modifiers the keyboard holds (from the host's input), given back after synthetic input.
     host_modifiers: egui::Modifiers,

@@ -3,7 +3,7 @@
 # exports VERSION and NFPM_ARCH.
 #
 #   nfpm package -f packaging/linux/nfpm.yaml -p deb -t dist/release/
-name: roidery
+name: your-embroidery
 arch: ${NFPM_ARCH}
 platform: linux
 version: ${VERSION}
@@ -12,16 +12,16 @@ version_schema: semver
 release: 1
 section: graphics
 priority: optional
-# package.sh sets ROIDERY_MAINTAINER (default: Roidery maintainers <maintainers@roidery.invalid>).
-maintainer: ${ROIDERY_MAINTAINER}
-vendor: The Roidery authors
+# package.sh sets YOUR_EMBROIDERY_MAINTAINER (default: Your Embroidery maintainers <maintainers@your-embroidery.invalid>).
+maintainer: ${YOUR_EMBROIDERY_MAINTAINER}
+vendor: Your Embroidery authors
 license: MIT OR Apache-2.0
 description: |-
   Open-source embroidery digitizing app.
   Satin, fill and running stitches, lettering, a realistic thread preview,
   hoops, worksheets and mockups; writes DST, PES, JEF, EXP, VP3, XXX, U01
   and TAP machine files.
-  Includes roidery-cli, a headless converter and command runner.
+  Includes your-embroidery-cli, a headless converter and command runner.
 
 # The binaries link only glibc and libgcc_s directly. Windowing (X11/Wayland, xkbcommon) and the
 # GPU (Vulkan, EGL/GL) are loaded at runtime, so they are dependencies/recommendations here
@@ -62,11 +62,11 @@ overrides:
       - xdg-desktop-portal
 
 contents:
-  - src: ${STAGE}/usr/bin/roidery
-    dst: /usr/bin/roidery
+  - src: ${STAGE}/usr/bin/your-embroidery
+    dst: /usr/bin/your-embroidery
     file_info: { mode: 0755 }
-  - src: ${STAGE}/usr/bin/roidery-cli
-    dst: /usr/bin/roidery-cli
+  - src: ${STAGE}/usr/bin/your-embroidery-cli
+    dst: /usr/bin/your-embroidery-cli
     file_info: { mode: 0755 }
   - src: ${STAGE}/usr/share/
     dst: /usr/share/

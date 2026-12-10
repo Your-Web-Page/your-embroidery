@@ -8,7 +8,7 @@ pub fn prefs_path(legacy: bool) -> Option<PathBuf> {
     prefs_path_with(std::env::consts::OS, legacy, |key| std::env::var_os(key))
 }
 
-/// Roidery: the settings of the app `name` (`lower` on Linux), so Roidery keeps its own apart
+/// Your Embroidery: the settings of the app `name` (`lower` on Linux), so Your Embroidery keeps its own apart
 /// from a VectorCraft on the same machine. DrawCraft is the legacy profile.
 pub fn prefs_path_named(name: &str, lower: &str) -> Option<PathBuf> {
     prefs_path_named_with(std::env::consts::OS, name, lower, |key| std::env::var_os(key))
@@ -77,12 +77,12 @@ mod tests {
     }
 
     #[test]
-    fn roidery_keeps_its_own_settings_folder() {
-        assert_eq!(prefs_path_named_with("windows", "Roidery", "roidery", environment), Some("/roaming/Roidery/ui.json".into()));
+    fn your_embroidery_keeps_its_own_settings_folder() {
+        assert_eq!(prefs_path_named_with("windows", "Your Embroidery", "your-embroidery", environment), Some("/roaming/Your Embroidery/ui.json".into()));
         assert_eq!(
-            prefs_path_named_with("macos", "Roidery", "roidery", environment),
-            Some("/user/Library/Application Support/Roidery/ui.json".into())
+            prefs_path_named_with("macos", "Your Embroidery", "your-embroidery", environment),
+            Some("/user/Library/Application Support/Your Embroidery/ui.json".into())
         );
-        assert_eq!(prefs_path_named_with("linux", "Roidery", "roidery", environment), Some("/xdg-config/roidery/ui.json".into()));
+        assert_eq!(prefs_path_named_with("linux", "Your Embroidery", "your-embroidery", environment), Some("/xdg-config/your-embroidery/ui.json".into()));
     }
 }

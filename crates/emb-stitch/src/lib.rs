@@ -1,4 +1,4 @@
-//! Roidery stitch generators.
+//! Your Embroidery stitch generators.
 //!
 //! Everything here works in millimetres with y down (the canvas's orientation) and knows nothing
 //! about the document or the interface: shapes and [`StitchSettings`] go in, an ordered list of
@@ -22,7 +22,7 @@
 //! - [`column`]: tatami stroke, the band along a path filled with tatami rows across it.
 //! - [`run::double`]: double run, the path sewn out on one side and back on the other.
 //! - [`fill`]: tatami fill with angle, row spacing, staggered penetrations and underlay.
-//! - [`lettering`]: text as satin columns in the built-in centre-line font, Roidery Sans.
+//! - [`lettering`]: text as satin columns in the built-in centre-line font, Your Embroidery Sans.
 //! - [`route`]: automatic start points, so each object starts near where the needle is.
 //! - [`fabric`]: fabric presets (density, pull compensation and underlay for each fabric).
 //! - [`foundry`]: the bridge to StitchFoundry's engine (`sf-core`): Satin Fill, satin across a

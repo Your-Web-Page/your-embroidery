@@ -1,6 +1,6 @@
-//! Help → project links. Roidery: VectorCraft's community links (its Discord, website and app
+//! Help → project links. Your Embroidery: VectorCraft's community links (its Discord, website and app
 //! page) are gone, since its brand licence keeps the ArtCraft name out of forks; what is left is
-//! the VectorCraft repository Roidery is based on. The commands return the URL; the frontend
+//! the VectorCraft repository Your Embroidery is based on. The commands return the URL; the frontend
 //! opens it.
 
 use serde_json::{Value, json};
@@ -10,14 +10,14 @@ use super::*;
 /// The upstream app's id on GitHub.
 pub const APP_ID: &str = "vectorcraft";
 
-/// The source repository of VectorCraft, which Roidery is based on.
+/// The source repository of VectorCraft, which Your Embroidery is based on.
 pub fn github_url() -> String {
     format!("https://github.com/storytold/{APP_ID}")
 }
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
-        cmd!(query "help.github", "VectorCraft on GitHub", ["Help"], None, "{} → {url} the source of VectorCraft, which Roidery is based on", always, |_, _| url(github_url())),
+        cmd!(query "help.github", "VectorCraft on GitHub", ["Help"], None, "{} → {url} the source of VectorCraft, which Your Embroidery is based on", always, |_, _| url(github_url())),
         cmd!(query "help.links", "Links", [], None, "{} → {github}", always, |_, _| Ok(json!({ "github": github_url() }))),
     ]
 }

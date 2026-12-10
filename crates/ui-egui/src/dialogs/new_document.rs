@@ -65,7 +65,7 @@ const DETAILS: f32 = 292.0;
 /// Height of the dialog's content.
 const HEIGHT: f32 = 600.0;
 
-/// Open New Document on the most recent settings (or Roidery's smallest hoop), named after the
+/// Open New Document on the most recent settings (or Your Embroidery's smallest hoop), named after the
 /// next untitled document.
 pub fn open(app: &mut VectorcraftApp) {
     let category = if app.session.prefs.recent_new_docs.is_empty() { "Embroidery" } else { "Recent" };

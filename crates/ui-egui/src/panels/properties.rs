@@ -34,7 +34,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         artboard_sections(app, ui);
         return;
     }
-    // Roidery: in the Embroidery workspace, how the selection sews (or the design's totals),
+    // Your Embroidery: in the Embroidery workspace, how the selection sews (or the design's totals),
     // first. The other workspaces keep VectorCraft's Properties (the Stitch Settings panel sews).
     if app.ui.embroidery {
         crate::panels::stitch_settings::properties_section(app, ui);
@@ -490,7 +490,7 @@ fn appearance_section(app: &mut VectorcraftApp, ui: &mut Ui) {
     let Some(n) = first_selected(app) else { return };
     section_header(ui, tl!("Appearance"));
     fill_stroke_rows(app, ui);
-    // Roidery: thread has no opacity, so the Embroidery workspace leaves it out.
+    // Your Embroidery: thread has no opacity, so the Embroidery workspace leaves it out.
     if !app.ui.embroidery {
         let fw = super::field_width(ui);
         ui.horizontal(|ui| {

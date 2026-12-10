@@ -1,4 +1,4 @@
-//! Roidery machine embroidery formats.
+//! Your Embroidery machine embroidery formats.
 //!
 //! A [`Design`] is what a machine sews: needle positions in millimetres (y down, as on the canvas)
 //! with the command at each one, and the thread colours in sewing order. Readers and writers
@@ -156,7 +156,7 @@ pub enum FormatError {
     NotFinite,
 }
 
-/// The machine formats Roidery reads (and, where [`Format::can_write`], writes), by file
+/// The machine formats Your Embroidery reads (and, where [`Format::can_write`], writes), by file
 /// extension.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
@@ -220,12 +220,12 @@ impl Format {
         }
     }
 
-    /// Whether Roidery writes this format (every format is read).
+    /// Whether Your Embroidery writes this format (every format is read).
     pub fn can_write(self) -> bool {
         !matches!(self, Format::Dsb | Format::Dsz | Format::Hus)
     }
 
-    /// The formats Roidery writes.
+    /// The formats Your Embroidery writes.
     pub fn writable() -> impl Iterator<Item = Format> {
         Self::ALL.into_iter().filter(|f| f.can_write())
     }
@@ -247,7 +247,7 @@ impl Format {
             Format::U01 => u01::write(design),
             Format::Tap => tap::write(design),
             Format::Dsb | Format::Dsz | Format::Hus => {
-                Err(FormatError::Invalid { format: self.label(), why: "Roidery reads this format but doesn't write it".into() })
+                Err(FormatError::Invalid { format: self.label(), why: "Your Embroidery reads this format but doesn't write it".into() })
             }
         }
     }

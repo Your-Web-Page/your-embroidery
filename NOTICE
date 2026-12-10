@@ -3,22 +3,22 @@ Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors.
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-Roidery is based on VectorCraft. VectorCraft's ArtCraft name, wordmark and logos are trademarks of
+Your Embroidery is based on VectorCraft. VectorCraft's ArtCraft name, wordmark and logos are trademarks of
 the ArtCraft Team, are not open source and are not covered by the license above. As VectorCraft's
-brand licence requires of forks, Roidery does not include them.
+brand licence requires of forks, Your Embroidery does not include them.
 
 Third-party material
 
 This product bundles third-party material under its own licenses, listed below. The per-file
 list (author, source, license) is in ASSETS.md.
 
-- Roidery's thread chart data (crates/emb-formats/src/jef.rs, pes.rs, charts.rs): the Janome and
+- Your Embroidery's thread chart data (crates/emb-formats/src/jef.rs, pes.rs, charts.rs): the Janome and
   Brother colour tables and Janome catalogue numbers as pyembroidery (MIT License, Copyright (c)
   2018 Tatarize) lists them.
 - StitchFoundry's embroidery core (crates/sf-core), vendored from
   https://github.com/StitchFoundry/StitchFoundry — Copyright (c) 2026 Bruce Wattendorf (SiteSentrix) and
   the StitchFoundry contributors, MIT License or Apache License 2.0 at your option (the same
-  licences as Roidery's, LICENSE-MIT and LICENSE-APACHE). Roidery's changes are listed in
+  licences as Your Embroidery's, LICENSE-MIT and LICENSE-APACHE). Your Embroidery's changes are listed in
   crates/sf-core/VENDORED.md.
 - Lucide icons (assets/icons/*.svg except dc-*.svg) — ISC License; the icons Lucide derived from Feather are also under the MIT License (Cole Bemis). See assets/icons/LICENSE-lucide.txt.
 - Source Sans 3 and Source Serif 4 (assets/fonts/Source*) — SIL Open Font License 1.1. See assets/fonts/OFL-SourceSans3.txt, OFL-SourceSerif4.txt.
@@ -81,7 +81,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-The optional embroidery font library (not in this repository; see ASSETS.md and ROIDERY.md)
+The optional embroidery font library (not in this repository; see ASSETS.md and YOUR_EMBROIDERY.md)
 holds digitized fonts from the Ink/Stitch community (https://github.com/inkstitch/inkstitch-fonts)
 under their own licences (SIL Open Font License 1.1, CC-BY 4.0, CC-BY-SA 4.0, public domain). Each
 font folder carries its LICENSE, and the library's FONTS.md credits every font.

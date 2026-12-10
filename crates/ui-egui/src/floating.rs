@@ -205,7 +205,7 @@ fn ids_of(g: &FloatingPanels) -> Vec<&'static str> {
 
 /// The dock tabs left in the dock, in tab order.
 pub fn docked_tabs(ui: &UiState) -> impl Iterator<Item = DockTab> + '_ {
-    // Roidery: without the tabs the Embroidery workspace hides.
+    // Your Embroidery: without the tabs the Embroidery workspace hides.
     DockTab::ALL.into_iter().filter(|t| group_of(ui, t.info().0).is_none() && !crate::embroidery_workspace::hides_dock_tab(ui, *t))
 }
 
@@ -1324,7 +1324,7 @@ mod tests {
 
     #[test]
     fn a_panel_dropped_on_the_dock_lights_up_and_pops_out_of_its_icon() {
-        // Roidery: tall enough for its two extra icons too, so every icon is counted.
+        // Your Embroidery: tall enough for its two extra icons too, so every icon is counted.
         let mut h = Harness::on(vec2(1400.0, 1600.0));
         let count = h.icons().len();
         h.drag(h.icons()[0].center(), pos2(500.0, 400.0));

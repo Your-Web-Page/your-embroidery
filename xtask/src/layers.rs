@@ -61,16 +61,16 @@ pub const TABLE: &[(&str, Class)] = &[
     ("eps", Class::Layer(3)),
     ("metafile", Class::Layer(3)),
     ("plugins", Class::Layer(2)),
-    // Roidery embroidery crates.
-    ("roidery-formats", Class::Standalone),
+    // Your Embroidery crates.
+    ("your-embroidery-formats", Class::Standalone),
     // StitchFoundry's embroidery core, vendored.
     ("sf-core", Class::Standalone),
     // Stitch generators use pathops' Offset Path (contour fill), so they sit above it.
-    ("roidery-stitch", Class::Layer(3)),
-    ("roidery-plan", Class::Layer(4)),
-    ("roidery-fonts", Class::Layer(4)),
-    ("roidery-mockup", Class::Standalone),
-    ("roidery-update", Class::Standalone),
+    ("your-embroidery-stitch", Class::Layer(3)),
+    ("your-embroidery-plan", Class::Layer(4)),
+    ("your-embroidery-fonts", Class::Layer(4)),
+    ("your-embroidery-mockup", Class::Standalone),
+    ("your-embroidery-update", Class::Standalone),
     ("affinity", Class::Standalone),
     ("scriptcheck", Class::Standalone),
 ];

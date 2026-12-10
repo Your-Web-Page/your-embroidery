@@ -4614,7 +4614,7 @@ mark-style	Japanese	Japońskie
 	Ambient Light	Światło otoczenia
 	Light behind the object	Światło za obiektem
 
-# Roidery
+# Your Embroidery
 	Stitch View	Widok ściegów
 	Realistic View	Widok realistyczny
 	Vector View	Widok wektorowy
@@ -4673,19 +4673,19 @@ mark-style	Japanese	Japońskie
 	Software Update	Aktualizacja oprogramowania
 	Check for updates automatically	Automatycznie sprawdzaj aktualizacje
 	The browser version is always up to date.	Wersja przeglądarkowa jest zawsze aktualna.
-	Updates aren't set up for this copy of Roidery.	Aktualizacje nie są skonfigurowane dla tej kopii Roidery.
+	Updates aren't set up for this copy of Your Embroidery.	Aktualizacje nie są skonfigurowane dla tej kopii Your Embroidery.
 	Checking for updates…	Sprawdzanie aktualizacji…
-	Roidery {version} is up to date.	Masz aktualną wersję Roidery {version}.
+	Your Embroidery {version} is up to date.	Masz aktualną wersję Your Embroidery {version}.
 	Couldn't check for updates.	Nie udało się sprawdzić aktualizacji.
-	Roidery {version} is available	Dostępna jest wersja Roidery {version}
+	Your Embroidery {version} is available	Dostępna jest wersja Your Embroidery {version}
 	You have {version}.	Masz wersję {version}.
 	Download and Install	Pobierz i zainstaluj
 	There's no installer for this computer in this release.	To wydanie nie zawiera instalatora dla tego komputera.
-	Downloading Roidery {version}…	Pobieranie Roidery {version}…
-	Roidery {version} is ready to install.	Wersja Roidery {version} jest gotowa do instalacji.
-	Roidery quits and the installer opens. Save your work first.	Aplikacja Roidery zostanie zamknięta i otworzy się instalator. Najpierw zapisz pracę.
-	The disk image opens: drag Roidery to Applications.	Otworzy się obraz dysku: przeciągnij Roidery do folderu Aplikacje.
-	Roidery is replaced; open it again to use the new version.	Aplikacja Roidery zostanie zastąpiona; otwórz ją ponownie, aby używać nowej wersji.
+	Downloading Your Embroidery {version}…	Pobieranie Your Embroidery {version}…
+	Your Embroidery {version} is ready to install.	Wersja Your Embroidery {version} jest gotowa do instalacji.
+	Your Embroidery quits and the installer opens. Save your work first.	Aplikacja Your Embroidery zostanie zamknięta i otworzy się instalator. Najpierw zapisz pracę.
+	The disk image opens: drag Your Embroidery to Applications.	Otworzy się obraz dysku: przeciągnij Your Embroidery do folderu Aplikacje.
+	Your Embroidery is replaced; open it again to use the new version.	Aplikacja Your Embroidery zostanie zastąpiona; otwórz ją ponownie, aby używać nowej wersji.
 	The download opens in its folder.	Pobrany plik zostanie pokazany w swoim folderze.
 	Install	Zainstaluj
 	Satin Blocks Tool	Narzędzie Bloki satynowe
@@ -4810,7 +4810,7 @@ mark-style	Japanese	Japońskie
 	Add Lettering…	Dodaj napis…
 	Lettering Fonts	Czcionki napisów
 	Add Ink/Stitch fonts of your own to {folder}	Dodaj własne czcionki Ink/Stitch do folderu {folder}
-	Any font installed on this computer. Roidery fills each letter's outline with stitches, which suits large, bold letters best.	Dowolna czcionka zainstalowana na tym komputerze. Roidery wypełnia kontur każdej litery ściegami, co najlepiej sprawdza się przy dużych, pogrubionych literach.
+	Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.	Dowolna czcionka zainstalowana na tym komputerze. Your Embroidery wypełnia kontur każdej litery ściegami, co najlepiej sprawdza się przy dużych, pogrubionych literach.
 	Built-in	Wbudowana
 	Built-in satin font	Wbudowana czcionka satynowa
 	Change Lettering Font	Zmień czcionkę napisu
@@ -4896,11 +4896,11 @@ mark-style	Japanese	Japońskie
 @msg	the sequence changed while moving	kolejność zmieniła się podczas przenoszenia
 @msg	the sequence changed while sorting	kolejność zmieniła się podczas sortowania
 @msg	the {_1} file has no stitches	plik {_1} nie zawiera ściegów
-@msg	this copy of Roidery can't install updates	ta kopia Roidery nie może instalować aktualizacji
+@msg	this copy of Your Embroidery can't install updates	ta kopia Your Embroidery nie może instalować aktualizacji
 @msg	unknown view `{v}`: vector, stitches or realistic	nieznany widok `{v}`: vector, stitches lub realistic
 @msg	{k} must be a number	{k} musi być liczbą
 
-# Roidery: Image Trace in the Embroidery bar.
+# Your Embroidery: Image Trace in the Embroidery bar.
 	Trace the image in 3 colors, sewn as tatami fills	Obrysuj obraz w 3 kolorach, haftowany jako wypełnienia tatami
 	2 Color	2 kolory
 	3 Color	3 kolory
@@ -4908,24 +4908,24 @@ mark-style	Japanese	Japońskie
 	Detailed	Szczegółowy
 	Images don't sew: trace them into stitches.	Obrazy nie są haftowane: obrysuj je, aby powstały ściegi.
 	Image traced into tatami fills (shapes: {paths}, colors: {colors})	Obraz obrysowany jako wypełnienia tatami (kształty: {paths}, kolory: {colors})
-# Roidery: its own name and description in place of VectorCraft's.
-	About Roidery	O programie Roidery
-	Applies the next time Roidery starts.	Zostanie zastosowane przy następnym uruchomieniu Roidery.
-	Quit Roidery	Zakończ Roidery
-	Roidery didn't quit normally last time. These documents had unsaved changes:	Ostatnio Roidery nie zakończył pracy prawidłowo. Te dokumenty miały niezapisane zmiany:
-	Roidery Help…	Pomoc Roidery…
-	Welcome to Roidery	Witamy w Roidery
+# Your Embroidery: its own name and description in place of VectorCraft's.
+	About Your Embroidery	O programie Your Embroidery
+	Applies the next time Your Embroidery starts.	Zostanie zastosowane przy następnym uruchomieniu Your Embroidery.
+	Quit Your Embroidery	Zakończ Your Embroidery
+	Your Embroidery didn't quit normally last time. These documents had unsaved changes:	Ostatnio Your Embroidery nie zakończył pracy prawidłowo. Te dokumenty miały niezapisane zmiany:
+	Your Embroidery Help…	Pomoc Your Embroidery…
+	Welcome to Your Embroidery	Witamy w Your Embroidery
 	Version {version} — open-source embroidery digitizing in pure Rust.	Wersja {version} — otwartoźródłowa digitalizacja haftu w czystym Ruście.
 	Pink	Różowy
-	Hide Roidery	Ukryj Roidery
-# Roidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
-	Opening it left out what Roidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Przy otwieraniu pominięto to, czego Roidery jeszcze nie odczytuje ({what}), więc zastąpienie pliku utraci to bezpowrotnie. Zapisz pod inną nazwą, aby to zachować.
-	Roidery copies the fonts to {folder}.	Roidery kopiuje czcionki do {folder}.
-	Roidery read this script without running it.	Roidery odczytał ten skrypt, nie uruchamiając go.
-# Roidery: the page is the hoop.
+	Hide Your Embroidery	Ukryj Your Embroidery
+# Your Embroidery: its name in place of VectorCraft's (strings from the 2026-10-14 merge).
+	Opening it left out what Your Embroidery can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Przy otwieraniu pominięto to, czego Your Embroidery jeszcze nie odczytuje ({what}), więc zastąpienie pliku utraci to bezpowrotnie. Zapisz pod inną nazwą, aby to zachować.
+	Your Embroidery copies the fonts to {folder}.	Your Embroidery kopiuje czcionki do {folder}.
+	Your Embroidery read this script without running it.	Your Embroidery odczytał ten skrypt, nie uruchamiając go.
+# Your Embroidery: the page is the hoop.
 	Partly outside the hoop	Częściowo poza tamborkiem
 	{d} mm outside the hoop	{d} mm poza tamborkiem
-# Roidery: Check Design.
+# Your Embroidery: Check Design.
 	Check Design	Sprawdź projekt
 	Errors	Błędy
 	No problems found. The design is ready to sew.	Nie znaleziono problemów. Projekt jest gotowy do haftowania.
@@ -4945,26 +4945,26 @@ mark-style	Japanese	Japońskie
 	A satin this narrow bunches up into a knot. Sew it as a running stitch instead.	Tak wąska satyna zbija się w supeł. Zamiast tego wyhaftuj ją ściegiem prostym.
 	This is too small to sew cleanly. Make it bigger, or delete it.	To jest za małe, by wyhaftować to czysto. Powiększ to albo usuń.
 
-# Roidery: smoother satins.
+# Your Embroidery: smoother satins.
 	Short stitches	Krótkie ściegi
 	Short stitch distance	Odległość krótkich ściegów
 	Split satin over	Dziel satynę powyżej
 	Split Satin	Podziel satynę
 	Satin stitches this long lie loose and snag. Split Satin breaks them into shorter stitches, or sew it as a tatami fill.	Tak długie ściegi satynowe leżą luźno i zaczepiają się. Podziel satynę rozbije je na krótsze ściegi, albo wyhaftuj to jako wypełnienie tatami.
 
-# Roidery: test swatches.
+# Your Embroidery: test swatches.
 	Test Swatches	Próbki testowe
 
-# Roidery: Stitch Settings sections.
+# Your Embroidery: Stitch Settings sections.
 	Stitching	Ściegi
 	Compensation	Kompensacja
 	Curves and Splits	Łuki i podział
 	Sew underlay	Szyj podkład
-# Roidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
+# Your Embroidery: Satin Fill (Convert to Satin's columns, a fill) and Satin Stroke (satin along a stroke).
 	Satin Stroke	Obrys satynowy
 	Satin Fill	Wypełnienie satynowe
 	Thread color: click for swatches, Shift-click for the color mixer	Kolor nici: kliknij, aby wybrać próbkę, z Shift — mikser kolorów
-# Roidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
+# Your Embroidery: Satin Fill from StitchFoundry's engine; Satin Rails (the rail-based satin, converted in the Object menu); new objects join their colour.
 	Satin Rails	Szyny satynowe
 	Convert to Satin Rails	Konwertuj na szyny satynowe
 	Convert to Satin Rails (Centerline)	Konwertuj na szyny satynowe (linia środkowa)
@@ -4973,3 +4973,8 @@ mark-style	Japanese	Japońskie
 	Sew as Satin Fill	Haftuj jako wypełnienie satynowe
 	Keep New Objects with Their Color	Nowe obiekty przy ich kolorze
 	A fill this thin sews as a few ragged rows. Sew it as a Satin Fill instead.	Tak cienkie wypełnienie wyszyje się jako kilka postrzępionych rzędów. Haftuj je raczej jako wypełnienie satynowe.
+# Your Embroidery: sew start and end points (the Machine File dialog).
+	Start Point	Punkt początkowy
+	End Point	Punkt końcowy
+	Pick on Page	Wskaż na stronie
+	Sew Points	Punkty szycia

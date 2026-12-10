@@ -5,10 +5,10 @@ engine), copied from <https://github.com/StitchFoundry/StitchFoundry>, `crates/s
 `df75a96c0e5b7100471d41d38c52236757a154de` (2026-11-16).
 
 Copyright (c) 2026 Bruce Wattendorf (SiteSentrix) and the StitchFoundry contributors.
-Licensed MIT OR Apache-2.0, the same as Roidery (see `LICENSE-MIT`, `LICENSE-APACHE` and `NOTICE`
+Licensed MIT OR Apache-2.0, the same as Your Embroidery (see `LICENSE-MIT`, `LICENSE-APACHE` and `NOTICE`
 at the repository root).
 
-Roidery uses it for the Satin Fill stitch type (`roidery-stitch`'s `foundry` module is the bridge).
+Your Embroidery uses it for the Satin Fill stitch type (`your-embroidery-stitch`'s `foundry` module is the bridge).
 
 ## Changes from upstream
 
@@ -21,4 +21,4 @@ Kept as close to upstream as possible, so it can be updated by copying the folde
 - `examples/` is left out.
 
 To update: copy `crates/sf-core/src` from StitchFoundry over `src`, delete `ai.rs` and `ai/`, remove
-`pub mod ai;` from `lib.rs`, and run `cargo test -p sf-core -p roidery-stitch`.
+`pub mod ai;` from `lib.rs`, and run `cargo test -p sf-core -p your-embroidery-stitch`.

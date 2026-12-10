@@ -3698,69 +3698,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "roidery-fonts"
-version = "0.10.0"
-dependencies = [
- "flate2",
- "kurbo 0.13.1",
- "roidery-stitch",
- "roxmltree 0.21.1",
- "serde",
- "serde_json",
- "svgtypes 0.16.1",
-]
-
-[[package]]
-name = "roidery-formats"
-version = "0.10.0"
-dependencies = [
- "proptest",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "roidery-mockup"
-version = "0.10.0"
-
-[[package]]
-name = "roidery-plan"
-version = "0.10.0"
-dependencies = [
- "kurbo 0.13.1",
- "roidery-formats",
- "roidery-stitch",
- "serde",
-]
-
-[[package]]
-name = "roidery-stitch"
-version = "0.10.0"
-dependencies = [
- "boostvoronoi",
- "centerline",
- "kurbo 0.13.1",
- "proptest",
- "serde",
- "serde_json",
- "sf-core",
- "vector-traits",
- "vectorcraft-geom",
- "vectorcraft-pathops",
-]
-
-[[package]]
-name = "roidery-update"
-version = "0.10.0"
-dependencies = [
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "ureq",
-]
-
-[[package]]
 name = "roxmltree"
 version = "0.20.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4823,7 +4760,6 @@ dependencies = [
  "pollster 1.0.1",
  "raw-window-handle",
  "rfd",
- "roidery-update",
  "serde_json",
  "socket2",
  "vectorcraft-engine",
@@ -4836,6 +4772,7 @@ dependencies = [
  "winit",
  "winresource",
  "winsafe",
+ "your-embroidery-update",
 ]
 
 [[package]]
@@ -4953,11 +4890,6 @@ dependencies = [
  "kurbo 0.13.1",
  "log",
  "proptest",
- "roidery-fonts",
- "roidery-formats",
- "roidery-mockup",
- "roidery-plan",
- "roidery-stitch",
  "ruzstd",
  "serde",
  "serde_json",
@@ -4982,6 +4914,11 @@ dependencies = [
  "vectorcraft-tools",
  "vectorcraft-trace",
  "wat",
+ "your-embroidery-fonts",
+ "your-embroidery-formats",
+ "your-embroidery-mockup",
+ "your-embroidery-plan",
+ "your-embroidery-stitch",
 ]
 
 [[package]]
@@ -5260,9 +5197,6 @@ dependencies = [
  "egui_kittest",
  "image",
  "log",
- "roidery-fonts",
- "roidery-mockup",
- "roidery-update",
  "serde",
  "serde_json",
  "toml",
@@ -5285,6 +5219,9 @@ dependencies = [
  "vectorcraft-tools",
  "wat",
  "web-time",
+ "your-embroidery-fonts",
+ "your-embroidery-mockup",
+ "your-embroidery-update",
 ]
 
 [[package]]
@@ -5296,7 +5233,6 @@ dependencies = [
  "js-sys",
  "log",
  "rfd",
- "roidery-fonts",
  "serde",
  "serde_json",
  "vectorcraft-engine",
@@ -5306,6 +5242,7 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
+ "your-embroidery-fonts",
 ]
 
 [[package]]
@@ -6437,8 +6374,8 @@ checksum = "9440ea3e5aeabb0ac63af70daf835274065238cdd0cec83418f417eae38bacee"
 name = "xtask"
 version = "0.10.0"
 dependencies = [
- "roidery-update",
  "serde_json",
+ "your-embroidery-update",
 ]
 
 [[package]]
@@ -6462,6 +6399,69 @@ dependencies = [
  "quote",
  "syn 3.0.6",
  "synstructure",
+]
+
+[[package]]
+name = "your-embroidery-fonts"
+version = "0.10.0"
+dependencies = [
+ "flate2",
+ "kurbo 0.13.1",
+ "roxmltree 0.21.1",
+ "serde",
+ "serde_json",
+ "svgtypes 0.16.1",
+ "your-embroidery-stitch",
+]
+
+[[package]]
+name = "your-embroidery-formats"
+version = "0.10.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "your-embroidery-mockup"
+version = "0.10.0"
+
+[[package]]
+name = "your-embroidery-plan"
+version = "0.10.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "serde",
+ "your-embroidery-formats",
+ "your-embroidery-stitch",
+]
+
+[[package]]
+name = "your-embroidery-stitch"
+version = "0.10.0"
+dependencies = [
+ "boostvoronoi",
+ "centerline",
+ "kurbo 0.13.1",
+ "proptest",
+ "serde",
+ "serde_json",
+ "sf-core",
+ "vector-traits",
+ "vectorcraft-geom",
+ "vectorcraft-pathops",
+]
+
+[[package]]
+name = "your-embroidery-update"
+version = "0.10.0"
+dependencies = [
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "ureq",
 ]
 
 [[package]]

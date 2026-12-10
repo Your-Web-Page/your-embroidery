@@ -1,20 +1,24 @@
-//! Roidery: design-wide embroidery settings, kept in [`Document::embroidery`]: the fabric (the
+//! Your Embroidery: design-wide embroidery settings, kept in [`Document::embroidery`]: the fabric (the
 //! automatic rule's stitch settings come from its preset), the thread chart the design's
 //! colours are matched against (machine files then name the threads), and the hoop it is sewn in.
 //!
 //! The page is the hoop: a design with a hoop has its first artboard as the hoop's sewing field
 //! ([`HoopField`]). The needle starts at the page's centre, so the design sews where it sits on
 //! the page, and a page resized by hand is a custom hoop of the page's size.
+//!
+//! The design's start point (`stitch.setPoints`) moves the needle: the field is then centred on
+//! that point, so the machine starts there and the hoop sits round it. The end point is a second
+//! mark for lining the work up, reported by `stitch.export`.
 
-use roidery_formats::charts::{self, Chart};
-use roidery_formats::hoops::{self, Fit};
-use roidery_formats::{Command, Design, Thread};
-use roidery_stitch::{FABRICS, Fabric};
+use your_embroidery_formats::charts::{self, Chart};
+use your_embroidery_formats::hoops::{self, Fit};
+use your_embroidery_formats::{Command, Design, Thread};
+use your_embroidery_stitch::{FABRICS, Fabric};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Document, NodeId};
-use vectorcraft_geom::Rect;
+use vectorcraft_geom::{Point, Rect};
 
 use super::{MM_PER_PT, Part, all_objects, objects_in, part_rgb, parts};
 use crate::Session;
@@ -36,6 +40,50 @@ pub(crate) struct DesignSettings {
     /// (off: it joins that colour's block, [`super::join`]).
     #[serde(rename = "separateColors", skip_serializing_if = "std::ops::Not::not")]
     pub separate_colors: bool,
+    /// Where the machine starts: the needle's origin, with the hoop centred there. None: the
+    /// page's centre, as before.
+    #[serde(rename = "startPoint", skip_serializing_if = "Option::is_none")]
+    pub start_point: Option<SewPoint>,
+    /// Where the design should end: a second mark to line the work up by. None: no mark.
+    #[serde(rename = "endPoint", skip_serializing_if = "Option::is_none")]
+    pub end_point: Option<SewPoint>,
+}
+
+/// Where the machine starts or ends: one of the nine points of the design's bounds (`cell`: 0 is
+/// the top-left, 4 the middle, 8 the bottom-right) or a point picked on the page (document units).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub(crate) enum SewPoint {
+    Cell { cell: u8 },
+    At { x: f64, y: f64 },
+}
+
+impl SewPoint {
+    /// The point in document units: a cell's point of `bounds` (the design's), or the picked one.
+    pub fn resolve(&self, bounds: Option<Rect>) -> Option<Point> {
+        match *self {
+            SewPoint::At { x, y } => {
+                if x.is_finite() && y.is_finite() {
+                    Some(Point::new(x, y))
+                } else {
+                    None
+                }
+            }
+            SewPoint::Cell { cell } => {
+                let b = bounds?;
+                let (col, row) = (f64::from(cell % 3), f64::from(cell / 3));
+                Some(Point::new(b.x0 + b.width() * col / 2.0, b.y0 + b.height() * row / 2.0))
+            }
+        }
+    }
+
+    /// For `stitch.design`: the cell (null when picked) and the point in document units.
+    pub fn json(&self, at: Point) -> Value {
+        match *self {
+            SewPoint::Cell { cell } => json!({ "cell": cell, "picked": false, "x": at.x, "y": at.y }),
+            SewPoint::At { .. } => json!({ "cell": null, "picked": true, "x": at.x, "y": at.y }),
+        }
+    }
 }
 
 /// The hoop a design is sewn in: one from the library (by id) or a custom size.
@@ -103,6 +151,22 @@ impl DesignSettings {
     }
 }
 
+/// The bounds of the design's objects (what sews), else the first artboard's: what a cell's nine
+/// points are taken from, in document units.
+pub(super) fn design_rect(d: &Document) -> Option<Rect> {
+    d.bounds_of(&all_objects(d), true).or_else(|| d.artboards.first().map(|a| a.rect))
+}
+
+/// The document's start and end points as JSON, resolved in document units (null when unset).
+fn points_json(d: &Document, ds: &DesignSettings) -> Value {
+    let b = design_rect(d);
+    let one = |p: &Option<SewPoint>| -> Value {
+        let Some(p) = p.as_ref() else { return Value::Null };
+        p.resolve(b).map_or(Value::Null, |at| p.json(at))
+    };
+    json!({ "start": one(&ds.start_point), "end": one(&ds.end_point) })
+}
+
 /// A custom hoop as big as `w` × `h` mm.
 fn custom_hoop(w: f64, h: f64, name: Option<&str>) -> DesignHoop {
     let r = |v: f64| (v * 10.0).round() / 10.0;
@@ -141,9 +205,10 @@ pub(crate) struct HoopField {
 impl HoopField {
     /// `d`'s sewing field; None when the design has no hoop (or no artboard).
     pub fn of(d: &Document) -> Option<Self> {
-        let hoop = DesignSettings::of(d).hoop?;
-        let rect = d.artboards.first()?.rect;
-        let (w, h) = (rect.width() * MM_PER_PT, rect.height() * MM_PER_PT);
+        let ds = DesignSettings::of(d);
+        let hoop = ds.hoop?;
+        let page = d.artboards.first()?.rect;
+        let (w, h) = (page.width() * MM_PER_PT, page.height() * MM_PER_PT);
         let same = |a: f64, b: f64| (a - b).abs() <= SAME_SIZE_MM;
         let hoop = if same(w, hoop.width) && same(h, hoop.height) {
             hoop
@@ -151,6 +216,15 @@ impl HoopField {
             DesignHoop { width: hoop.height, height: hoop.width, ..hoop }
         } else {
             custom_hoop(w, h, None)
+        };
+        // The needle starts at the design's start point when one is set, and the hoop is centred
+        // there; otherwise the page is the hoop and its centre is the needle.
+        let rect = match ds.start_point.as_ref().and_then(|p| p.resolve(design_rect(d))) {
+            Some(c) => {
+                let (hw, hh) = (page.width() / 2.0, page.height() / 2.0);
+                Rect::new(c.x - hw, c.y - hh, c.x + hw, c.y + hh)
+            }
+            None => page,
         };
         Some(Self { rect, hoop })
     }
@@ -260,6 +334,7 @@ pub(super) fn design(s: &mut Session, _p: &Value) -> Result<Value> {
         "hoop": field.as_ref().map(|f| f.hoop.json()).or_else(|| ds.hoop.as_ref().map(DesignHoop::json)),
         "joinColors": !ds.separate_colors,
         "field": field.as_ref().map(HoopField::rect_json),
+        "points": points_json(d, &ds),
         "hoops": hoops::HOOPS.iter().map(|h| json!({ "id": h.id, "brand": h.brand, "name": h.name, "widthMm": h.width, "heightMm": h.height, "round": h.round })).collect::<Vec<_>>(),
     }))
 }
@@ -404,4 +479,50 @@ pub(super) fn match_threads(s: &mut Session, p: &Value) -> Result<Value> {
         Ok(count)
     })?;
     Ok(json!({ "changed": changed, "chart": chart.name }))
+}
+
+/// `v` as a sew point: null clears it, `{cell: 0-8}` picks one of the design's nine points,
+/// `{x, y}` a point on the page (document units).
+fn point_param(v: &Value, key: &str) -> Result<Option<SewPoint>> {
+    const C: &str = "stitch.setPoints";
+    if v.is_null() {
+        return Ok(None);
+    }
+    let obj = v.as_object().ok_or_else(|| bad(C, format!("`{key}` must be null, {{cell}} or {{x, y}}")))?;
+    if let Some(c) = obj.get("cell") {
+        let c = c.as_u64().and_then(|c| u8::try_from(c).ok()).filter(|c| *c < 9).ok_or_else(|| bad(C, format!("`{key}.cell` must be 0 to 8")))?;
+        return Ok(Some(SewPoint::Cell { cell: c }));
+    }
+    let num = |k: &str| obj.get(k).and_then(Value::as_f64).filter(|x| x.is_finite());
+    let (Some(x), Some(y)) = (num("x"), num("y")) else {
+        return Err(bad(C, format!("`{key}` must be null, {{cell}} or {{x, y}} with finite numbers")));
+    };
+    Ok(Some(SewPoint::At { x, y }))
+}
+
+/// `stitch.setPoints`.
+pub(super) fn set_points(s: &mut Session, p: &Value) -> Result<Value> {
+    const C: &str = "stitch.setPoints";
+    let start = p.get("start").map(|v| point_param(v, "start")).transpose()?;
+    let end = p.get("end").map(|v| point_param(v, "end")).transpose()?;
+    if start.is_none() && end.is_none() {
+        return Err(bad(C, "give start or end"));
+    }
+    let old = DesignSettings::of(&s.doc()?.doc);
+    let mut new = old.clone();
+    if let Some(v) = start {
+        new.start_point = v;
+    }
+    if let Some(v) = end {
+        new.end_point = v;
+    }
+    if new != old {
+        let value = serde_json::to_value(&new).map_err(|e| bad(C, e.to_string()))?;
+        edit_counted(s, "Embroidery Design", |d| {
+            d.embroidery = Some(value);
+            Ok(1)
+        })?;
+    }
+    let d = &s.doc()?.doc;
+    Ok(points_json(d, &DesignSettings::of(d)))
 }

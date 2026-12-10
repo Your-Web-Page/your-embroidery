@@ -1,9 +1,9 @@
 //! Writes a small sample design (a run, a satin column, Satin Blocks and a tatami square with a
-//! hole, in two colours) to a DST file: `cargo run -p roidery-plan --example sample_dst -- out.dst`.
+//! hole, in two colours) to a DST file: `cargo run -p your-embroidery-plan --example sample_dst -- out.dst`.
 
-use roidery_formats::{Format, Thread};
-use roidery_plan::{PlanObject, PlanSettings, plan};
-use roidery_stitch::{Point, Polyline, Shape, StitchSettings, StitchType, generate};
+use your_embroidery_formats::{Format, Thread};
+use your_embroidery_plan::{PlanObject, PlanSettings, plan};
+use your_embroidery_stitch::{Point, Polyline, Shape, StitchSettings, StitchType, generate};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let path = std::env::args().nth(1).unwrap_or_else(|| "sample.dst".into());

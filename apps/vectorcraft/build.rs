@@ -1,4 +1,4 @@
-//! Windows only: embed Roidery's app icon and version info (VERSIONINFO) into `vectorcraft.exe`.
+//! Windows only: embed Your Embroidery's app icon and version info (VERSIONINFO) into `vectorcraft.exe`.
 //!
 //! On every other target this does nothing. A missing resource compiler is a warning, so a
 //! cross-compile from macOS or Linux still links, unless `VECTORCRAFT_REQUIRE_WINRES=1` turns it into
@@ -6,17 +6,17 @@
 
 fn main() -> Result<(), String> {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=../../assets/roidery-icon/roidery.ico");
+    println!("cargo:rerun-if-changed=../../assets/your-embroidery-icon/your-embroidery.ico");
     println!("cargo:rerun-if-env-changed=VECTORCRAFT_REQUIRE_WINRES");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return Ok(());
     }
     let mut res = winresource::WindowsResource::new();
-    res.set_icon("../../assets/roidery-icon/roidery.ico")
-        .set("ProductName", "Roidery")
-        .set("FileDescription", "Roidery embroidery digitizing")
-        .set("CompanyName", "The Roidery authors")
-        .set("LegalCopyright", "Copyright (c) the Roidery and VectorCraft authors. MIT OR Apache-2.0.")
+    res.set_icon("../../assets/your-embroidery-icon/your-embroidery.ico")
+        .set("ProductName", "Your Embroidery")
+        .set("FileDescription", "Your Embroidery digitizing")
+        .set("CompanyName", "Your Embroidery authors")
+        .set("LegalCopyright", "Copyright (c) Your Embroidery authors and the VectorCraft authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "vectorcraft.exe")
         .set("InternalName", "vectorcraft");
     if let Err(e) = res.compile() {

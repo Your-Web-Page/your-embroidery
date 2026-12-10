@@ -1,9 +1,9 @@
 [package]
-name = "roidery-stitch"
+name = "your-embroidery-stitch"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Roidery stitch generators: runs, satins, Satin Blocks, tatami fills and their settings"
+description = "Your Embroidery stitch generators: runs, satins, Satin Blocks, tatami fills and their settings"
 
 [lints]
 workspace = true

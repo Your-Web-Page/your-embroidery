@@ -19,7 +19,7 @@ in Preferences and `WGPU_POWER_PREF` do not control this OpenGL build.
 In your GitHub fork, open **Actions → Windows 7 x64 compatibility → Run workflow** (it
 also runs weekly and on pull requests changing the compatibility path).
 When it succeeds, download the `vectorcraft-windows7-x64-portable` artifact, extract the
-contained portable ZIP, then run `vectorcraft.exe` on Windows 7. The CLI is included.
+contained portable ZIP, then run `Your Embroidery.exe` on Windows 7.
 No MSI is provided: the existing installer remains for modern Windows.
 
 To build locally, use a **Windows 10/11 build computer**, with Rust/rustup and Visual Studio
@@ -33,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File packaging/windows/windows7.ps1
 
 Add `-Test` to also run the app and CLI tests on the build computer.
 
-Output: `dist/release/vectorcraft-windows7-x64-portable.zip`. The script installs the pinned
+Output: `dist/release/your-embroidery-windows7-x64-portable.zip`. The script installs the pinned
 nightly compiler and `rust-src`, rebuilds the standard library for
 `x86_64-win7-windows-msvc`, and links the C runtime statically. It never installs Rust on
 the Windows 7 machine. The optional `CRAFT_FONTS_DIR` setting works as in the normal build.
@@ -74,7 +74,7 @@ A successful build on the Windows 2022 CI runner does **not** prove Windows 7 ru
 compatibility. Before declaring support, test on a Windows 7 SP1 x64 machine and record
 its GPU, driver version, Windows updates and any missing-DLL/entry-point error:
 
-- Start `vectorcraft.exe`; verify a visible canvas, resizing, minimize/restore and exit.
+- Start `Your Embroidery.exe`; verify a visible canvas, resizing, minimize/restore and exit.
 - Draw a shape, save a `.vectorcraft` document, close and reopen it.
 - Open `examples/dusk-poster.vectorcraft`; export PNG and PDF and inspect both.
 - Exercise native Open/Save dialogs, clipboard text/images and drag-and-drop.

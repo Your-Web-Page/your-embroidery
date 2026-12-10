@@ -5,8 +5,8 @@
 
 use std::fmt::Write as _;
 
-use roidery_formats::{Command, Format};
-use roidery_stitch::{StitchSettings, StitchType};
+use your_embroidery_formats::{Command, Format};
+use your_embroidery_stitch::{StitchSettings, StitchType};
 use vectorcraft_doc::{Document, NodeKind};
 
 use super::*;
@@ -116,7 +116,7 @@ fn xml_escape(s: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use roidery_formats::{Design, MachineStitch, Thread};
+    use your_embroidery_formats::{Design, MachineStitch, Thread};
     use serde_json::json;
 
     use super::*;

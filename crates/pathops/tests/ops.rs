@@ -485,7 +485,7 @@ fn remove_anchor_at_an_end_drops_its_segment_and_rejects_bad_input() {
     assert_eq!(bad.anchors.len(), 2);
 }
 
-/// Roidery: an inset of a shape with a small hole near its middle kept the shape (the check for
+/// Your Embroidery: an inset of a shape with a small hole near its middle kept the shape (the check for
 /// spurious islands looked for a point inside the outer ring alone, found one in the hole, close
 /// to the path, and dropped everything).
 #[test]

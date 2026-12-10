@@ -1,4 +1,4 @@
-//! Roidery: Digitize Text. Text in any installed computer font (a web font installed on the
+//! Your Embroidery: Digitize Text. Text in any installed computer font (a web font installed on the
 //! machine, for example) becomes satin lettering: each glyph is outlined (Type → Create Outlines)
 //! and every outline is turned into Satin Rails along its spine (Convert to Satin Rails), in the
 //! text's colour. One undo step.

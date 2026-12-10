@@ -73,7 +73,7 @@ pub enum DockTab {
     #[default]
     Properties,
     Layers,
-    /// Roidery: the sewing sequence.
+    /// Your Embroidery: the sewing sequence.
     Sequencer,
     Libraries,
 }
@@ -105,7 +105,7 @@ pub fn all_panels() -> impl Iterator<Item = (&'static str, &'static str)> {
 
 /// Panels that live as collapsed icons in the dock (Essentials Classic).
 pub const ICON_PANELS: &[(&str, &str, &str)] = &[
-    // Roidery.
+    // Your Embroidery.
     (crate::panels::stitch_settings::ID, "Stitch Settings", "spool"),
     (crate::panels::threads::ID, "Threads", "rainbow"),
     (crate::panels::check::ID, "Check Design", "triangle-alert"),
@@ -154,7 +154,7 @@ pub const ICON_PANELS: &[(&str, &str, &str)] = &[
 /// no group can be opened from the Window menu and `window.panel`, but never appears as an
 /// icon. A panel that belongs in the column needs a row here as well as its entry above.
 ///
-/// Roidery: its Stitch Settings and Threads group is last here; the Embroidery workspace draws
+/// Your Embroidery: its Stitch Settings and Threads group is last here; the Embroidery workspace draws
 /// it first ([`crate::embroidery_workspace::icon_groups`]).
 pub const ICON_PANEL_GROUPS: &[&[&str]] = &[
     &["color", "colorGuide"],
@@ -194,23 +194,23 @@ pub struct ViewFlags {
     pub gradient_annotator: bool,
     /// Type → Show Hidden Characters.
     pub hidden_chars: bool,
-    /// Roidery: View → Stitch View: 0 vector art, 1 stitches, 2 realistic thread
+    /// Your Embroidery: View → Stitch View: 0 vector art, 1 stitches, 2 realistic thread
     /// ([`crate::stitchview::VIEWS`]).
     #[serde(default)]
     pub stitches: u8,
-    /// Roidery: View → Density Map, a heat map of thread density over the stitches.
+    /// Your Embroidery: View → Density Map, a heat map of thread density over the stitches.
     #[serde(default)]
     pub density: bool,
-    /// Roidery: View → Show Jumps and Trims, the moves between stitches over the stitch views.
+    /// Your Embroidery: View → Show Jumps and Trims, the moves between stitches over the stitch views.
     #[serde(default)]
     pub jumps: bool,
-    /// Roidery: View → Show Needle Points, a dot where the needle goes in.
+    /// Your Embroidery: View → Show Needle Points, a dot where the needle goes in.
     #[serde(default)]
     pub needle_points: bool,
-    /// Roidery: View → Hide Underlay, the stitch views without underlay.
+    /// Your Embroidery: View → Hide Underlay, the stitch views without underlay.
     #[serde(default)]
     pub hide_underlay: bool,
-    /// Roidery: View → Current Color Only, the thread colour the stitch views show (the others
+    /// Your Embroidery: View → Current Color Only, the thread colour the stitch views show (the others
     /// faded); `None`: every colour.
     #[serde(skip)]
     pub solo: Option<[u8; 3]>,
@@ -244,6 +244,14 @@ impl Default for ViewFlags {
             solo: None,
         }
     }
+}
+
+/// A point of the machine file's start or end being picked on the page (`file.exportMachine`'s
+/// dialog): the canvas sets it and the dialog opens again.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum SewPointPick {
+    Start,
+    End,
 }
 
 /// An open modal dialog. `fields` are string-valued so agents can set them uniformly.
@@ -299,20 +307,20 @@ pub struct UiState {
     /// Advanced toolbar (every tool group) instead of the categorized Basic toolbar.
     #[serde(default)]
     pub toolbar_advanced: bool,
-    /// Roidery: the Embroidery workspace's toolbar, dock icons and menus
+    /// Your Embroidery: the Embroidery workspace's toolbar, dock icons and menus
     /// ([`crate::embroidery_workspace`]).
     #[serde(default)]
     pub embroidery: bool,
-    /// Roidery: the Stitch Settings panel shows its Advanced settings, not only the Basic ones.
+    /// Your Embroidery: the Stitch Settings panel shows its Advanced settings, not only the Basic ones.
     #[serde(default)]
     pub stitch_advanced: bool,
-    /// Roidery: the Embroidery workspace's contextual bar ([`crate::embroidery_bar`]), in place
+    /// Your Embroidery: the Embroidery workspace's contextual bar ([`crate::embroidery_bar`]), in place
     /// of the Control bar (Window › Embroidery Bar).
     #[serde(default = "yes")]
     pub embroidery_bar: bool,
     #[serde(default = "yes")]
     pub task_bar: bool,
-    /// Roidery: the update settings ([`crate::updates`]).
+    /// Your Embroidery: the update settings ([`crate::updates`]).
     #[serde(default)]
     pub updates: crate::updates::UpdatePrefs,
     /// Where the Contextual Task Bar was dragged or pinned. Not saved, as in Illustrator: the bar
@@ -482,13 +490,17 @@ pub struct UiState {
     /// The Layers panel's open rows, per open document (`DocState::uid` → node ids).
     #[serde(skip)]
     pub layers_expanded: std::collections::HashMap<u64, std::collections::HashSet<u64>>,
-    /// Roidery: View → Sew-Out Player, while it is open (`view.sewOut`).
+    /// Your Embroidery: View → Sew-Out Player, while it is open (`view.sewOut`).
     #[serde(skip)]
     pub sew_out: Option<crate::stitchview::SewOut>,
-    /// Roidery: the machine format File → Export Machine File… used last (`dst`, `pes`…).
+    /// Your Embroidery: the machine format File → Export Machine File… used last (`dst`, `pes`…).
     #[serde(default)]
     pub machine_format: String,
-    /// Roidery: the Sequencer shows colour blocks (else objects).
+    /// Your Embroidery: the machine file's start or end point waits for a click on the page (the
+    /// `file.exportMachine` dialog comes back with it).
+    #[serde(skip)]
+    pub pick_sew_point: Option<SewPointPick>,
+    /// Your Embroidery: the Sequencer shows colour blocks (else objects).
     #[serde(default)]
     pub sequencer_colors: bool,
     /// The Image Trace panel's Advanced section is open (as it was last left).
@@ -798,6 +810,7 @@ impl Default for UiState {
             layers_expanded: Default::default(),
             sew_out: None,
             machine_format: String::new(),
+            pick_sew_point: None,
             sequencer_colors: false,
             image_trace_advanced: true,
             window: None,

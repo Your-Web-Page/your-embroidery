@@ -33,7 +33,7 @@ pub struct Summary {
     pub glyphs: usize,
     /// Cap height at the size it was digitized at, mm.
     pub cap_mm: f64,
-    /// Elements that need stitches Roidery doesn't have (cross stitch, tartan), which are left out.
+    /// Elements that need stitches Your Embroidery doesn't have (cross stitch, tartan), which are left out.
     pub unsupported: usize,
     /// It needs contextual shaping (Arabic initial, medial and final forms).
     pub shaped: bool,
@@ -71,7 +71,7 @@ impl Font {
                 }
                 for p in &pieces {
                     match p.stroke.as_ref().map(|s| s.kind) {
-                        Some(roidery_stitch::StitchType::SatinBlocks | roidery_stitch::StitchType::Satin) => summary.satin = true,
+                        Some(your_embroidery_stitch::StitchType::SatinBlocks | your_embroidery_stitch::StitchType::Satin) => summary.satin = true,
                         Some(_) => summary.run = true,
                         None => {}
                     }
