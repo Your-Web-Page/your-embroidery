@@ -242,7 +242,9 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui, d: &mut Dialog) -> bool {
     widgets::dim_label(
         ui,
         if computer {
-            tl!("Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best.")
+            tl!(
+                "Any font installed on this computer. Your Embroidery fills each letter's outline with stitches, which suits large, bold letters best."
+            )
         } else {
             tl!("Fonts digitized for stitching, letter by letter. They sew cleanly at the sizes shown and stay editable as text.")
         },

@@ -11,10 +11,10 @@
 
 use std::collections::{BTreeSet, HashMap};
 
-use your_embroidery_formats::Command;
-use your_embroidery_stitch::{Polyline, SatinSettings, StitchKind, StitchType};
 use serde_json::{Value, json};
 use vectorcraft_doc::{Document, NodeId};
+use your_embroidery_formats::Command;
+use your_embroidery_stitch::{Polyline, SatinSettings, StitchKind, StitchType};
 
 use super::{HoopField, MM_PER_PT, Part, PlanSettings, Sewn, all_objects, mm_polylines, objects_in, plan, plan_settings, review, sewn_parts};
 use crate::cmd::*;

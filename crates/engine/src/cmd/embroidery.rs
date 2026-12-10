@@ -12,13 +12,13 @@
 
 use std::collections::BTreeSet;
 
-use your_embroidery_formats::{Design, Format, Thread};
-use your_embroidery_plan::{PlanObject, PlanSettings, plan, review};
-use your_embroidery_stitch::{Point as SPoint, Polyline, Shape, StitchSettings, StitchType, generate_from, polylines_from_bezpath};
 use serde_json::{Value, json};
 use vectorcraft_color::Paint;
 use vectorcraft_doc::{Document, Node, NodeKind};
 use vectorcraft_geom::BezPath;
+use your_embroidery_formats::{Design, Format, Thread};
+use your_embroidery_plan::{PlanObject, PlanSettings, plan, review};
+use your_embroidery_stitch::{Point as SPoint, Polyline, Shape, StitchSettings, StitchType, generate_from, polylines_from_bezpath};
 
 use super::overprint::edit_counted;
 

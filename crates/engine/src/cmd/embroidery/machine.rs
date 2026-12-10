@@ -5,9 +5,9 @@
 
 use std::fmt::Write as _;
 
+use vectorcraft_doc::{Document, NodeKind};
 use your_embroidery_formats::{Command, Format};
 use your_embroidery_stitch::{StitchSettings, StitchType};
-use vectorcraft_doc::{Document, NodeKind};
 
 use super::*;
 
@@ -116,8 +116,8 @@ fn xml_escape(s: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use your_embroidery_formats::{Design, MachineStitch, Thread};
     use serde_json::json;
+    use your_embroidery_formats::{Design, MachineStitch, Thread};
 
     use super::*;
 

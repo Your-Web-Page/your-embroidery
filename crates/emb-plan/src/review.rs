@@ -1,7 +1,7 @@
 //! Checking a design before it sews: how long it takes, and where the thread piles up.
 
-use your_embroidery_formats::{Command, Design};
 use serde::{Deserialize, Serialize};
+use your_embroidery_formats::{Command, Design};
 
 /// Thread width on the fabric, mm (a 40 wt thread lies about this wide).
 pub const THREAD_MM: f64 = 0.4;

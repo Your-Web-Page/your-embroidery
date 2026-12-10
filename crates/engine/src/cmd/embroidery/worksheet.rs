@@ -6,9 +6,9 @@
 //! The page is drawn as a document in a scratch session and written with `document.export`, so
 //! it comes out as PDF, SVG or an image like any other export.
 
+use serde_json::{Value, json};
 use your_embroidery_formats::{Command, Design, hoops};
 use your_embroidery_plan::{PlanSettings, review};
-use serde_json::{Value, json};
 
 use super::design::DesignSettings;
 use super::{MM_PER_PT, all_objects, sew};

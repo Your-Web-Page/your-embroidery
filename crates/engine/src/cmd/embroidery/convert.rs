@@ -3,12 +3,12 @@
 //! the shape's colour just above it; the shape stays, hidden, so showing it again goes back. A
 //! Satin Rails is the object's fill part: it covers the shape, as tatami would.
 
-use your_embroidery_stitch::medial::{self, WIDE_MM};
-use your_embroidery_stitch::{StitchSettings, StitchType};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::Node;
 use vectorcraft_geom::{PathData, Point, SubPath};
+use your_embroidery_stitch::medial::{self, WIDE_MM};
+use your_embroidery_stitch::{StitchSettings, StitchType};
 
 use super::{MM_PER_PT, fill_rgb, mm_polylines, objects_in, stroke_rgb};
 use crate::Session;

@@ -18,9 +18,9 @@
 pub mod review;
 
 use kurbo::Point;
+use serde::{Deserialize, Serialize};
 use your_embroidery_formats::{Command, Design, MachineStitch, Thread};
 use your_embroidery_stitch::{Polyline, Stitch, StitchKind};
-use serde::{Deserialize, Serialize};
 
 /// Stitch plan settings.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

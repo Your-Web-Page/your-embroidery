@@ -200,8 +200,8 @@ In VectorCraft's own crates the changes are kept small so upstream merges stay e
   dialog so the next click on the canvas sets that point there and opens it again. Export then
   saves DST, PES, JEF, EXP, VP3, XXX, U01 or TAP and remembers the format used last.
 - `crates/ui-egui/src/split_export.rs` and `dialogs/split_export.rs`: File › Export Split Machine
-  File… (`file.exportSplit`), for a design bigger than the hoop. Columns and Rows (2 to 12 each)
-  cut the design's bounds into equal pieces that overlap by Overlap millimetres (3 by default),
+  File… (`file.exportSplit`), for a design bigger than the hoop. Columns and Rows (1 to 12 each;
+  1 row cuts one strip across, 1 column one strip down) cut the design's bounds into equal pieces that overlap by Overlap millimetres (3 by default),
   and the dialog shows the size of one piece beside the design's size. Export… asks for a .zip
   holding one DST per piece, named `<design>_r<row>c<column>.dst`. Pieces sew in a snake — row 1
   left to right, row 2 right to left, and so on — so each piece shares a corner with the piece

@@ -2,7 +2,8 @@
 //! cut into (columns × rows), how much they overlap, whether they carry alignment crosses, and the
 //! size of one piece next to the design's size and the hoop.
 //!
-//! Fields: `columns` and `rows` (2 to 12), `overlap` (mm), `crosses` (true or false). Export… runs
+//! Fields: `columns` and `rows` (1 to 12, and at least two pieces), `overlap` (mm), `crosses`
+//! (true or false). Export… runs
 //! `file.exportSplit` with `__go`, which asks for a zip and writes one DST per piece.
 
 use serde_json::{Value, json};
@@ -25,12 +26,12 @@ pub(super) const SPEC: DialogSpec = DialogSpec {
     ..DialogSpec::FORM
 };
 
-/// How many pieces across or down: 2 to 12.
-const COUNTS: [&str; 11] = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
+/// How many pieces across or down: 1 to 12.
+const COUNTS: [&str; 12] = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 
-/// The field's count, kept to 2 to 12.
+/// The field's count, kept to 1 to 12.
 fn count(d: &Dialog, key: &str) -> u32 {
-    d.f64(key, 2.0).round().clamp(2.0, 12.0) as u32
+    d.f64(key, 2.0).round().clamp(1.0, 12.0) as u32
 }
 
 /// The `stitch.exportSplit` params the fields ask for.
@@ -48,12 +49,12 @@ fn confirm(app: &mut VectorcraftApp, d: &Dialog) -> super::DialogResult {
     run_and_close(app, "file.exportSplit", params(d))
 }
 
-/// A count dropdown (2 to 12) for `key`.
+/// A count dropdown (1 to 12) for `key`.
 fn counts(ui: &mut egui::Ui, d: &mut Dialog, key: &str, text: &str) {
     label(ui, text);
     let now = count(d, key).to_string();
     if let Some(i) = widgets::dropdown_names(ui, ("splitExport", key), &now, &COUNTS, 70.0) {
-        d.fields.insert(key.into(), json!(i + 2));
+        d.fields.insert(key.into(), json!(i + 1));
     }
     ui.end_row();
 }
@@ -76,10 +77,7 @@ fn body(app: &mut VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog) -> bool {
         ui.end_row();
     });
     let info = app.session.execute("stitch.info", &json!({})).ok();
-    let (Some(w), Some(h)) = (
-        info.as_ref().and_then(|q| q["widthMm"].as_f64()),
-        info.as_ref().and_then(|q| q["heightMm"].as_f64()),
-    ) else {
+    let (Some(w), Some(h)) = (info.as_ref().and_then(|q| q["widthMm"].as_f64()), info.as_ref().and_then(|q| q["heightMm"].as_f64())) else {
         return false;
     };
     // One piece carries the overlap on both sides of it.
@@ -120,6 +118,6 @@ mod tests {
         // A count outside the grid is kept inside it.
         let d = Dialog::new(KIND, json!({ "columns": 40, "rows": 1 }));
         let p = params(&d);
-        assert_eq!((p["columns"].as_u64(), p["rows"].as_u64()), (Some(12), Some(2)));
+        assert_eq!((p["columns"].as_u64(), p["rows"].as_u64()), (Some(12), Some(1)));
     }
 }

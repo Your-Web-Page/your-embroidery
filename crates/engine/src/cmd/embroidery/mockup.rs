@@ -4,11 +4,11 @@
 //! the design's fabric and draws every stitch as realistic thread. The garments are simple
 //! outlines drawn for Your Embroidery; no photos are used.
 
+use serde_json::{Value, json};
+use vectorcraft_geom::Rect;
 use your_embroidery_formats::{Command, Design};
 use your_embroidery_mockup::{Canvas, Segment, Texture, draw_threads, light, texture};
 use your_embroidery_plan::PlanSettings;
-use serde_json::{Value, json};
-use vectorcraft_geom::Rect;
 
 use super::design::DesignSettings;
 use super::worksheet::{Sheet, hex};

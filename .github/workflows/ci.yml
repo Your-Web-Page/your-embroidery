@@ -220,12 +220,7 @@ jobs:
           name: web
           path: "your-embroidery-*-web.tar.gz"
           if-no-files-found: error
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web-dist
-          path: dist/web
-          if-no-files-found: error
+          compression-level: 0
 
   # --------------------------------------------------------------- container
   # Publish separately so a registry failure does not block the GitHub Release.
@@ -243,8 +238,19 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: web-dist
-          path: dist/web
+          name: web
+          path: assets/web
+
+      - name: Prepare the prebuilt site
+        run: |
+          set -euo pipefail
+          archive="$(find assets/web -maxdepth 1 -type f -name 'your-embroidery-*-web.tar.gz' -print -quit)"
+          if [ -z "$archive" ]; then
+            echo "::error::The web archive was not found."
+            exit 1
+          fi
+          mkdir -p dist/web
+          tar -xzf "$archive" -C dist/web
 
       - name: Resolve the image name
         id: image

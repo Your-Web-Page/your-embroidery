@@ -20,9 +20,9 @@
 //! The stroke weight is the sewn width of a satin, E-stitch or rope stroke: the width is read
 //! from the stroke, and setting it sets the stroke ([`write`]).
 
-use your_embroidery_stitch::{StitchSettings, StitchType};
 use serde_json::{Value, json};
 use vectorcraft_doc::Node;
+use your_embroidery_stitch::{StitchSettings, StitchType};
 
 use super::design::DesignSettings;
 use super::{MM_PER_PT, fill_rgb, stroke_rgb};

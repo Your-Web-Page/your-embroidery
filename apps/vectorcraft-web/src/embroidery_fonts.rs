@@ -5,10 +5,10 @@
 
 use std::cell::RefCell;
 
-use your_embroidery_fonts::font::bytes_text;
-use your_embroidery_fonts::{Font, FontInfo, library};
 use wasm_bindgen::JsCast as _;
 use wasm_bindgen_futures::JsFuture;
+use your_embroidery_fonts::font::bytes_text;
+use your_embroidery_fonts::{Font, FontInfo, library};
 
 /// Where the packaged library sits, beside the page.
 const ROOT: &str = "embroidery-fonts/";

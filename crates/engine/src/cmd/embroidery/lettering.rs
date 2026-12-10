@@ -14,12 +14,12 @@
 use std::sync::Arc;
 
 use kurbo::{Affine, BezPath, Point, Rect};
-use your_embroidery_fonts::{Font, Placed, library};
-use your_embroidery_stitch::{Lettering, StitchSettings, StitchType, lettering};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Appearance, Document, LineCap, LineJoin, Node, NodeId, NodeKind, ObjectAttributes};
 use vectorcraft_geom::{FillRule, PathData};
+use your_embroidery_fonts::{Font, Placed, library};
+use your_embroidery_stitch::{Lettering, StitchSettings, StitchType, lettering};
 
 use super::parts::{self, Part, Slot, Slots, THREAD_MM};
 use super::{MM_PER_PT, fill_rgb, merge, stroke_rgb};

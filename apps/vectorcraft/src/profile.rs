@@ -78,11 +78,17 @@ mod tests {
 
     #[test]
     fn your_embroidery_keeps_its_own_settings_folder() {
-        assert_eq!(prefs_path_named_with("windows", "Your Embroidery", "your-embroidery", environment), Some("/roaming/Your Embroidery/ui.json".into()));
+        assert_eq!(
+            prefs_path_named_with("windows", "Your Embroidery", "your-embroidery", environment),
+            Some("/roaming/Your Embroidery/ui.json".into())
+        );
         assert_eq!(
             prefs_path_named_with("macos", "Your Embroidery", "your-embroidery", environment),
             Some("/user/Library/Application Support/Your Embroidery/ui.json".into())
         );
-        assert_eq!(prefs_path_named_with("linux", "Your Embroidery", "your-embroidery", environment), Some("/xdg-config/your-embroidery/ui.json".into()));
+        assert_eq!(
+            prefs_path_named_with("linux", "Your Embroidery", "your-embroidery", environment),
+            Some("/xdg-config/your-embroidery/ui.json".into())
+        );
     }
 }

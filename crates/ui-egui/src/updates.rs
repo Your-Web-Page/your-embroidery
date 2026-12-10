@@ -16,9 +16,9 @@
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use your_embroidery_update::{Download, MAX_DOWNLOAD, MAX_FEED, Manifest};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+use your_embroidery_update::{Download, MAX_DOWNLOAD, MAX_FEED, Manifest};
 
 use crate::state::Dialog;
 use crate::{VectorcraftApp, widgets};

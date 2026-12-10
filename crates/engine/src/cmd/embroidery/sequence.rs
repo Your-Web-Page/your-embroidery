@@ -3,9 +3,9 @@
 
 use std::collections::HashMap;
 
-use your_embroidery_plan::PlanSettings;
 use serde_json::{Value, json};
 use vectorcraft_doc::{Document, NodeId, NodeKind};
+use your_embroidery_plan::PlanSettings;
 
 use super::{all_objects, sew};
 use crate::Session;

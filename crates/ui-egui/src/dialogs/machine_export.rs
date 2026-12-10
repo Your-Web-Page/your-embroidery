@@ -75,22 +75,24 @@ fn row(app: &VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog, i: usize, title:
         let shown = usize::try_from(now).unwrap_or(9).min(9);
         // A scope of its own: the locator ids come from `ui.id()`, so the two rows must not share
         // it, or the end point's squares would be the start point's.
-        ui.push_id(("sewpoint", i), |ui| ui.horizontal(|ui| {
-            if let Some(k) = widgets::reference_point(ui, shown) {
-                d.fields.insert(cell.into(), json!(k));
-            }
-            if widgets::flat_button(ui, tl!("Pick on Page"), 96.0).clicked() {
-                pick = true;
-            }
-            if now >= 9 {
-                if let Some(v) = widgets::num_field(ui, (cell, "x"), Some(d.f64(x, 0.0)), unit, 64.0) {
-                    d.fields.insert(x.into(), json!(v));
+        ui.push_id(("sewpoint", i), |ui| {
+            ui.horizontal(|ui| {
+                if let Some(k) = widgets::reference_point(ui, shown) {
+                    d.fields.insert(cell.into(), json!(k));
                 }
-                if let Some(v) = widgets::num_field(ui, (cell, "y"), Some(d.f64(y, 0.0)), unit, 64.0) {
-                    d.fields.insert(y.into(), json!(v));
+                if widgets::flat_button(ui, tl!("Pick on Page"), 96.0).clicked() {
+                    pick = true;
                 }
-            }
-        }));
+                if now >= 9 {
+                    if let Some(v) = widgets::num_field(ui, (cell, "x"), Some(d.f64(x, 0.0)), unit, 64.0) {
+                        d.fields.insert(x.into(), json!(v));
+                    }
+                    if let Some(v) = widgets::num_field(ui, (cell, "y"), Some(d.f64(y, 0.0)), unit, 64.0) {
+                        d.fields.insert(y.into(), json!(v));
+                    }
+                }
+            })
+        });
     });
     pick
 }

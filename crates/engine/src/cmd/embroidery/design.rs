@@ -10,15 +10,15 @@
 //! that point, so the machine starts there and the hoop sits round it. The end point is a second
 //! mark for lining the work up, reported by `stitch.export`.
 
-use your_embroidery_formats::charts::{self, Chart};
-use your_embroidery_formats::hoops::{self, Fit};
-use your_embroidery_formats::{Command, Design, Thread};
-use your_embroidery_stitch::{FABRICS, Fabric};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Document, NodeId};
 use vectorcraft_geom::{Point, Rect};
+use your_embroidery_formats::charts::{self, Chart};
+use your_embroidery_formats::hoops::{self, Fit};
+use your_embroidery_formats::{Command, Design, Thread};
+use your_embroidery_stitch::{FABRICS, Fabric};
 
 use super::{MM_PER_PT, Part, all_objects, objects_in, part_rgb, parts};
 use crate::Session;

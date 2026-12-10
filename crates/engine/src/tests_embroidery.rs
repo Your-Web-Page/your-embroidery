@@ -1,7 +1,7 @@
 //! Your Embroidery's embroidery commands (`stitch.set`, `stitch.info`, `stitch.export`).
 
-use your_embroidery_formats::{Command, Format};
 use serde_json::{Value, json};
+use your_embroidery_formats::{Command, Format};
 
 use super::*;
 /// Millimetres per point.

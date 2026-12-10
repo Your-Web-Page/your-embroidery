@@ -31,11 +31,11 @@ pub use cmd::params::{check_keys, check_params};
 pub use cmd::rasterfx::{export_pdf, flatten_raster_effects};
 pub use cmd::{CommandInfo, CommandSpec, PreviewStitch, StitchPreview, command_specs, find_command, stitch_preview};
 pub use journal::Journal;
-/// Your Embroidery: sew time and thread density (View → Density Map).
-pub use your_embroidery_plan::review as stitch_review;
 pub use tooling::{UiRequest, ViewInfo};
 pub use vectorcraft_doc as doc;
 pub use vectorcraft_tools as tools;
+/// Your Embroidery: sew time and thread density (View → Density Map).
+pub use your_embroidery_plan::review as stitch_review;
 
 #[derive(Debug, thiserror::Error)]
 pub enum EngineError {

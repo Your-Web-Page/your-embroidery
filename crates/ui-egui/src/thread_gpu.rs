@@ -193,8 +193,10 @@ struct Resources {
 /// Set up the GPU realistic view on the app's wgpu device (once, at start-up).
 pub fn install(rs: &egui_wgpu::RenderState) {
     let device = &rs.device;
-    let shader =
-        device.create_shader_module(wgpu::ShaderModuleDescriptor { label: Some("your-embroidery threads"), source: wgpu::ShaderSource::Wgsl(SHADER.into()) });
+    let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+        label: Some("your-embroidery threads"),
+        source: wgpu::ShaderSource::Wgsl(SHADER.into()),
+    });
     let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
         label: Some("your-embroidery threads"),
         entries: &[wgpu::BindGroupLayoutEntry {

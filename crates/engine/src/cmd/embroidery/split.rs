@@ -1,5 +1,6 @@
 //! Your Embroidery: `stitch.exportSplit`. A design too big for the hoop is cut into equal pieces
-//! (columns × rows) that overlap a little, so it can be sewn piece by piece. Each piece is written
+//! (columns × rows) that overlap a little, so it can be sewn piece by piece. One row makes a strip
+//! cut across, one column a strip cut down; each piece is written
 //! as its own DST file, and all the files go into one zip.
 //!
 //! Pieces sew in a snake: row 1 left to right, row 2 right to left, and so on, so each piece
@@ -150,8 +151,11 @@ fn number(p: &Value, key: &str, default: f64, lo: f64, hi: f64) -> Result<f64> {
 pub(super) fn split(s: &mut Session, p: &Value) -> Result<Value> {
     const C: &str = "stitch.exportSplit";
     let path = str_param(p, "path").map(str::to_string);
-    let columns = number(p, "columns", 0.0, 2.0, 12.0)? as usize;
-    let rows = number(p, "rows", 0.0, 2.0, 12.0)? as usize;
+    let columns = number(p, "columns", 0.0, 1.0, 12.0)? as usize;
+    let rows = number(p, "rows", 0.0, 1.0, 12.0)? as usize;
+    if columns * rows < 2 {
+        return Err(bad(C, "make at least two pieces"));
+    }
     if columns * rows > MAX_PIECES {
         return Err(bad(C, format!("at most {MAX_PIECES} pieces")));
     }
@@ -188,8 +192,10 @@ pub(super) fn split(s: &mut Session, p: &Value) -> Result<Value> {
         let start = start_corner(piece);
         let next_start = next.map(start_corner);
         // The stitches this piece keeps: inside the piece, plus the overlap on its inner edges.
-        let (rx0, rx1) = (if piece.column > 0 { piece.x0 - overlap } else { piece.x0 }, if piece.column + 1 < columns { piece.x1 + overlap } else { piece.x1 });
-        let (ry0, ry1) = (if piece.row > 0 { piece.y0 - overlap } else { piece.y0 }, if piece.row + 1 < rows { piece.y1 + overlap } else { piece.y1 });
+        let (rx0, rx1) =
+            (if piece.column > 0 { piece.x0 - overlap } else { piece.x0 }, if piece.column + 1 < columns { piece.x1 + overlap } else { piece.x1 });
+        let (ry0, ry1) =
+            (if piece.row > 0 { piece.y0 - overlap } else { piece.y0 }, if piece.row + 1 < rows { piece.y1 + overlap } else { piece.y1 });
         let inside = |st: &Stitch| st.x >= rx0 - 1e-9 && st.x <= rx1 + 1e-9 && st.y >= ry0 - 1e-9 && st.y <= ry1 + 1e-9;
         let mut objs: Vec<PlanObject> = Vec::new();
         for o in &sewn {
@@ -332,6 +338,22 @@ mod tests {
     }
 
     #[test]
+    fn one_row_makes_a_strip_of_pieces() {
+        let mut s = session();
+        let out = split(&mut s, json!({"columns": 3, "rows": 1, "name": "Band"}));
+        let entries = zip::stored_entries(&decoded(&out)).unwrap();
+        let names: Vec<&str> = entries.iter().map(|(n, _)| n.as_str()).collect();
+        // One row sews left to right, so the columns keep their order.
+        assert_eq!(names, ["Band_r1c1.dst", "Band_r1c2.dst", "Band_r1c3.dst"]);
+        let files = out["files"].as_array().unwrap();
+        // Each piece is a third of the design's width and all of its height.
+        let (w, h) = (files[0]["widthMm"].as_f64().unwrap(), files[0]["heightMm"].as_f64().unwrap());
+        assert!((w - 17.1).abs() < 0.5, "{w}");
+        assert!((h - 51.2).abs() < 0.3, "{h}");
+        assert!(files[2]["next"].is_null());
+    }
+
+    #[test]
     fn crosses_are_at_the_corners_and_can_be_turned_off() {
         let mut s = session();
         let with = split(&mut s, json!({"columns": 2, "rows": 2, "name": "Badge"}));
@@ -347,7 +369,7 @@ mod tests {
     #[test]
     fn bad_columns_rows_and_overlap_are_errors() {
         let mut s = session();
-        for bad_params in [json!({"columns": 1, "rows": 2}), json!({"columns": 2, "rows": 13}), json!({"columns": 2, "rows": 2, "overlap": 30})] {
+        for bad_params in [json!({"columns": 0, "rows": 2}), json!({"columns": 2, "rows": 13}), json!({"columns": 1, "rows": 1}), json!({"columns": 2, "rows": 2, "overlap": 30})] {
             assert!(s.execute("stitch.exportSplit", &bad_params).is_err(), "{bad_params}");
         }
     }
