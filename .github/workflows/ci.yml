@@ -165,9 +165,12 @@ jobs:
           if-no-files-found: error
 
   macos:
-    name: macOS arm64
+    name: macOS
     needs: plan
-    runs-on: macos-14
+    # macos-latest: this repository's runners rejected the explicit macos-14 label
+    # ("configuration 'macos-14-arm64-us-default' is not supported"), and the newest image is
+    # what GitHub supports here. The artifact is named for the architecture it was built on.
+    runs-on: macos-latest
     timeout-minutes: 90
     env:
       VERSION: ${{ needs.plan.outputs.version }}
@@ -190,12 +193,13 @@ jobs:
           for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
             if [ -f "$f" ]; then cp "$f" "$dir"/; fi
           done
-          tar -czf "roidery-$VERSION-macos-arm64.tar.gz" -C "$dir" .
+          case "$(uname -m)" in arm64) arch=arm64 ;; *) arch=x64 ;; esac
+          tar -czf "roidery-$VERSION-macos-$arch.tar.gz" -C "$dir" .
 
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: "roidery-*-macos-arm64.tar.gz"
+          path: "roidery-*-macos-*.tar.gz"
           if-no-files-found: error
 
   # ----------------------------------------------------------------- web
@@ -254,7 +258,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-          cache: none
 
       - uses: android-actions/setup-android@v3
         with:
