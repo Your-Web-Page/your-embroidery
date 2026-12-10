@@ -178,6 +178,20 @@ pub fn read_text(path: &Path) -> Result<String, String> {
     String::from_utf8(bytes).map_err(|e| format!("{}: {e}", path.display()))
 }
 
+/// A font file's text from its bytes, for a folder read without the file system (the web library):
+/// a name ending in `.gz` is decompressed.
+pub fn bytes_text(name: &str, bytes: &[u8]) -> Result<String, String> {
+    if name.to_ascii_lowercase().ends_with(".gz") {
+        let mut out = String::new();
+        flate2::read::GzDecoder::new(bytes).take(MAX_SVG_BYTES as u64 + 1).read_to_string(&mut out).map_err(|e| format!("{name}: {e}"))?;
+        if out.len() > MAX_SVG_BYTES {
+            return Err(format!("{name}: too big"));
+        }
+        return Ok(out);
+    }
+    String::from_utf8(bytes.to_vec()).map_err(|e| format!("{name}: {e}"))
+}
+
 /// The font's `font.json` (or `font.json.gz`, as the packaged library has it: large fonts list
 /// thousands of kerning pairs).
 pub fn info_file(dir: &Path) -> PathBuf {

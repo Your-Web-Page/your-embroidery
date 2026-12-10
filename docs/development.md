@@ -188,8 +188,13 @@ INKSTITCH_FONTS_DIR=../inkstitch-fonts ./scripts/inkstitch-fonts.sh   # use your
 
 It writes `roidery-fonts` beside the checkout (found by a build from source) and copies it to
 `target/release/embroidery-fonts` and `target/debug/embroidery-fonts`, which is where the app looks
-first. The CI desktop jobs run it before packaging, so the release zips carry `embroidery-fonts`
-next to the program. Each font keeps its own `LICENSE`; none is covered by Roidery's licence.
+first. Each font keeps its own `LICENSE`; none is covered by Roidery's licence.
+
+The packaging in CI (`.github/workflows/ci.yml`) runs the script in every app job: the desktop zips
+carry `embroidery-fonts` next to the program, and the web site carries it beside the wasm with the
+small `web.json` list. The web app shows that list at once and fetches a font's files the first time
+it is chosen (`apps/vectorcraft-web/src/embroidery_fonts.rs`; the lettering window asks through
+`roidery_fonts::library::request`), so the page does not download 44 MB up front.
 
 ### Arabic fonts and the web build
 

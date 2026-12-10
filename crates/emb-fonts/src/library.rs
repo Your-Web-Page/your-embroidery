@@ -131,11 +131,83 @@ fn state() -> std::sync::MutexGuard<'static, State> {
     S.get_or_init(Default::default).lock().unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
+/// A font a host lists but has not fetched yet: the web app reads `web.json` beside the wasm,
+/// then fetches a font's files when it is chosen.
+#[derive(Clone, Debug)]
+pub struct Remote {
+    pub id: String,
+    pub info: FontInfo,
+    pub summary: Option<Summary>,
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+static REMOTE: Mutex<Vec<Remote>> = Mutex::new(Vec::new());
+/// Set by the host (the web app) when it can fetch a font's files.
+static FETCHER: OnceLock<fn(&str)> = OnceLock::new();
+
+/// List the fonts a host can fetch (the web app, from `web.json`). They show in the font list at
+/// once; each is fetched the first time it is chosen.
+pub fn set_remote(fonts: Vec<Remote>) {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        *REMOTE.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = fonts;
+        // The next `entries()` scans the folders and merges the list.
+        state().entries = None;
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        // On the web the list is all there is: no folders to scan.
+        let mut list: Vec<Entry> = fonts
+            .into_iter()
+            .map(|r| Entry { id: r.id, dir: PathBuf::new(), info: r.info, summary: r.summary, preview: None, user: false })
+            .collect();
+        list.sort_by_key(|e| e.info.name.to_lowercase());
+        state().entries = Some(list);
+    }
+}
+
+/// Have the library ask the host for a font's files (the web app fetches them and calls
+/// [`insert`]). Only the first fetcher counts.
+pub fn set_fetcher(f: fn(&str)) {
+    let _ = FETCHER.set(f);
+}
+
+/// Ask the host to fetch font `id` now. False when nothing can (the desktop app reads folders).
+pub fn request(id: &str) -> bool {
+    match FETCHER.get() {
+        Some(f) => {
+            f(id);
+            true
+        }
+        None => false,
+    }
+}
+
+/// Whether the font's files are loaded (a fetched, inserted or folder font).
+pub fn is_loaded(id: &str) -> bool {
+    state().fonts.contains_key(id)
+}
+
 /// The fonts the library has (scanned on first use).
 pub fn entries() -> Vec<Entry> {
     let mut st = state();
     if st.entries.is_none() {
-        st.entries = Some(scan(&folders()));
+        let mut list = scan(&folders());
+        #[cfg(not(target_arch = "wasm32"))]
+        for r in REMOTE.lock().unwrap_or_else(std::sync::PoisonError::into_inner).iter() {
+            if !list.iter().any(|e| e.id == r.id) {
+                list.push(Entry {
+                    id: r.id.clone(),
+                    dir: PathBuf::new(),
+                    info: r.info.clone(),
+                    summary: r.summary.clone(),
+                    preview: None,
+                    user: false,
+                });
+            }
+        }
+        list.sort_by_key(|e| e.info.name.to_lowercase());
+        st.entries = Some(list);
     }
     let loaded: HashMap<String, Summary> = st.fonts.iter().map(|(k, f)| (k.clone(), f.summary.clone())).collect();
     st.entries
@@ -179,6 +251,9 @@ pub fn load(id: &str) -> Result<Arc<Font>, String> {
         }
     }
     let e = entry(id).ok_or_else(|| format!("unknown embroidery font `{id}`"))?;
+    if e.dir.as_os_str().is_empty() {
+        return Err(format!("the font `{id}` is not fetched yet"));
+    }
     let mut font = Font::load(&e.dir);
     if let Ok(f) = &mut font {
         f.info.name.clone_from(&e.info.name);
@@ -208,4 +283,29 @@ pub fn insert(font: Font) {
     entries.sort_by_key(|e| e.info.name.to_lowercase());
     st.entries = Some(entries);
     st.fonts.insert(font.id.clone(), Arc::new(font));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn remote_fonts_are_listed_and_asked_for() {
+        static ASKED: Mutex<Vec<String>> = Mutex::new(Vec::new());
+        fn record(id: &str) {
+            ASKED.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(id.to_string());
+        }
+        set_remote(vec![Remote { id: "web_test".into(), info: FontInfo { name: "Web Test".into(), ..Default::default() }, summary: None }]);
+        set_fetcher(record);
+        let listed = entries();
+        assert!(listed.iter().any(|e| e.id == "web_test" && e.info.name == "Web Test"), "the list shows it before it is fetched");
+        assert!(!is_loaded("web_test"));
+        assert!(request("web_test"));
+        assert_eq!(ASKED.lock().unwrap_or_else(std::sync::PoisonError::into_inner).as_slice(), ["web_test".to_string()]);
+        // Not fetched: loading says so rather than reading an empty folder.
+        assert!(load("web_test").is_err_and(|e| e.contains("not fetched")));
+        // Leave the library as it was for the other tests.
+        set_remote(vec![]);
+        rescan();
+    }
 }

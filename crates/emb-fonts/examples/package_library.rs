@@ -113,6 +113,8 @@ fn main() {
     let mut index = BTreeMap::new();
     let mut credits = vec![];
     let mut left_out = vec![];
+    // What the web app lists (it fetches a font's files when it is chosen).
+    let mut web: Vec<serde_json::Value> = vec![];
     for dir in dirs {
         let id = dir.file_name().unwrap().to_string_lossy().to_string();
         let lic = licence(&dir);
@@ -160,10 +162,20 @@ fn main() {
         let (lo, hi) = font.size_range();
         println!("{id}\t{}\t{lic}\t{} glyphs\t{lo:.0}–{hi:.0} mm", info.name, font.summary.glyphs);
         index.insert(id.clone(), serde_json::to_value(&font.summary).unwrap());
+        // The list needs the name, the licence and the size range, not every glyph's advance: the
+        // full font.json comes with the font when the web app fetches it.
+        let mut brief = info.clone();
+        brief.advance.clear();
+        brief.kerning.clear();
+        brief.advance_default = None;
+        brief.default_glyph.clear();
+        web.push(serde_json::json!({ "id": id, "info": brief, "summary": font.summary }));
         credits.push((info.name.trim().to_string(), id, lic, info.original_font.clone(), info.original_font_url.clone(), credit(&dir)));
     }
     let index = serde_json::json!({ "source": "https://github.com/inkstitch/inkstitch-fonts", "fonts": index });
     std::fs::write(out.join("index.json"), serde_json::to_string_pretty(&index).unwrap()).unwrap();
+    // The web app's list: every font's name, licence and stitch summary, without its glyphs.
+    std::fs::write(out.join("web.json"), serde_json::to_string(&serde_json::json!({ "fonts": web })).unwrap()).unwrap();
     credits.sort_by_key(|c| c.0.to_lowercase());
     let mut md = String::from(
         "# Embroidery fonts\n\n\

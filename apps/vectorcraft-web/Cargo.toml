@@ -16,6 +16,10 @@ path = "src/main.rs"
 [dependencies]
 vectorcraft-engine = { workspace = true }
 vectorcraft-ui-egui = { workspace = true, features = ["wgpu"] }
+# The embroidery font library: the site lists it and fetches a font when it is chosen.
+roidery-fonts = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
 vectorcraft-format = { workspace = true }
 vectorcraft-text = { workspace = true }
 egui = { workspace = true }

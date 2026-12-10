@@ -300,6 +300,15 @@ fn body(app: &mut VectorcraftApp, ui: &mut Ui, d: &mut Dialog) -> bool {
     }
     ui.add_space(6.0);
     let font = list.iter().find(|f| f["id"].as_str() == Some(d.str("font").as_str()));
+    // A font the site carries but has not fetched yet (the web app): ask for it, and say so until
+    // it arrives. The desktop app reads folders, so it never asks.
+    if let Some(id) = font.filter(|f| f["folder"].is_null()).and_then(|f| f["id"].as_str())
+        && !roidery_fonts::library::is_loaded(id)
+        && roidery_fonts::library::request(id)
+    {
+        let name = font.and_then(|f| f["name"].as_str()).unwrap_or(id);
+        widgets::dim_label(ui, &tl!("Downloading {name}…").replace("{name}", name));
+    }
     let warn = font.filter(|f| !fits(f, d.f64("height", 10.0))).and_then(|f| {
         Some(
             tl!("This font sews best at {min}–{max} mm")

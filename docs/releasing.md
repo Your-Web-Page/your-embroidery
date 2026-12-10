@@ -11,8 +11,8 @@ User-facing names say **Roidery**. Files, binaries and ids stay lowercase
 ## The CI build on every push (a pre-release, not the official release)
 
 Every push to `main` runs `.github/workflows/ci.yml`, which builds the Windows, Linux and macOS
-desktop apps, the web site and the Android APK, and then **always creates or updates a GitHub
-Release** for that push:
+desktop apps and the web site, and then **always creates or updates a GitHub Release** for that
+push:
 
 - With entries under `## [Unreleased]` in a `CHANGELOG.md` and no `v<version>` tag yet, the
   release is `v<version>`.
@@ -22,11 +22,6 @@ Release** for that push:
 A build that fails does not stop the release: the release holds the builds that worked and its
 notes say which platform is missing. These are development builds; the official release for users
 is still the `release` branch pipeline described below.
-
-Android signing secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
-`ANDROID_KEY_ALIAS`, optional `ANDROID_KEY_PASSWORD`) are optional: without them the APK is
-published unsigned, with a warning. `scripts/android-keystore.sh` makes a random release key and
-sets the secrets for you. See [`android.md`](android.md).
 
 ### The release token
 

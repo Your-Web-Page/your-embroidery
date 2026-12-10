@@ -105,6 +105,9 @@ Roidery finds an `embroidery-fonts` folder beside the program, or wherever
 `ROIDERY_EMBROIDERY_FONTS` points; the CI builds carry the folder in their zips. Each font keeps its
 own licence, and `FONTS.md` in the folder lists the credits.
 
+The web app carries the same library in its site: its font list is a small `web.json`, and a font
+downloads the first time you choose it.
+
 ### Headless and scripting
 
 ```sh

@@ -13,6 +13,8 @@ wgpu = ["dep:egui-wgpu"]
 
 [dependencies]
 roidery-update = { workspace = true }
+# The lettering window's list of digitized fonts: it asks the web app to fetch one when it is chosen.
+roidery-fonts = { workspace = true }
 # The realistic view's thread lighting, shared with mockups (the CPU painter's colours).
 roidery-mockup = { workspace = true }
 craft-ui = { workspace = true }
@@ -49,7 +51,6 @@ web-time = "1"
 [dev-dependencies]
 egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
 vectorcraft-testkit = { workspace = true }
-roidery-fonts = { workspace = true }
 wat = { workspace = true }
 
 [build-dependencies]
