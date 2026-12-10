@@ -94,16 +94,16 @@ changes merge cleanly; the app itself is called Roidery.
 
 ### Embroidery font library (optional)
 
-The digitized Ink/Stitch fonts aren't in this repository. To package the ones whose licences
-allow redistribution:
+The digitized Ink/Stitch fonts aren't in this repository. One script fetches them, packages the
+ones whose licences allow redistribution, and puts them beside the built app:
 
 ```sh
-git clone https://github.com/inkstitch/inkstitch-fonts.git ../inkstitch-fonts
-cargo run --release -p roidery-fonts --example package_library -- ../inkstitch-fonts/src embroidery-fonts
+./scripts/inkstitch-fonts.sh
 ```
 
 Roidery finds an `embroidery-fonts` folder beside the program, or wherever
-`ROIDERY_EMBROIDERY_FONTS` points.
+`ROIDERY_EMBROIDERY_FONTS` points; the CI builds carry the folder in their zips. Each font keeps its
+own licence, and `FONTS.md` in the folder lists the credits.
 
 ### Headless and scripting
 

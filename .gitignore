@@ -7,3 +7,8 @@ plan/
 .DS_Store
 # A craft-fonts checkout for CRAFT_FONTS_DIR (CI and release workflows check it out here)
 /craft-fonts
+# An inkstitch-fonts checkout and the packaged embroidery font library (scripts/inkstitch-fonts.sh):
+# fonts are never committed here
+/inkstitch-fonts
+/embroidery-fonts
+/roidery-fonts

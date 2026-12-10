@@ -170,6 +170,27 @@ After adding fonts, choose **Character panel menu ▸ Refresh Font List** (`text
 restart; the same applies after installing a Google Font with its own installer. Add only fonts you
 may install.
 
+### Ink/Stitch embroidery fonts (the lettering library)
+
+Lettering can also use the Ink/Stitch community's digitized embroidery fonts (each letter a set of
+satin, fill and run pieces). They are not files in this repository either: `scripts/inkstitch-fonts.sh`
+fetches [inkstitch/embroidery-fonts](https://github.com/inkstitch/embroidery-fonts) into
+`~/.roidery/inkstitch-fonts`, then runs the packager
+(`cargo run --release -p roidery-fonts --example package_library`) to keep only the fonts whose
+licence allows shipping (SIL OFL, CC-BY, CC-BY-SA, public domain; never non-commercial,
+no-derivatives or GPL) and writes `FONTS.md` with the credits:
+
+```sh
+./scripts/inkstitch-fonts.sh              # package, and put it beside the built app
+./scripts/inkstitch-fonts.sh --out DIR    # write the library to DIR
+INKSTITCH_FONTS_DIR=../inkstitch-fonts ./scripts/inkstitch-fonts.sh   # use your own checkout
+```
+
+It writes `roidery-fonts` beside the checkout (found by a build from source) and copies it to
+`target/release/embroidery-fonts` and `target/debug/embroidery-fonts`, which is where the app looks
+first. The CI desktop jobs run it before packaging, so the release zips carry `embroidery-fonts`
+next to the program. Each font keeps its own `LICENSE`; none is covered by Roidery's licence.
+
 ### Arabic fonts and the web build
 
 Desktop builds load craft-fonts' Arabic families into the document font database (Noto Sans

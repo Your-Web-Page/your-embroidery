@@ -104,6 +104,11 @@ jobs:
       - name: Build
         run: cargo build --release -p vectorcraft -p vectorcraft-cli
 
+      # The embroidery font library, packaged into the build (scripts/inkstitch-fonts.sh).
+      - name: Embroidery fonts
+        shell: bash
+        run: bash scripts/inkstitch-fonts.sh --out embroidery-fonts
+
       - name: Package
         shell: pwsh
         run: |
@@ -111,6 +116,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $dir | Out-Null
           Copy-Item target/release/vectorcraft.exe $dir/
           Copy-Item target/release/vectorcraft-cli.exe $dir/
+          Copy-Item embroidery-fonts $dir/ -Recurse
           foreach ($f in "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE") {
             if (Test-Path $f) { Copy-Item $f $dir/ }
           }
@@ -144,12 +150,17 @@ jobs:
       - name: Build
         run: cargo build --release -p vectorcraft -p vectorcraft-cli
 
+      # The embroidery font library, packaged into the build (scripts/inkstitch-fonts.sh).
+      - name: Embroidery fonts
+        run: bash scripts/inkstitch-fonts.sh --out embroidery-fonts
+
       - name: Package
         run: |
           set -euo pipefail
           dir=dist/linux
           mkdir -p "$dir"
           cp target/release/vectorcraft target/release/vectorcraft-cli "$dir"/
+          cp -r embroidery-fonts "$dir"/
           for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
             if [ -f "$f" ]; then cp "$f" "$dir"/; fi
           done
@@ -181,12 +192,17 @@ jobs:
       - name: Build
         run: cargo build --release -p vectorcraft -p vectorcraft-cli
 
+      # The embroidery font library, packaged into the build (scripts/inkstitch-fonts.sh).
+      - name: Embroidery fonts
+        run: bash scripts/inkstitch-fonts.sh --out embroidery-fonts
+
       - name: Package
         run: |
           set -euo pipefail
           dir=dist/macos
           mkdir -p "$dir"
           cp target/release/vectorcraft target/release/vectorcraft-cli "$dir"/
+          cp -r embroidery-fonts "$dir"/
           for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
             if [ -f "$f" ]; then cp "$f" "$dir"/; fi
           done
@@ -248,7 +264,6 @@ jobs:
       packages: write
     env:
       TAG: ${{ needs.plan.outputs.tag }}
-      VERSION: ${{ needs.plan.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -281,6 +296,8 @@ jobs:
         with:
           context: .
           file: packaging/web/Dockerfile
+          # The site is already built (the web job's artifact): package it, do not build it again.
+          target: prebuilt
           push: true
           tags: |
             ${{ env.IMAGE }}:latest
