@@ -1,5 +1,11 @@
-# Every push to main builds Windows and web releases, pushes the web image to GHCR,
-# and creates or updates a GitHub Release containing downloadable builds.
+# One CI for everything: every push to main builds the Windows, Linux and macOS desktop apps and
+# the web build, then creates (or updates) a GitHub Release that holds the builds. A build that
+# fails does not stop the release: the release keeps the builds that worked and says in the log
+# which one did not.
+#
+# The release tag comes from CHANGELOG.md when it has an [Unreleased] section with entries and
+# v<version> does not exist yet; otherwise (this repository today) every push makes an automatic
+# pre-release v<version>-build.<run number> from [workspace.package] version in Cargo.toml.
 name: CI
 
 on:
@@ -12,8 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  packages: write
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
@@ -96,7 +101,7 @@ jobs:
           key: ci-windows
 
       - name: Build
-        run: cargo build --release -p vectorcraft -p vectorcraft-cli
+        run: cargo build --release -p vectorcraft
 
       # The embroidery font library, packaged into the build (scripts/inkstitch-fonts.sh).
       - name: Embroidery fonts
@@ -109,11 +114,103 @@ jobs:
           $dir = "dist/windows"
           New-Item -ItemType Directory -Force -Path $dir | Out-Null
           Copy-Item target/release/vectorcraft.exe "$dir/Your Embroidery.exe"
+          Copy-Item embroidery-fonts $dir/ -Recurse
+          foreach ($f in "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE") {
+            if (Test-Path $f) { Copy-Item $f $dir/ }
+          }
+          Compress-Archive -Path "$dir/*" -DestinationPath "your-embroidery-$env:VERSION-windows-x64.zip" -Force
 
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/windows/Your Embroidery.exe
+          path: "your-embroidery-*-windows-x64.zip"
+          if-no-files-found: error
+
+  linux:
+    name: Linux x86_64
+    needs: plan
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-linux
+
+      - name: Build
+        run: cargo build --release -p vectorcraft
+
+      # The embroidery font library, packaged into the build (scripts/inkstitch-fonts.sh).
+      - name: Embroidery fonts
+        run: bash scripts/inkstitch-fonts.sh --out embroidery-fonts
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          dir=dist/linux
+          mkdir -p "$dir"
+          cp target/release/vectorcraft "$dir"/
+          cp -r embroidery-fonts "$dir"/
+          for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
+            if [ -f "$f" ]; then cp "$f" "$dir"/; fi
+          done
+          tar -czf "your-embroidery-$VERSION-linux-x86_64.tar.gz" -C "$dir" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: "your-embroidery-*-linux-x86_64.tar.gz"
+          if-no-files-found: error
+
+  macos:
+    name: macOS
+    needs: plan
+    # macos-latest: this repository's runners rejected the explicit macos-14 label
+    # ("configuration 'macos-14-arm64-us-default' is not supported"), and the newest image is
+    # what GitHub supports here. The artifact is named for the architecture it was built on.
+    runs-on: macos-latest
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-macos
+
+      - name: Build
+        run: cargo build --release -p vectorcraft
+
+      # The embroidery font library, packaged into the build (scripts/inkstitch-fonts.sh).
+      - name: Embroidery fonts
+        run: bash scripts/inkstitch-fonts.sh --out embroidery-fonts
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          dir=dist/macos
+          mkdir -p "$dir"
+          cp target/release/vectorcraft "$dir"/
+          cp -r embroidery-fonts "$dir"/
+          for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
+            if [ -f "$f" ]; then cp "$f" "$dir"/; fi
+          done
+          case "$(uname -m)" in arm64) arch=arm64 ;; *) arch=x64 ;; esac
+          tar -czf "your-embroidery-$VERSION-macos-$arch.tar.gz" -C "$dir" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: "your-embroidery-*-macos-*.tar.gz"
           if-no-files-found: error
 
   # ----------------------------------------------------------------- web
@@ -157,53 +254,12 @@ jobs:
           name: web
           path: "your-embroidery-*-web.tar.gz"
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web-dist
-          path: dist/web
-          if-no-files-found: error
-
-  # --------------------------------------------------------------- container
-  docker:
-    name: Web Docker image
-    needs: [plan, web]
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: web-dist
-          path: dist/web
-      - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Resolve the image name
-        id: image
-        shell: bash
-        run: |
-          owner=$(printf '%s' "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
-          echo "name=ghcr.io/$owner/your-embroidery-web" >> "$GITHUB_OUTPUT"
-      - name: Build and push
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: packaging/web/Dockerfile
-          target: prebuilt
-          push: true
-          tags: |
-            ${{ steps.image.outputs.name }}:latest
-            ${{ steps.image.outputs.name }}:${{ needs.plan.outputs.tag }}
-            ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
 
   # --------------------------------------------------------------- release
   release:
     name: GitHub Release
     # Every push makes a release: it runs even when a build failed, and uploads what exists.
-    needs: [plan, windows, web]
+    needs: [plan, windows, linux, macos, web]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -231,6 +287,16 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
+          name: linux
+          path: assets/linux
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: macos
+          path: assets/macos
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
           name: web
           path: assets/web
 
@@ -244,7 +310,7 @@ jobs:
             echo "::error::No builds arrived, so there is nothing to release."
             exit 1
           fi
-          (cd upload && sha256sum * > SHA256SUMS.txt)
+          (cd upload && sha256sum ./* > SHA256SUMS.txt)
 
           notes=release-notes/notes.md
           if [ ! -s "$notes" ]; then
@@ -252,7 +318,7 @@ jobs:
           fi
           # Say what is missing, so a failed platform is visible on the release too.
           missing=""
-          for name in windows web; do
+          for name in windows linux macos web; do
             [ -n "$(ls assets/$name 2>/dev/null)" ] || missing="$missing $name"
           done
           if [ -n "$missing" ]; then
