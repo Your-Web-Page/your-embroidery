@@ -330,7 +330,10 @@ jobs:
     permissions:
       contents: write
     env:
-      GH_TOKEN: ${{ github.token }}
+      # An organisation can cap GITHUB_TOKEN at read, which refuses to create a release
+      # ("Resource not accessible by integration"). RELEASE_TOKEN, a fine-grained personal access
+      # token with Contents: Read and write on this repository, is used instead when it is set.
+      GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
       GH_REPO: ${{ github.repository }}
       TAG: ${{ needs.plan.outputs.tag }}
       PRERELEASE: ${{ needs.plan.outputs.prerelease }}

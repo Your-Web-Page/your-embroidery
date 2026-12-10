@@ -27,6 +27,17 @@ Android signing secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS`, optional `ANDROID_KEY_PASSWORD`) are optional: without them the APK is
 published unsigned, with a warning. See [`android.md`](android.md).
 
+### The release token
+
+An organisation can cap the workflow token (`GITHUB_TOKEN`) at read: Settings ▸ Actions ▸ General ▸
+Workflow permissions set to "Read repository contents", which only an organisation owner can change.
+The release job then fails with `HTTP 403: Resource not accessible by integration`. Two ways out:
+
+- The organisation owner sets Workflow permissions to **Read and write**.
+- Or add a repository secret `RELEASE_TOKEN`: a fine-grained personal access token for this
+  repository with **Contents: Read and write**. The release job uses it when it is set
+  (`GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}`).
+
 ## Cutting a release
 
 1. **Bump the version** on `main`. It lives in exactly one place, `[workspace.package] version`
