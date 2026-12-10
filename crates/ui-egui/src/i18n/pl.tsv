@@ -4978,3 +4978,7 @@ mark-style	Japanese	Japońskie
 	End Point	Punkt końcowy
 	Pick on Page	Wskaż na stronie
 	Sew Points	Punkty szycia
+	Export Split Machine File…	Eksportuj podzielony plik maszynowy…
+	Crosses	Krzyżyki
+	Each Piece	Każdy fragment
+	Exported {path}: {n} pieces	Wyeksportowano {path}, liczba fragmentów: {n}

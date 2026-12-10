@@ -5133,3 +5133,7 @@ theme	Appearance	Apparence
 	End Point	Point d’arrivée
 	Pick on Page	Choisir sur la page
 	Sew Points	Points de couture
+	Export Split Machine File…	Exporter le fichier machine divisé…
+	Crosses	Croix
+	Each Piece	Chaque pièce
+	Exported {path}: {n} pieces	{path} exporté : {n} pièces

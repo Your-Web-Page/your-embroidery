@@ -53,6 +53,7 @@ pub mod render_worker;
 mod scrub;
 pub mod shortcut_editor;
 pub mod shortcuts;
+pub mod split_export;
 pub mod state;
 pub mod stitchview;
 pub mod sysclip;

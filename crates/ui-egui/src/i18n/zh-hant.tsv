@@ -4033,3 +4033,7 @@ lighting	Light	光源
 	End Point	終點
 	Pick on Page	在頁面上選取
 	Sew Points	縫製點
+	Export Split Machine File…	轉存分割機器檔案…
+	Crosses	十字標記
+	Each Piece	每塊
+	Exported {path}: {n} pieces	已匯出 {path}：{n} 片

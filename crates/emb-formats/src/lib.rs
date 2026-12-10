@@ -37,6 +37,7 @@ pub mod tap;
 pub mod u01;
 pub mod vp3;
 pub mod xxx;
+pub mod zip;
 
 use serde::{Deserialize, Serialize};
 

@@ -35,6 +35,7 @@ mod overlaps;
 pub(crate) mod parts;
 mod satin_edit;
 mod sequence;
+mod split;
 mod swatches;
 pub mod trace;
 mod worksheet;
@@ -175,6 +176,15 @@ pub fn specs() -> Vec<CommandSpec> {
             "{start?: {cell: 0-8}|{x, y}|null, end?: the same} where the machine starts (it becomes the machine's origin: with a hoop, the hoop is centred there; null: the page's centre) and where the design should end (a second mark for lining the work up; the export says how far its last stitch is from it); a missing key leaves that point as it is → {start, end} (the points in document units, null when unset)",
             has_doc,
             design::set_points
+        ),
+        cmd!(
+            "stitch.exportSplit",
+            "Export Split Machine File…",
+            [],
+            None,
+            "{path?: string, columns: 2-12, rows: 2-12, overlap?: mm 0-20 (default 3), crosses?: bool (default true), crossSize?: mm 2-20 (default 5), crossSpacing?: mm 2-200 (default 20), name?: string} sew a design too big for the hoop in equal pieces that overlap by `overlap` mm (columns × rows of the design's bounds). The pieces sew in a snake (row 1 left to right, row 2 right to left, …) and each is a DST file whose origin is its start corner: the corner it shares with the piece sewn before it (the first piece: its top-left corner). Each piece sews its design, then plain crosses along its four edges every `crossSpacing` mm, and last a start cross with a square round it at the corner where the next piece begins, whose centre is that next piece's origin (already sewn on the fabric, to line the machine's laser up on). All files are packed in one zip (without a path: dataBase64) → {path?, dataBase64?, files: [{name, row, column, order, stitches, widthMm, heightMm, start: [x, y], next?: {row, column}}], columns, rows, widthMm, heightMm, pieceWidthMm, pieceHeightMm, bytes}",
+            has_doc,
+            split::split
         ),
         cmd!(
             "stitch.matchThreads",

@@ -5101,3 +5101,7 @@ imageTrace	Outline	Körvonal
 	End Point	Végpont
 	Pick on Page	Kiválasztás az oldalon
 	Sew Points	Varrási pontok
+	Export Split Machine File…	Osztott gépi hímzőfájl exportálása…
+	Crosses	Keresztek
+	Each Piece	Minden darab
+	Exported {path}: {n} pieces	Exportálva: {path} – {n} darab

@@ -4249,3 +4249,7 @@ lighting	Light	光源
 	End Point	终点
 	Pick on Page	在页面上选择
 	Sew Points	缝制点
+	Export Split Machine File…	导出分割机器文件…
+	Crosses	十字标记
+	Each Piece	每块
+	Exported {path}: {n} pieces	已导出 {path}：{n} 块

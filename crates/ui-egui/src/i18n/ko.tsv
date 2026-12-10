@@ -4669,3 +4669,7 @@ lighting	Light	광원
 	End Point	끝점
 	Pick on Page	페이지에서 선택
 	Sew Points	바느질 지점
+	Export Split Machine File…	자수기 파일 나누어 내보내기…
+	Crosses	십자
+	Each Piece	조각당
+	Exported {path}: {n} pieces	{path}을(를) 내보냈습니다: 조각 {n}개

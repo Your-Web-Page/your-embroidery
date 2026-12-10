@@ -4684,3 +4684,7 @@ lighting	Light	ライト
 	End Point	終了点
 	Pick on Page	ページ上で指定
 	Sew Points	縫製ポイント
+	Export Split Machine File…	ミシン用ファイルを分割して書き出し…
+	Crosses	十字
+	Each Piece	1 ピース
+	Exported {path}: {n} pieces	{path} を書き出しました：{n} ピース

@@ -5136,3 +5136,7 @@ mark-style	Japanese	Japonské
 	End Point	Koncový bod
 	Pick on Page	Vybrat na stránce
 	Sew Points	Šicí body
+	Export Split Machine File…	Exportovat rozdělený soubor pro stroj…
+	Crosses	Křížky
+	Each Piece	Každý díl
+	Exported {path}: {n} pieces	Exportováno {path}: {n} dílů

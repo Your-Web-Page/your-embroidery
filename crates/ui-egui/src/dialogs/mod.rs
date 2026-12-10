@@ -84,6 +84,7 @@ pub mod save_swatch_library;
 pub mod script_check;
 mod shapes;
 pub mod slices;
+pub mod split_export;
 pub mod spot_colors;
 pub(crate) mod svg_options;
 pub mod swatch_conflict;
@@ -309,6 +310,7 @@ registry! {
     LayersPanelOptions: [layers_panel_options::KIND] => layers_panel_options::SPEC,
     ExportMockup: [export_mockup::KIND] => export_mockup::SPEC,
     MachineExport: [machine_export::KIND] => machine_export::SPEC,
+    SplitExport: [split_export::KIND] => split_export::SPEC,
     Lettering: [lettering::KIND] => lettering::SPEC,
     SoftwareUpdate: [crate::updates::KIND] => DialogSpec { heading: |_| tl!("Software Update").into(), body: crate::updates::body, ok: None, min_width: 380.0, max_width: Some(460.0), ..DialogSpec::FORM },
     RearrangeArtboards: [rearrange_artboards::KIND] => rearrange_artboards::SPEC,

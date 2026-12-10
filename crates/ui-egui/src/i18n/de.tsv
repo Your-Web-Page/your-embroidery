@@ -4660,3 +4660,7 @@ theme	Appearance	Erscheinungsbild
 	End Point	Endpunkt
 	Pick on Page	Auf der Seite wählen
 	Sew Points	Nähpunkte
+	Export Split Machine File…	Aufgeteilte Maschinendatei exportieren…
+	Crosses	Kreuze
+	Each Piece	Jedes Teil
+	Exported {path}: {n} pieces	{path} exportiert: {n} Teile

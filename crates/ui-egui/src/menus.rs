@@ -795,6 +795,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "{path?, format?: \"dst\"|\"pes\"|\"jef\"|\"exp\"|\"vp3\"|\"xxx\"|\"u01\"|\"tap\", …stitch.export options} sew the document and write a machine file; no path: pick it (the format from its extension, else the one used last) → {path, format, stitches, trims, colorChanges, widthMm, heightMm}",
     ),
     (
+        "file.exportSplit",
+        "Export Split Machine File…",
+        "",
+        "{path?, columns?, rows?, overlap?, crosses?, …stitch.exportSplit options} open the Split Machine File dialog (dialog `splitExport`: fields columns, rows, overlap, crosses) or, with __go, sew the design in equal pieces and write them as DST files in one zip; no path: pick it → stitch.exportSplit's result with path",
+    ),
+    (
         "file.exportWorksheet",
         "Export Worksheet…",
         "",
@@ -1177,6 +1183,7 @@ pub fn run_ui_command(app: &mut VectorcraftApp, id: &str, p: &Value) -> Option<R
         }
         "view.soloColor" => crate::stitchview::solo_command(app, p),
         "file.exportMachine" => crate::machine_export::export(app, p),
+        "file.exportSplit" => crate::split_export::export(app, p),
         "file.exportWorksheet" => crate::worksheet_export::export(app, p),
         "file.exportMockup" => crate::mockup_export::export(app, p),
         "type.addLettering" => crate::dialogs::lettering::open(app, p),
@@ -2154,6 +2161,7 @@ pub fn enabled(app: &VectorcraftApp, id: &str) -> bool {
         | "file.export.svg"
         | "file.export.png"
         | "file.exportMachine"
+        | "file.exportSplit"
         | "file.exportWorksheet"
         | "file.exportMockup"
         | "type.addLettering"
@@ -2285,6 +2293,7 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
                 ),
                 c("Export Selection…", "file.exportSelection"),
                 c("Export Machine File…", "file.exportMachine"),
+                c("Export Split Machine File…", "file.exportSplit"),
                 c("Export Worksheet…", "file.exportWorksheet"),
                 c("Export Mockup…", "file.exportMockup"),
                 Sep,

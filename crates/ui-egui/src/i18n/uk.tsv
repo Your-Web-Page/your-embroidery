@@ -4685,3 +4685,7 @@ lighting	Light	Світло
 	End Point	Кінцева точка
 	Pick on Page	Указати на сторінці
 	Sew Points	Точки шиття
+	Export Split Machine File…	Експортувати поділений файл для машини…
+	Crosses	Хрестики
+	Each Piece	Кожен фрагмент
+	Exported {path}: {n} pieces	Експортовано {path} (фрагментів: {n})

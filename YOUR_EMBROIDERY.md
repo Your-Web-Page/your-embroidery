@@ -199,6 +199,19 @@ In VectorCraft's own crates the changes are kept small so upstream merges stay e
   X/Y fields for the start point and for the end point, and Pick on Page, which closes the
   dialog so the next click on the canvas sets that point there and opens it again. Export then
   saves DST, PES, JEF, EXP, VP3, XXX, U01 or TAP and remembers the format used last.
+- `crates/ui-egui/src/split_export.rs` and `dialogs/split_export.rs`: File › Export Split Machine
+  File… (`file.exportSplit`), for a design bigger than the hoop. Columns and Rows (2 to 12 each)
+  cut the design's bounds into equal pieces that overlap by Overlap millimetres (3 by default),
+  and the dialog shows the size of one piece beside the design's size. Export… asks for a .zip
+  holding one DST per piece, named `<design>_r<row>c<column>.dst`. Pieces sew in a snake — row 1
+  left to right, row 2 right to left, and so on — so each piece shares a corner with the piece
+  sewn before it. A piece sews its design first, then plain crosses along its four edges every
+  20 mm (5 mm across), and last a start cross with a small square round it at the corner where
+  the next piece begins: that cross's centre is the next piece's origin, so the next piece starts
+  on a point already sewn, which the machine's laser lines up on. The first piece starts at its
+  own top-left corner; the last piece sews no start cross. Engine side:
+  `stitch.exportSplit` (`crates/engine/src/cmd/embroidery/split.rs`), with the stored-entry zip
+  writer in `crates/emb-formats/src/zip.rs`.
 - `crates/ui-egui/src/worksheet_export.rs`: File › Export Worksheet… (`file.exportWorksheet`),
   which writes `stitch.worksheet`'s production sheet as PDF, PNG or SVG in the interface language.
 - `crates/ui-egui/src/mockup_export.rs` and `dialogs/export_mockup.rs`: File › Export Mockup…
