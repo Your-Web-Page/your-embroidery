@@ -63,10 +63,19 @@ docker run --rm -p 8080:8080 your-embroidery-web   # http://localhost:8080/
 When `dist/web/index.html` already exists, `--target prebuilt` skips the Rust build and only
 packages those files.
 
-The image is optional and built on your machine. CI publishes the desktop apps and the web site
-archive only; it builds no image. `packaging/web/nginx.conf` holds the rules from this page (wasm
-MIME type, compression, caching), so the container needs no other setup. A site you build with
-`scripts/inkstitch-fonts.sh` also has the packaged embroidery fonts.
+CI publishes the prebuilt image to
+[`ghcr.io/your-web-page/your-embroidery-web`](https://github.com/Your-Web-Page/your-embroidery/pkgs/container/your-embroidery-web)
+after the web build succeeds. It is tagged `latest`, with the CI release tag and commit SHA also
+available as tags. Pull and run it with:
+
+```sh
+docker pull ghcr.io/your-web-page/your-embroidery-web:latest
+docker run --rm -p 8080:8080 ghcr.io/your-web-page/your-embroidery-web:latest
+```
+
+The package uses the static site assembled by CI, including its fonts. Its nginx configuration
+(`packaging/web/nginx.conf`) provides the wasm MIME type, compression and caching. The package
+visibility can be managed in the repository's Packages settings.
 
 ## Fonts folder
 

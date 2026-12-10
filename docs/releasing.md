@@ -11,7 +11,8 @@ User-facing names say **Your Embroidery**. Files, binaries and ids stay lowercas
 ## The CI build on every push (a pre-release, not the official release)
 
 Every push to `main` runs `.github/workflows/ci.yml`, which builds the Windows desktop app and the
-web site at the same time, and then **always creates or updates a GitHub Release** for that push:
+web site at the same time, attempts to publish the web container to GHCR when the web build
+succeeds, and then **always creates or updates a GitHub Release** for that push:
 
 - With entries under `## [Unreleased]` in a `CHANGELOG.md` and no `v<version>` tag yet, the
   release is `v<version>`.
@@ -21,6 +22,10 @@ web site at the same time, and then **always creates or updates a GitHub Release
 A build that fails does not stop the release: the release holds the builds that worked and its
 notes say which platform is missing. These are development builds; the official release for users
 is still the `release` branch pipeline described below.
+
+The GHCR image is `ghcr.io/your-web-page/your-embroidery-web`, tagged `latest`, the CI release tag,
+and the commit SHA. GHCR visibility is managed in the repository's Packages settings. The downloadable
+web archive remains attached to the GitHub Release.
 
 ### The release token
 
