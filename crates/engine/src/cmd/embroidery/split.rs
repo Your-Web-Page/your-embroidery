@@ -4,10 +4,12 @@
 //! as its own DST file, and all the files go into one zip.
 //!
 //! Pieces sew in a snake: row 1 left to right, row 2 right to left, and so on, so each piece
-//! shares a corner with the piece sewn before it. A piece sews its design first, then plain
-//! crosses along its four edges (to line the fabric up with the machine's laser), and last a start
-//! cross with a small square round it at the corner where the next piece begins. That cross's
-//! centre is the next piece's origin, so the next piece starts on a point that is already sewn.
+//! shares a corner with the piece sewn before it. A piece sews a start cross with a small square
+//! round it at its own origin first, so every file shows where the machine starts. Then its design,
+//! then plain crosses along its four edges (to line the fabric up with the machine's laser), and
+//! last the same start cross at the corner where the next piece begins. That cross's centre is the
+//! next piece's origin, so the next piece starts on a point that is already sewn, and its own
+//! anchor cross lands on top of it.
 
 use serde_json::{Value, json};
 use your_embroidery_formats::zip;
@@ -187,7 +189,6 @@ pub(super) fn split(s: &mut Session, p: &Value) -> Result<Value> {
     let mut files = Vec::with_capacity(pieces.len());
     let same = |a: (f64, f64), c: (f64, f64)| (a.0 - c.0).abs() < 1e-6 && (a.1 - c.1).abs() < 1e-6;
     for (k, piece) in pieces.iter().enumerate() {
-        let prev = k.checked_sub(1).and_then(|i| pieces.get(i));
         let next = pieces.get(k + 1);
         let start = start_corner(piece);
         let next_start = next.map(start_corner);
@@ -206,11 +207,17 @@ pub(super) fn split(s: &mut Session, p: &Value) -> Result<Value> {
             objs.push(PlanObject { stitches, thread: o.obj.thread.clone(), cover: o.obj.cover.clone() });
         }
         if crosses {
-            // Plain crosses along the edges; the corner this piece starts at (already sewn with a
-            // square by the piece before it) and the next piece's corner are left for last.
+            // The anchor at this piece's own start: the same cross with a square round it that the
+            // piece before it sewed there, sewn first so every file shows where the machine starts.
+            let mut anchor = Vec::new();
+            cross(start, cross_size, &mut anchor);
+            square(start, cross_size, &mut anchor);
+            objs.insert(0, PlanObject { stitches: anchor, thread: thread.clone(), cover: vec![] });
+            // Plain crosses along the edges; the corner this piece starts at (sewn above) and the
+            // next piece's corner are left out.
             let mut plain = Vec::new();
             for point in edge_points(piece, spacing) {
-                if (prev.is_some() && same(point, start)) || next_start.is_some_and(|n| same(point, n)) {
+                if same(point, start) || next_start.is_some_and(|n| same(point, n)) {
                     continue;
                 }
                 cross(point, cross_size, &mut plain);
@@ -354,6 +361,23 @@ mod tests {
     }
 
     #[test]
+    fn every_piece_sews_its_own_anchor_at_the_machine_origin() {
+        let mut s = session();
+        let out = split(&mut s, json!({"columns": 2, "rows": 2, "name": "Badge"}));
+        let entries = zip::stored_entries(&decoded(&out)).unwrap();
+        for (name, bytes) in &entries {
+            let d = Format::Dst.read(bytes).unwrap();
+            let sewn = |x: f64, y: f64| {
+                d.stitches.iter().any(|s| s.command == your_embroidery_formats::Command::Stitch && (s.x - x).abs() < 0.3 && (s.y - y).abs() < 0.3)
+            };
+            // A cross through the origin: arms 2.5 mm out on both axes, and a square round them.
+            assert!(sewn(-2.5, 0.0) && sewn(2.5, 0.0), "{name} sews the cross across the origin");
+            assert!(sewn(0.0, -2.5) && sewn(0.0, 2.5), "{name} sews the cross down through the origin");
+            assert!(sewn(-2.5, -2.5) && sewn(2.5, 2.5), "{name} sews the square round the anchor");
+        }
+    }
+
+    #[test]
     fn crosses_are_at_the_corners_and_can_be_turned_off() {
         let mut s = session();
         let with = split(&mut s, json!({"columns": 2, "rows": 2, "name": "Badge"}));
@@ -369,7 +393,12 @@ mod tests {
     #[test]
     fn bad_columns_rows_and_overlap_are_errors() {
         let mut s = session();
-        for bad_params in [json!({"columns": 0, "rows": 2}), json!({"columns": 2, "rows": 13}), json!({"columns": 1, "rows": 1}), json!({"columns": 2, "rows": 2, "overlap": 30})] {
+        for bad_params in [
+            json!({"columns": 0, "rows": 2}),
+            json!({"columns": 2, "rows": 13}),
+            json!({"columns": 1, "rows": 1}),
+            json!({"columns": 2, "rows": 2, "overlap": 30}),
+        ] {
             assert!(s.execute("stitch.exportSplit", &bad_params).is_err(), "{bad_params}");
         }
     }

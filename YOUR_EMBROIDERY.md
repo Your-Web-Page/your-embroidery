@@ -205,11 +205,13 @@ In VectorCraft's own crates the changes are kept small so upstream merges stay e
   and the dialog shows the size of one piece beside the design's size. Export… asks for a .zip
   holding one DST per piece, named `<design>_r<row>c<column>.dst`. Pieces sew in a snake — row 1
   left to right, row 2 right to left, and so on — so each piece shares a corner with the piece
-  sewn before it. A piece sews its design first, then plain crosses along its four edges every
-  20 mm (5 mm across), and last a start cross with a small square round it at the corner where
+  sewn before it. A piece sews a start cross with a small square round it at its own origin
+  first, so every file shows where the machine starts; then its design, then plain crosses along
+  its four edges every 20 mm (5 mm across), and last the same start cross at the corner where
   the next piece begins: that cross's centre is the next piece's origin, so the next piece starts
-  on a point already sewn, which the machine's laser lines up on. The first piece starts at its
-  own top-left corner; the last piece sews no start cross. Engine side:
+  on a point already sewn, its own anchor cross on top of it, and the machine's laser lines up on
+  it. The first piece starts at its own top-left corner; the last piece sews no mark for a next
+  piece. Engine side:
   `stitch.exportSplit` (`crates/engine/src/cmd/embroidery/split.rs`), with the stored-entry zip
   writer in `crates/emb-formats/src/zip.rs`.
 - `crates/ui-egui/src/worksheet_export.rs`: File › Export Worksheet… (`file.exportWorksheet`),
