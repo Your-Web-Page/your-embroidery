@@ -608,7 +608,7 @@ fn fill(app: &mut VectorcraftApp, ui: &mut Ui, objects: &[Value]) {
     let sews = fills.iter().any(|o| o["sews"] == json!(true));
     let settings: Vec<Value> = fills.iter().map(|o| o["settings"].clone()).collect();
     if sews && !kind.is_empty() {
-        if matches!(kind, "tatami" | "gradient" | "motif") {
+        if matches!(kind, "tatami" | "crosshatch" | "gradient" | "motif") {
             angle_field(app, ui, &settings, kind);
         }
         if kind == "motif" {

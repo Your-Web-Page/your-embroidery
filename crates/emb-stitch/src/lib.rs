@@ -13,10 +13,14 @@
 //! - [`contour`]: contour fill, rows that follow the outline inwards.
 //! - [`fill::gradient`]: gradient fill, tatami rows spreading out so the colour fades.
 //! - [`circular`]: circular fill, rows that are circles round a centre.
+//! - [`sunburst`]: sunburst fill, straight rays out from a centre.
+//! - [`fill::crosshatch`]: crosshatch fill, tatami rows crossed by tatami rows at right angles.
 //! - [`guided`]: guided fill, tatami rows that follow a curve drawn across the shape.
 //! - [`motif`]: motif fill, rows of a small repeating pattern in running stitch.
 //! - [`edge`]: the E-stitch (blanket stitch) for appliqué edges, and single, double and triple
 //!   rope.
+//! - [`column`]: tatami stroke, the band along a path filled with tatami rows across it.
+//! - [`run::double`]: double run, the path sewn out on one side and back on the other.
 //! - [`fill`]: tatami fill with angle, row spacing, staggered penetrations and underlay.
 //! - [`lettering`]: text as satin columns in the built-in centre-line font, Roidery Sans.
 //! - [`route`]: automatic start points, so each object starts near where the needle is.
@@ -29,6 +33,7 @@
 #![forbid(unsafe_code)]
 
 pub mod circular;
+pub mod column;
 pub mod contour;
 pub mod edge;
 pub mod fabric;
@@ -43,13 +48,17 @@ pub mod route;
 pub mod run;
 pub mod satin;
 pub mod settings;
+pub mod sunburst;
 
 pub use fabric::{FABRICS, Fabric};
 pub use geometry::{Polyline, polylines_from_bezpath};
 pub use kurbo::Point;
 pub use lettering::Lettering;
 pub use route::generate_from;
-pub use settings::{EStitchSettings, FillSettings, GuidedSettings, RopeSettings, RunSettings, SatinSettings, StitchSettings, StitchType, Underlay};
+pub use settings::{
+    DoubleSettings, EStitchSettings, FillSettings, GuidedSettings, RopeSettings, RunSettings, SatinSettings, StitchSettings, StitchType,
+    SunburstSettings, TatamiStrokeSettings, Underlay,
+};
 /// StitchFoundry's embroidery core (vendored), for the crates that read its records.
 pub use sf_core;
 
@@ -162,10 +171,16 @@ pub fn generate(shape: &Shape, settings: &StitchSettings) -> Vec<Stitch> {
         (StitchType::Gradient, Shape::Area(ps) | Shape::Paths(ps)) => fill::gradient(ps, &settings.fill),
         (StitchType::Contour, Shape::Area(ps) | Shape::Paths(ps)) => contour::contour(ps, &settings.fill),
         (StitchType::Circular, Shape::Area(ps) | Shape::Paths(ps)) => circular::circular(ps, &settings.fill, &settings.circular),
+        (StitchType::Sunburst, Shape::Area(ps) | Shape::Paths(ps)) => sunburst::sunburst(ps, &settings.fill, &settings.sunburst),
+        (StitchType::Crosshatch, Shape::Area(ps) | Shape::Paths(ps)) => fill::crosshatch(ps, &settings.fill),
         (StitchType::Motif, Shape::Area(ps) | Shape::Paths(ps)) => motif::motif(ps, &settings.motif),
         (StitchType::Guided, Shape::Area(ps) | Shape::Paths(ps)) => guided::guided(ps, &settings.fill, &settings.guided),
         (StitchType::EStitch, Shape::Paths(ps) | Shape::Area(ps)) => parts(ps.iter().map(|p| edge::e_stitch(p, &settings.e_stitch))),
         (StitchType::Rope, Shape::Paths(ps) | Shape::Area(ps)) => parts(ps.iter().map(|p| edge::rope(p, &settings.rope))),
+        (StitchType::Double, Shape::Paths(ps) | Shape::Area(ps)) => parts(ps.iter().map(|p| run::double(p, &settings.run, &settings.double))),
+        (StitchType::TatamiStroke, Shape::Paths(ps) | Shape::Area(ps)) => {
+            parts(ps.iter().map(|p| column::tatami_stroke(p, &settings.fill, &settings.tatami_stroke)))
+        }
         (
             StitchType::Run
             | StitchType::Triple
@@ -173,12 +188,16 @@ pub fn generate(shape: &Shape, settings: &StitchSettings) -> Vec<Stitch> {
             | StitchType::Tatami
             | StitchType::Contour
             | StitchType::Circular
+            | StitchType::Sunburst
+            | StitchType::Crosshatch
             | StitchType::Gradient
             | StitchType::Motif
             | StitchType::Guided
             | StitchType::SatinFill
             | StitchType::EStitch
-            | StitchType::Rope,
+            | StitchType::Rope
+            | StitchType::Double
+            | StitchType::TatamiStroke,
             Shape::Rails { .. } | Shape::RailCurves { .. },
         ) => {
             // A rails object asked for a run or fill: treat the outline as a closed path.

@@ -31,6 +31,10 @@ pub enum StitchType {
     Contour,
     /// Circular fill: rows that are circles round a centre.
     Circular,
+    /// Sunburst fill: straight rays out from a centre, like the rays of a sun.
+    Sunburst,
+    /// Crosshatch fill: tatami rows, then tatami rows at right angles across them.
+    Crosshatch,
     /// Gradient fill: tatami whose rows spread out across the shape, so the colour fades.
     Gradient,
     /// Motif fill: rows of a small repeating pattern in running stitch.
@@ -43,10 +47,14 @@ pub enum StitchType {
     EStitch,
     /// Rope: a narrow column of overlapping slanted stitches, sewn once, twice or three times.
     Rope,
+    /// Double run: the path sewn out on one side and back on the other, two threads side by side.
+    Double,
+    /// Tatami stroke: the band along a path, filled with tatami rows across it.
+    TatamiStroke,
 }
 
 impl StitchType {
-    pub const ALL: [StitchType; 15] = [
+    pub const ALL: [StitchType; 19] = [
         Self::None,
         Self::Run,
         Self::Triple,
@@ -56,12 +64,16 @@ impl StitchType {
         Self::Tatami,
         Self::Contour,
         Self::Circular,
+        Self::Sunburst,
+        Self::Crosshatch,
         Self::Gradient,
         Self::Motif,
         Self::Guided,
         Self::Manual,
         Self::EStitch,
         Self::Rope,
+        Self::Double,
+        Self::TatamiStroke,
     ];
 
     pub fn id(self) -> &'static str {
@@ -75,12 +87,16 @@ impl StitchType {
             Self::Tatami => "tatami",
             Self::Contour => "contour",
             Self::Circular => "circular",
+            Self::Sunburst => "sunburst",
+            Self::Crosshatch => "crosshatch",
             Self::Gradient => "gradient",
             Self::Motif => "motif",
             Self::Guided => "guided",
             Self::Manual => "manual",
             Self::EStitch => "eStitch",
             Self::Rope => "rope",
+            Self::Double => "double",
+            Self::TatamiStroke => "tatamiStroke",
         }
     }
 
@@ -95,12 +111,16 @@ impl StitchType {
             Self::Tatami => "Tatami Fill",
             Self::Contour => "Contour Fill",
             Self::Circular => "Circular Fill",
+            Self::Sunburst => "Sunburst Fill",
+            Self::Crosshatch => "Crosshatch Fill",
             Self::Gradient => "Gradient Fill",
             Self::Motif => "Motif Fill",
             Self::Guided => "Guided Fill",
             Self::Manual => "Manual",
             Self::EStitch => "E-Stitch",
             Self::Rope => "Rope",
+            Self::Double => "Double Run",
+            Self::TatamiStroke => "Tatami Stroke",
         }
     }
 
@@ -114,13 +134,28 @@ impl StitchType {
             "single" | "running" => Some(Self::Run),
             "blanket" | "blanketstitch" => Some(Self::EStitch),
             "satinblocks" => Some(Self::SatinBlocks),
+            "radial" | "rays" => Some(Self::Sunburst),
+            "cross" | "hatch" | "lattice" => Some(Self::Crosshatch),
+            "doublerun" => Some(Self::Double),
+            "tatamistitch" => Some(Self::TatamiStroke),
             _ => None,
         })
     }
 
     /// Whether this type fills an area with rows (as opposed to following a line).
     pub fn is_fill(self) -> bool {
-        matches!(self, Self::Tatami | Self::Contour | Self::Circular | Self::Gradient | Self::Motif | Self::Guided | Self::SatinFill)
+        matches!(
+            self,
+            Self::Tatami
+                | Self::Contour
+                | Self::Circular
+                | Self::Sunburst
+                | Self::Crosshatch
+                | Self::Gradient
+                | Self::Motif
+                | Self::Guided
+                | Self::SatinFill
+        )
     }
 
     /// Whether this type sews an object's fill part: the row fills, Satin Fill, and Satin Rails,
@@ -287,6 +322,16 @@ pub struct CircularSettings {
     pub center_y: f64,
 }
 
+/// Sunburst settings (rows, density, stitch length and underlay come from the fill settings).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct SunburstSettings {
+    /// The rays' centre, mm right of the middle of the shape's bounds.
+    pub center_x: f64,
+    /// The rays' centre, mm below the middle of the shape's bounds.
+    pub center_y: f64,
+}
+
 /// The motif fill's patterns (drawn in code).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -358,6 +403,36 @@ impl Default for EStitchSettings {
     }
 }
 
+/// Double run settings.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct DoubleSettings {
+    /// mm between the two passes.
+    pub width: f64,
+}
+
+impl Default for DoubleSettings {
+    fn default() -> Self {
+        Self { width: 0.8 }
+    }
+}
+
+/// Tatami stroke settings (density, stitch length and underlay come from the fill settings).
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct TatamiStrokeSettings {
+    /// The band's width, mm.
+    pub width: f64,
+    /// mm between the rows across the band.
+    pub spacing: f64,
+}
+
+impl Default for TatamiStrokeSettings {
+    fn default() -> Self {
+        Self { width: 3.0, spacing: 0.8 }
+    }
+}
+
 /// Rope settings.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -388,6 +463,9 @@ pub struct StitchSettings {
     pub satin: SatinSettings,
     pub fill: FillSettings,
     pub circular: CircularSettings,
+    pub sunburst: SunburstSettings,
+    pub double: DoubleSettings,
+    pub tatami_stroke: TatamiStrokeSettings,
     pub motif: MotifSettings,
     pub guided: GuidedSettings,
     #[serde(rename = "eStitch")]
@@ -446,6 +524,11 @@ impl StitchSettings {
         s.fill.end_spacing = f(s.fill.end_spacing, d.fill.end_spacing, 0.1, 20.0);
         s.circular.center_x = f(s.circular.center_x, 0.0, -1000.0, 1000.0);
         s.circular.center_y = f(s.circular.center_y, 0.0, -1000.0, 1000.0);
+        s.sunburst.center_x = f(s.sunburst.center_x, 0.0, -1000.0, 1000.0);
+        s.sunburst.center_y = f(s.sunburst.center_y, 0.0, -1000.0, 1000.0);
+        s.double.width = f(s.double.width, d.double.width, 0.1, 5.0);
+        s.tatami_stroke.width = f(s.tatami_stroke.width, d.tatami_stroke.width, 0.3, 20.0);
+        s.tatami_stroke.spacing = f(s.tatami_stroke.spacing, d.tatami_stroke.spacing, 0.1, 10.0);
         s.motif.width = f(s.motif.width, d.motif.width, 0.5, 100.0);
         s.motif.height = f(s.motif.height, d.motif.height, 0.0, 100.0);
         s.motif.spacing = f(s.motif.spacing, d.motif.spacing, 0.3, 100.0);

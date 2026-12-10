@@ -23,12 +23,14 @@ const FIELD_W: f32 = 80.0;
 /// The stitch types the menu offers, as (`stitch.set` type, label); "auto" resets to the rule.
 /// Satin Rails (`satinBlocks`) are listed for objects that already are them: shapes become Satin
 /// Rails through Object → Embroidery → Convert to Satin Rails.
-pub(crate) fn types() -> [(&'static str, &'static str); 16] {
+pub(crate) fn types() -> [(&'static str, &'static str); 20] {
     [
         ("auto", tl!("Automatic")),
         ("tatami", tl!("Tatami")),
         ("contour", tl!("Contour Fill")),
         ("circular", tl!("Circular Fill")),
+        ("sunburst", tl!("Sunburst Fill")),
+        ("crosshatch", tl!("Crosshatch Fill")),
         ("gradient", tl!("Gradient Fill")),
         ("motif", tl!("Motif Fill")),
         ("guided", tl!("Guided Fill")),
@@ -36,7 +38,9 @@ pub(crate) fn types() -> [(&'static str, &'static str); 16] {
         ("satinBlocks", tl!("Satin Rails")),
         ("run", tl!("Single Run")),
         ("triple", tl!("Triple Run")),
+        ("double", tl!("Double Run")),
         ("satin", tl!("Satin Stroke")),
+        ("tatamiStroke", tl!("Tatami Stroke")),
         ("eStitch", tl!("E-Stitch")),
         ("rope", tl!("Rope")),
         ("manual", tl!("Manual")),
@@ -52,6 +56,17 @@ pub(crate) fn fields(kind: &str) -> Vec<Field> {
     let length = |section| (tl!("Stitch length"), section, if section == "fill" { "stitchLength" } else { "length" }, " mm", 2, false);
     match kind {
         "run" | "triple" => vec![length("run"), (tl!("Curve tolerance"), "run", "tolerance", " mm", 2, true)],
+        "double" => vec![
+            length("run"),
+            (tl!("Pass spacing"), "double", "width", " mm", 2, false),
+            (tl!("Curve tolerance"), "run", "tolerance", " mm", 2, true),
+        ],
+        "tatamiStroke" => vec![
+            (tl!("Width"), "tatamiStroke", "width", " mm", 2, false),
+            (tl!("Density"), "tatamiStroke", "spacing", " mm", 2, false),
+            length("fill"),
+            (tl!("Pull compensation"), "fill", "pullCompensation", " mm", 2, true),
+        ],
         "eStitch" => vec![(tl!("Width"), "eStitch", "width", " mm", 2, false), (tl!("Spacing"), "eStitch", "spacing", " mm", 2, false)],
         "rope" => vec![
             (tl!("Width"), "rope", "width", " mm", 2, false),
@@ -83,6 +98,21 @@ pub(crate) fn fields(kind: &str) -> Vec<Field> {
             (tl!("Density"), "fill", "rowSpacing", " mm", 2, false),
             length("fill"),
             (tl!("Pull compensation"), "fill", "pullCompensation", " mm", 2, true),
+        ],
+        "sunburst" => vec![
+            (tl!("Density"), "fill", "rowSpacing", " mm", 2, false),
+            length("fill"),
+            (tl!("Center X"), "sunburst", "centerX", " mm", 2, false),
+            (tl!("Center Y"), "sunburst", "centerY", " mm", 2, false),
+            (tl!("Pull compensation"), "fill", "pullCompensation", " mm", 2, true),
+            (tl!("Staggers"), "fill", "staggers", "", 0, true),
+        ],
+        "crosshatch" => vec![
+            (tl!("Angle"), "fill", "angle", "°", 1, false),
+            (tl!("Density"), "fill", "rowSpacing", " mm", 2, false),
+            length("fill"),
+            (tl!("Pull compensation"), "fill", "pullCompensation", " mm", 2, true),
+            (tl!("Staggers"), "fill", "staggers", "", 0, true),
         ],
         "circular" => vec![
             (tl!("Density"), "fill", "rowSpacing", " mm", 2, false),
@@ -482,7 +512,7 @@ fn satin_fill_toggles() -> [(&'static str, &'static str, &'static str, &'static 
 /// Rails, strokes line stitches and Satin Stroke (manual stitches are the whole object, in the
 /// stroke's).
 pub(crate) fn allowed(part: &str, id: &str) -> bool {
-    const FILLS: [&str; 8] = ["tatami", "contour", "circular", "gradient", "motif", "guided", "satinFill", "satinBlocks"];
+    const FILLS: [&str; 10] = ["tatami", "contour", "circular", "sunburst", "crosshatch", "gradient", "motif", "guided", "satinFill", "satinBlocks"];
     matches!(id, "auto" | "none") || (part == "fill") == FILLS.contains(&id)
 }
 

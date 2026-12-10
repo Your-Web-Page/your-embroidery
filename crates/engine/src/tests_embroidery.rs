@@ -45,6 +45,27 @@ fn filled_shapes_are_tatami_by_default_and_export_to_scale() {
     assert_eq!(d.stitches.last().map(|s| s.command), Some(Command::End));
 }
 
+/// The sunburst and crosshatch fills and the double and tatami strokes: each sets and sews.
+#[test]
+fn sunburst_crosshatch_double_and_tatami_stroke_sew() {
+    let mut s = session();
+    let id = rect(&mut s, 10.0);
+    for ty in ["sunburst", "crosshatch"] {
+        run(&mut s, "stitch.set", json!({"type": ty}));
+        let i = run(&mut s, "stitch.info", json!({}));
+        assert_eq!(i["objects"][0]["fill"]["type"], ty, "{ty}");
+        assert!(i["objects"][0]["fill"]["stitches"].as_u64().unwrap_or(0) > 50, "{ty} sews");
+    }
+    // The strokes sew a line: the object needs one (this session's shapes are not stroked).
+    run(&mut s, "paint.setStroke", json!({"color": "#000000", "width": 4}));
+    for ty in ["double", "tatamiStroke"] {
+        run(&mut s, "stitch.set", json!({"part": "stroke", "type": ty, "ids": [id.0]}));
+        let i = run(&mut s, "stitch.info", json!({}));
+        assert_eq!(i["objects"][0]["stroke"]["type"], ty, "{ty}");
+        assert!(i["objects"][0]["stroke"]["stitches"].as_u64().unwrap_or(0) > 20, "{ty} sews");
+    }
+}
+
 #[test]
 fn set_changes_type_and_settings_in_one_undo_step() {
     let mut s = session();

@@ -144,6 +144,32 @@ CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo xtask ci   # also runs the Japanese-
   CI job and every release job (`release.yml`) check craft-fonts out at a pinned commit; release
   packages carry each embedded font's `OFL-<family>.txt`.
 
+### The fonts on your computer (and Google Fonts)
+
+No font file goes into this repository; the app lists the fonts installed on the computer instead
+(`vectorcraft_text::system_font_dirs`):
+
+- **Windows:** the system's font folders (`%WINDIR%\Fonts`, `%LOCALAPPDATA%\Microsoft\Windows\Fonts`
+  for fonts installed for one user) and the files in DirectWrite's system font collection, which
+  includes fonts a font service loads in place. Every Windows font is listed after the first scan.
+- **macOS:** the system and user font folders and what CoreText has registered; **Linux/BSD:** the
+  fontconfig folders.
+- **Roidery's own Fonts folder**, next to the settings (`%APPDATA%\VectorCraft\Fonts`,
+  `~/Library/Application Support/VectorCraft/Fonts`, `~/.config/vectorcraft/Fonts`), which
+  Type › Add Fonts (`text.addFontFiles`) and `scripts/google-fonts.sh` fill.
+
+`scripts/google-fonts.sh` downloads Google Fonts families from the google/fonts repository (SIL Open
+Font License or Apache 2.0) into that folder:
+
+```sh
+./scripts/google-fonts.sh "Roboto Slab" Inter     # named families
+./scripts/google-fonts.sh --common                # Inter, Roboto, Roboto Slab, Lato, Montserrat, Oswald
+```
+
+After adding fonts, choose **Character panel menu ▸ Refresh Font List** (`text.rescanFonts`) or
+restart; the same applies after installing a Google Font with its own installer. Add only fonts you
+may install.
+
 ### Arabic fonts and the web build
 
 Desktop builds load craft-fonts' Arabic families into the document font database (Noto Sans

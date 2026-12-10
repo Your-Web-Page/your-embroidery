@@ -92,6 +92,30 @@ pub fn gradient(rings: &[Polyline], s: &FillSettings) -> Vec<Stitch> {
     out
 }
 
+/// Crosshatch fill: the area in tatami rows, then again in tatami rows at right angles across
+/// them, so the stitches cross like a lattice. No underlay: both passes are dense, and an
+/// underlay would show through the small gaps the crossings leave.
+pub fn crosshatch(rings: &[Polyline], s: &FillSettings) -> Vec<Stitch> {
+    let mut out = vec![];
+    let pass = |angle: f64, staggers: u32| Rows {
+        angle,
+        spacing: s.row_spacing,
+        length: s.stitch_length,
+        staggers: staggers.max(1),
+        extend: s.pull_compensation,
+        margin: 0.0,
+        always_one: true,
+        end_spacing: None,
+        kind: StitchKind::Top,
+    };
+    fill(rings, &pass(s.angle, s.staggers), &mut out);
+    if out.len() < MAX_STITCHES {
+        // The second pass is staggered differently, so its penetrations fall between the first's.
+        fill(rings, &pass(s.angle + 90.0, s.staggers.max(1) * 2), &mut out);
+    }
+    out
+}
+
 /// The fill underlay (when `s.underlay`): a sparse tatami at right angles to the fill, inside
 /// the edges. Other fills (contour, circular) lay the same underlay.
 pub(crate) fn underlay(rings: &[Polyline], s: &FillSettings, out: &mut Vec<Stitch>) {
