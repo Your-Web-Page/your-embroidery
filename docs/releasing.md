@@ -25,7 +25,8 @@ is still the `release` branch pipeline described below.
 
 Android signing secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS`, optional `ANDROID_KEY_PASSWORD`) are optional: without them the APK is
-published unsigned, with a warning. See [`android.md`](android.md).
+published unsigned, with a warning. `scripts/android-keystore.sh` makes a random release key and
+sets the secrets for you. See [`android.md`](android.md).
 
 ### The release token
 

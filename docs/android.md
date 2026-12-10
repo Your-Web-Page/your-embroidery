@@ -38,7 +38,18 @@ variables ▸ Actions):
 | `ANDROID_KEY_ALIAS` | the key alias inside the keystore |
 | `ANDROID_KEY_PASSWORD` | the key password (optional: the keystore password) |
 
-Without them the APK is published unsigned, with a warning. An unsigned APK cannot be installed.
+`scripts/android-keystore.sh` makes a random key and sets the three secrets with `gh secret set`:
+
+```sh
+./scripts/android-keystore.sh          # first key
+./scripts/android-keystore.sh --force  # replace it (old installs then cannot update)
+```
+
+It writes the key and the passwords to `~/.roidery-android/`, outside the repository. **Back that
+folder up**: an Android app takes an update only when the new APK has the same key.
+
+Without the secrets the APK is signed with a throwaway key made in CI, with a warning: it installs,
+but the next build has another key, so updates need an uninstall first.
 
 ## What works and what does not
 
