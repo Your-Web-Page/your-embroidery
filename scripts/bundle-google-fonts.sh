@@ -36,7 +36,10 @@ download_fonts() {
         ;;
       file)
         [[ "$name" =~ \.(ttf|otf)$ ]] || continue
-        if ! [[ "$name" =~ ^[A-Za-z0-9._\[\]-]+$ ]]; then
+        # Letters, digits, dot, underscore, dash, brackets and commas: Google Fonts names a
+        # variable font like Inter-Italic[opsz,wght].ttf. Anything left over (a slash, a space)
+        # makes the name unsafe.
+        if [ -n "$(printf '%s' "$name" | sed 's/[][,A-Za-z0-9._-]//g')" ]; then
           echo "error: unsafe font filename '$name'." >&2
           return 1
         fi
