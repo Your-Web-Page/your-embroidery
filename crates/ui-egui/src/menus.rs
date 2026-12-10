@@ -2561,6 +2561,7 @@ pub fn menu_tree_named(english_names: bool) -> Vec<(&'static str, Vec<Item>)> {
                         cp("Stitch Settings", "window.panel", json!({"panel": crate::panels::stitch_settings::ID})),
                         c("Convert to Satin Rails (Centerline)", "stitch.convertToSatin"),
                         c("Convert to Satin Rails (Classic)", "stitch.convertToSatinClassic"),
+                        c("Digitize Text (Satin)", "stitch.digitizeText"),
                         c("Swap Satin Sides", "stitch.swapSides"),
                         c("Reverse Sewing Direction", "path.reverse"),
                         c("Remove Overlaps", "stitch.removeOverlaps"),

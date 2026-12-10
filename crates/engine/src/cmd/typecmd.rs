@@ -30,7 +30,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Create Outlines",
             ["Type"],
             Some("Cmd+Shift+O"),
-            "{} convert the selected text to groups of compound paths (one per glyph) → {ids}",
+            "{ids?} convert the text in ids or the selection to groups of compound paths (one per glyph) → {ids}",
             has_selection,
             create_outlines
         ),
@@ -234,8 +234,8 @@ fn text_ids(d: &Document, ids: &[NodeId]) -> Vec<NodeId> {
     out
 }
 
-fn create_outlines(s: &mut Session, _: &Value) -> Result<Value> {
-    let roots = selected_roots(s)?;
+fn create_outlines(s: &mut Session, p: &Value) -> Result<Value> {
+    let roots = if p.get("ids").is_some() { targets(s, p)? } else { selected_roots(s)? };
     let ids = s.edit("Create Outlines", |d, sel| {
         let texts = text_ids(d, &roots);
         if texts.is_empty() {

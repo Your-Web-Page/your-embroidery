@@ -47,8 +47,7 @@ In VectorCraft's own crates the changes are kept small so upstream merges stay e
 - `crates/tools/src/fillangle.rs`: the Fill Angle tool (2), next to Satin Blocks. Dragging across
   the selection previews `stitch.setAngle` live and commits on release; Shift snaps to 15°,
   Escape puts the angle back.
-- `crates/ui-egui/src/menus.rs`: Object › Embroidery (Stitch Settings, Convert to Satin Rails (Centerline), Convert to Satin Rails (Classic), Swap Satin Sides, Reverse
-  Sewing Direction, Remove Overlaps, Sort by Color, Match to Thread Chart, Add Lettering). Remove
+- `crates/ui-egui/src/menus.rs`: Object › Embroidery (Stitch Settings, Convert to Satin Rails (Centerline), Convert to Satin Rails (Classic), Digitize Text (Satin), Swap Satin Sides, Reverse Sewing Direction, Remove Overlaps, Sort by Color, Match to Thread Chart, Add Lettering). Remove
   Overlaps (`stitch.removeOverlaps`, `crates/engine/src/cmd/embroidery/overlaps.rs`) cuts fills
   where later fills cover them, keeping 1 mm under the edges. File › Export Machine File…,
   Export Worksheet… and Export Mockup… sit under Export Selection….

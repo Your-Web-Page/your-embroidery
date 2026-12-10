@@ -42,6 +42,8 @@ drawing tools are the real thing.
 - Roidery Sans, an original satin font, plus the digitized community fonts from
   [Ink/Stitch](https://github.com/inkstitch/inkstitch-fonts) (optional download)
 - Any installed computer font, sewn as fill lettering
+- **Digitize Text** turns letters in any installed font into satin: each glyph is outlined and
+  sewn as Satin Rails, so a web font or a logo font becomes embroidery in one step
 - Text on a path, with height and spacing in millimetres
 
 **Planning and checking**

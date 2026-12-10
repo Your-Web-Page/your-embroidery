@@ -1316,3 +1316,30 @@ fn a_new_object_joins_the_block_of_its_thread_colour() {
     let e = new(&mut s, 10.0, 200.0, "#ff0000");
     assert_eq!(order(&mut s), [a, b, e]);
 }
+
+#[test]
+fn digitize_text_turns_computer_font_letters_into_satin() {
+    let mut s = session();
+    run(&mut s, "paint.setFill", json!({"color": "#2a7de1"}));
+    // Big enough that the letter's strokes are satin columns, not hairlines.
+    let text = NodeId(run(&mut s, "text.create", json!({"x": 20, "y": 160, "text": "H", "size": 96}))["id"].as_u64().unwrap());
+    run(&mut s, "select.set", json!({"ids": [text.0]}));
+    let r = run(&mut s, "stitch.digitizeText", json!({}));
+    let ids: Vec<u64> = r["ids"].as_array().unwrap().iter().map(|v| v.as_u64().unwrap()).collect();
+    assert!(!ids.is_empty(), "{r}");
+    assert!(r["outlined"].as_array().is_some_and(|a| !a.is_empty()), "{r}");
+    // The text became its outlines, and the outlines sew as Satin Rails in the text's colour.
+    assert!(s.doc().unwrap().doc.node(text).is_none());
+    let seq = run(&mut s, "stitch.sequence", json!({}));
+    let satins: Vec<&Value> = seq["objects"].as_array().unwrap().iter().filter(|o| o["type"] == "satinBlocks").collect();
+    assert_eq!(satins.len(), ids.len(), "{seq}");
+    assert_eq!(satins[0]["thread"], json!([42, 125, 225]));
+    // It is selected, so the next command acts on the new lettering.
+    assert_eq!(s.doc().unwrap().selection.objects.len(), ids.len());
+    // One undo step puts the editable text back.
+    run(&mut s, "edit.undo", json!({}));
+    assert!(s.doc().unwrap().doc.node(text).is_some());
+    // A selection without text says so.
+    run(&mut s, "select.none", json!({}));
+    assert!(s.execute("stitch.digitizeText", &json!({})).is_err());
+}

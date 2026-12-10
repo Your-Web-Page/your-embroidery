@@ -1,0 +1,402 @@
+# One CI for everything, after the sibling app Yes (../filum): every push to main builds the
+# Windows, Linux and macOS desktop apps, the web build and the Android APK, and then creates (or
+# updates) a GitHub Release that holds them. A build that fails does not stop the release: the
+# release keeps the builds that worked and says in the log which one did not.
+#
+# The release tag comes from CHANGELOG.md when it has an [Unreleased] section with entries and
+# v<version> does not exist yet; otherwise (this repository today) every push makes an automatic
+# pre-release v<version>-build.<run number> from [workspace.package] version in Cargo.toml.
+#
+# Android signing (Settings ▸ Secrets and variables ▸ Actions): ANDROID_KEYSTORE_BASE64,
+# ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and optionally ANDROID_KEY_PASSWORD. Without them
+# the APK is published unsigned, with a warning: it installs only after re-signing.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  VECTORCRAFT_BUILD_SHA: ${{ github.sha }}
+
+jobs:
+  # ------------------------------------------------------- changelog and tag
+  plan:
+    name: Changelog and release tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      tag: ${{ steps.plan.outputs.tag }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version and pick the tag
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(awk '/^\[/ { in_pkg = ($0 == "[workspace.package]") ; next }
+                        in_pkg && $1 == "version" { gsub(/[" ]/, "", $3); print $3; exit }' Cargo.toml)
+          if [ -z "$version" ]; then
+            echo "::error::Cargo.toml has no [workspace.package] version."
+            exit 1
+          fi
+
+          notes=""
+          if [ -f CHANGELOG.md ]; then
+            notes=$(awk '/^## \[Unreleased\]/{f=1;next} /^## \[/{f=0} f' CHANGELOG.md \
+              | grep -Ev '^\[[^]]+\]: ' || true)
+          fi
+          if printf '%s\n' "$notes" | grep -Eq '^\s*[-*+] '; then has_changes=true; else has_changes=false; fi
+
+          tag="v$version"
+          prerelease=false
+          if [ "$has_changes" = true ] && git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
+            echo "::warning::Tag $tag already exists; bump the version. Making an automatic build release instead."
+            has_changes=false
+          fi
+          if [ "$has_changes" = false ]; then
+            tag="v$version-build.${GITHUB_RUN_NUMBER}"
+            prerelease=true
+            notes="Automatic build of commit ${GITHUB_SHA::7} (no CHANGELOG.md [Unreleased] entries)."
+          fi
+
+          mkdir -p release-notes
+          printf '%s\n' "$notes" > release-notes/notes.md
+          {
+            echo "version=$version"
+            echo "tag=$tag"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+          echo "Release: $tag (pre-release: $prerelease)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-notes
+          path: release-notes/notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+  # ------------------------------------------------------------- desktop
+  windows:
+    name: Windows x64
+    needs: plan
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-windows
+
+      - name: Build
+        run: cargo build --release -p vectorcraft -p vectorcraft-cli
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $dir = "dist/windows"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          Copy-Item target/release/vectorcraft.exe $dir/
+          Copy-Item target/release/vectorcraft-cli.exe $dir/
+          foreach ($f in "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE") {
+            if (Test-Path $f) { Copy-Item $f $dir/ }
+          }
+          Compress-Archive -Path "$dir/*" -DestinationPath "roidery-$env:VERSION-windows-x64.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: "roidery-*-windows-x64.zip"
+          if-no-files-found: error
+
+  linux:
+    name: Linux x86_64
+    needs: plan
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-linux
+
+      - name: Build
+        run: cargo build --release -p vectorcraft -p vectorcraft-cli
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          dir=dist/linux
+          mkdir -p "$dir"
+          cp target/release/vectorcraft target/release/vectorcraft-cli "$dir"/
+          for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
+            if [ -f "$f" ]; then cp "$f" "$dir"/; fi
+          done
+          tar -czf "roidery-$VERSION-linux-x86_64.tar.gz" -C "$dir" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: "roidery-*-linux-x86_64.tar.gz"
+          if-no-files-found: error
+
+  macos:
+    name: macOS arm64
+    needs: plan
+    runs-on: macos-14
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-macos
+
+      - name: Build
+        run: cargo build --release -p vectorcraft -p vectorcraft-cli
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          dir=dist/macos
+          mkdir -p "$dir"
+          cp target/release/vectorcraft target/release/vectorcraft-cli "$dir"/
+          for f in README.md LICENSE-MIT LICENSE-APACHE NOTICE; do
+            if [ -f "$f" ]; then cp "$f" "$dir"/; fi
+          done
+          tar -czf "roidery-$VERSION-macos-arm64.tar.gz" -C "$dir" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: "roidery-*-macos-arm64.tar.gz"
+          if-no-files-found: error
+
+  # ----------------------------------------------------------------- web
+  web:
+    name: Web (wasm)
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-web
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.21.14
+
+      - name: Build the site
+        working-directory: apps/vectorcraft-web
+        run: trunk build --release
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          ls dist/web
+          # Serve the site with compression: the release wasm is about 7 MB gzipped.
+          tar -czf "roidery-$VERSION-web.tar.gz" -C dist/web .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: "roidery-*-web.tar.gz"
+          if-no-files-found: error
+
+  # --------------------------------------------------------------- android
+  android:
+    name: Android APK
+    needs: plan
+    runs-on: ubuntu-latest
+    # The port is new: a failure here is reported, but the release still goes out with the other
+    # builds (the release job runs whatever happens here).
+    continue-on-error: true
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+      ANDROID_NDK_VERSION: 27.2.12479018
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: none
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Android SDK and NDK
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "ndk;$ANDROID_NDK_VERSION" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ci-android
+
+      - name: cargo-apk
+        run: cargo install cargo-apk --locked
+
+      - name: Build the APK
+        run: cargo apk build --release --target aarch64-linux-android --manifest-path apps/vectorcraft-android/Cargo.toml
+
+      - name: Sign the APK (when the signing secrets exist)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          apk=$(find target -name 'roidery.apk' -o -name '*release*.apk' | head -n 1)
+          if [ -z "$apk" ]; then
+            echo "::error::The build left no APK."; exit 1
+          fi
+          mkdir -p dist/android
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "::warning::No Android signing secrets: the APK is published unsigned."
+            cp "$apk" "dist/android/roidery-$VERSION-android-unsigned.apk"
+            exit 0
+          fi
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          keystore="$RUNNER_TEMP/release.jks"
+          trap 'rm -f "$keystore"' EXIT
+          echo "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+          "$build_tools/zipalign" -f -p 4 "$apk" "$RUNNER_TEMP/aligned.apk"
+          "$build_tools/apksigner" sign \
+            --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" --key-pass "pass:${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" \
+            --out "dist/android/roidery-$VERSION-android.apk" "$RUNNER_TEMP/aligned.apk"
+          "$build_tools/apksigner" verify "dist/android/roidery-$VERSION-android.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: dist/android/*.apk
+          if-no-files-found: warn
+
+  # --------------------------------------------------------------- release
+  release:
+    name: GitHub Release
+    # Every push makes a release: it runs even when a build failed, and uploads what exists.
+    needs: [plan, windows, linux, macos, web, android]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.plan.outputs.tag }}
+      PRERELEASE: ${{ needs.plan.outputs.prerelease }}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: release-notes
+          path: release-notes
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: windows
+          path: assets/windows
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: linux
+          path: assets/linux
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: macos
+          path: assets/macos
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: web
+          path: assets/web
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: android
+          path: assets/android
+
+      - name: Create or update the release
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          mkdir -p upload
+          mv assets/*/* upload/ 2>/dev/null || true
+          if [ -z "$(ls -A upload)" ]; then
+            echo "::error::No builds arrived, so there is nothing to release."
+            exit 1
+          fi
+          (cd upload && sha256sum * > SHA256SUMS.txt)
+
+          notes=release-notes/notes.md
+          if [ ! -s "$notes" ]; then
+            printf 'Automatic build of commit %s.\n' "${GITHUB_SHA::7}" > "$notes"
+          fi
+          # Say what is missing, so a failed platform is visible on the release too.
+          missing=""
+          for name in windows linux macos web android; do
+            [ -n "$(ls assets/$name 2>/dev/null)" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            printf '\n> This build is missing:%s.\n' "$missing" >> "$notes"
+          fi
+
+          flags=()
+          if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" upload/* --clobber
+          else
+            gh release create "$TAG" upload/* \
+              --title "Roidery $TAG" \
+              --notes-file "$notes" \
+              --target "$GITHUB_SHA" \
+              "${flags[@]}"
+          fi

@@ -24,6 +24,7 @@ use super::overprint::edit_counted;
 
 mod check;
 mod convert;
+mod digitize;
 pub(crate) mod design;
 mod guide;
 pub(crate) mod join;
@@ -246,6 +247,15 @@ pub fn specs() -> Vec<CommandSpec> {
             "{preset?: \"2 Color\"|\"3 Color\"|\"6 Color\"|\"Detailed\" (default 3 Color: VectorCraft's Default, 3 Colors, 6 Colors and Flat Logo presets), id?, ids?: the images (default: the selection)} trace each image with the preset, white left out so the fabric shows (3 and 6 Color then trace one colour more, so they sew that many threads), expand it into paths and set them to sew as tatami fills; one undo step → {id: the traced paths' group, paths, colors, preset}",
             has_doc,
             trace::trace_image
+        ),
+        cmd!(
+            "stitch.digitizeText",
+            "Digitize Text (Satin)",
+            ["Object", "Embroidery"],
+            None,
+            "{ids?} turn text in any installed computer font into satin lettering: each glyph is outlined as Type › Create Outlines does and every outline becomes Satin Rails along its spine as Convert to Satin Rails does, sewn in the text's colour just where the text was; one undo step → {ids: the new Satin Rails, outlined: the glyph groups, skipped, widestMm, warning?: when a column is over 10 mm wide and nothing could be sewn}",
+            has_selection,
+            digitize::digitize_text
         ),
         cmd!(
             "stitch.convertToSatin",
