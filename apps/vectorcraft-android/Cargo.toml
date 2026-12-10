@@ -36,5 +36,15 @@ opengl_version = "0x00030000"
 min_sdk_version = 26
 target_sdk_version = 35
 
+# cargo-apk refuses to build a release APK without a keystore. CI points
+# CARGO_APK_RELEASE_KEYSTORE (and _KEYSTORE_PASSWORD) at the release keystore, or at a throwaway one
+# it generates, and writes the alias from the ANDROID_KEY_ALIAS secret into this file before
+# building. Without CI, put your own keystore path and password here.
+[package.metadata.android.signing.release]
+path = "keystore/release.jks"
+keystore_password = "android"
+key_alias = "roidery"
+
 [package.metadata.android.application]
 label = "Roidery"
+

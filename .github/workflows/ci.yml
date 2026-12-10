@@ -281,37 +281,47 @@ jobs:
       - name: cargo-apk
         run: cargo install cargo-apk --locked
 
-      - name: Build the APK
-        run: cargo apk build --release --target aarch64-linux-android --manifest-path apps/vectorcraft-android/Cargo.toml
-
-      - name: Sign the APK (when the signing secrets exist)
+      # cargo-apk signs the release APK itself. It takes the keystore from these two variables
+      # (they win over Cargo.toml); a real keystore comes from the secrets, otherwise a throwaway
+      # one is made so the build still produces an installable APK.
+      - name: Release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          apk=$(find target -name 'roidery.apk' -o -name '*release*.apk' | head -n 1)
+          keystore="$RUNNER_TEMP/release.jks"
+          alias=roidery
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$keystore"
+            password=$KEYSTORE_PASSWORD
+            if [ -n "$KEY_ALIAS" ]; then alias=$KEY_ALIAS; fi
+          else
+            echo "::warning::No Android signing secrets: the APK is signed with a throwaway key."
+            password=roidery-ci
+            keytool -genkeypair -keystore "$keystore" -storepass "$password" -keypass "$password" \
+              -alias "$alias" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Roidery" > /dev/null
+          fi
+          # The alias is read from Cargo.toml, not from the environment.
+          sed -i "s|^key_alias = .*|key_alias = \"$alias\"|" apps/vectorcraft-android/Cargo.toml
+          echo "CARGO_APK_RELEASE_KEYSTORE=$keystore" >> "$GITHUB_ENV"
+          echo "CARGO_APK_RELEASE_KEYSTORE_PASSWORD=$password" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        run: |
+          set -euo pipefail
+          cargo apk build --release --target aarch64-linux-android \
+            --manifest-path apps/vectorcraft-android/Cargo.toml
+          apk=$(find target -name 'roidery.apk' | head -n 1)
           if [ -z "$apk" ]; then
             echo "::error::The build left no APK."; exit 1
           fi
           mkdir -p dist/android
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
-            echo "::warning::No Android signing secrets: the APK is published unsigned."
-            cp "$apk" "dist/android/roidery-$VERSION-android-unsigned.apk"
-            exit 0
-          fi
+          cp "$apk" "dist/android/roidery-$VERSION-android.apk"
           build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
-          keystore="$RUNNER_TEMP/release.jks"
-          trap 'rm -f "$keystore"' EXIT
-          echo "$KEYSTORE_BASE64" | base64 -d > "$keystore"
-          "$build_tools/zipalign" -f -p 4 "$apk" "$RUNNER_TEMP/aligned.apk"
-          "$build_tools/apksigner" sign \
-            --ks "$keystore" --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass "pass:$KEYSTORE_PASSWORD" --key-pass "pass:${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" \
-            --out "dist/android/roidery-$VERSION-android.apk" "$RUNNER_TEMP/aligned.apk"
           "$build_tools/apksigner" verify "dist/android/roidery-$VERSION-android.apk"
+          rm -f "$CARGO_APK_RELEASE_KEYSTORE"
 
       - uses: actions/upload-artifact@v4
         with:
