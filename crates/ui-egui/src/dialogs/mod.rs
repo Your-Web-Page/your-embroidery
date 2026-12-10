@@ -538,6 +538,9 @@ mod tests_print_presets;
 mod tests_print_advanced;
 
 #[cfg(test)]
+mod tests_machine_export;
+
+#[cfg(test)]
 mod tests_scale;
 
 #[cfg(test)]

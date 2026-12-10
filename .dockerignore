@@ -1,0 +1,9 @@
+# Docker (packaging/web/Dockerfile) copies only dist/web and packaging/web/nginx.conf from the
+# context. Keep the big and private folders out.
+.git
+target
+plan
+corpus
+log
+craft-fonts
+dist/release

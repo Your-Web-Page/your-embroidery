@@ -39,7 +39,7 @@ const POINTS: [(&str, &str, &str); 2] = [("startCell", "startX", "startY"), ("en
 
 /// The dialog's field for the point `key`: `{cell}` for one of the design's nine points, `{x, y}`
 /// for one picked on the page, null for none.
-fn point(d: &Dialog, key: &str, x: &str, y: &str) -> Value {
+pub(super) fn point(d: &Dialog, key: &str, x: &str, y: &str) -> Value {
     let cell = d.f64(key, -1.0);
     match cell.round() as i64 {
         0..=8 => json!({ "cell": cell.round() as u8 }),
@@ -73,7 +73,9 @@ fn row(app: &VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog, i: usize, title:
         // Nothing filled for no point or a picked one (9 is no square of the grid).
         let now = d.f64(cell, -1.0) as i64;
         let shown = usize::try_from(now).unwrap_or(9).min(9);
-        ui.horizontal(|ui| {
+        // A scope of its own: the locator ids come from `ui.id()`, so the two rows must not share
+        // it, or the end point's squares would be the start point's.
+        ui.push_id(("sewpoint", i), |ui| ui.horizontal(|ui| {
             if let Some(k) = widgets::reference_point(ui, shown) {
                 d.fields.insert(cell.into(), json!(k));
             }
@@ -88,7 +90,7 @@ fn row(app: &VectorcraftApp, ui: &mut egui::Ui, d: &mut Dialog, i: usize, title:
                     d.fields.insert(y.into(), json!(v));
                 }
             }
-        });
+        }));
     });
     pick
 }
