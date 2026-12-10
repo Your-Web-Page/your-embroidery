@@ -4850,18 +4850,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "vectorcraft-android"
-version = "0.10.0"
-dependencies = [
- "eframe",
- "egui",
- "log",
- "vectorcraft-engine",
- "vectorcraft-ui-egui",
- "winit",
-]
-
-[[package]]
 name = "vectorcraft-brush"
 version = "0.10.0"
 dependencies = [
