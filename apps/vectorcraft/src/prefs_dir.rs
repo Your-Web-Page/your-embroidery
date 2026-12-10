@@ -21,6 +21,9 @@ pub fn install_fonts() {
     if let Some(dir) = prefs_path_for("VectorCraft", "vectorcraft").and_then(|p| Some(p.parent()?.join("Fonts"))) {
         vectorcraft_text::set_app_font_dir(dir);
     }
+    if let Some(dir) = std::env::current_exe().ok().and_then(|p| p.parent().map(|p| p.join("google-fonts"))) {
+        vectorcraft_text::set_packaged_font_dir(dir);
+    }
 }
 
 #[cfg(test)]

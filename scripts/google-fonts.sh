@@ -30,8 +30,9 @@ if [ "$#" -eq 0 ]; then
   exit 1
 fi
 if [ "${1:-}" = "--common" ]; then
-  # Everyday open-licence families: a sans, a serif, a slab, a script and a condensed.
-  set -- Inter Roboto "Roboto Slab" Lato Montserrat Oswald
+  manifest="$(cd "$(dirname "$0")" && pwd)/google-fonts.txt"
+  mapfile -t common < <(sed 's/#.*//; s/^[[:space:]]*//; s/[[:space:]]*$//' "$manifest" | grep -v '^$')
+  set -- "${common[@]}"
 fi
 command -v gh > /dev/null || { echo "error: gh (the GitHub CLI) is not on PATH." >&2; exit 1; }
 command -v curl > /dev/null || { echo "error: curl is not on PATH." >&2; exit 1; }

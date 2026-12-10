@@ -144,10 +144,9 @@ CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo xtask ci   # also runs the Japanese-
   CI job and every release job (`release.yml`) check craft-fonts out at a pinned commit; release
   packages carry each embedded font's `OFL-<family>.txt`.
 
-### The fonts on your computer (and Google Fonts)
+### System fonts and Google Fonts
 
-No font file goes into this repository; the app lists the fonts installed on the computer instead
-(`vectorcraft_text::system_font_dirs`):
+System fonts are read from the current computer and are never copied into app packages:
 
 - **Windows:** the system's font folders (`%WINDIR%\Fonts`, `%LOCALAPPDATA%\Microsoft\Windows\Fonts`
   for fonts installed for one user) and the files in DirectWrite's system font collection, which
@@ -158,17 +157,28 @@ No font file goes into this repository; the app lists the fonts installed on the
   `~/Library/Application Support/VectorCraft/Fonts`, `~/.config/vectorcraft/Fonts`), which
   Type › Add Fonts (`text.addFontFiles`) and `scripts/google-fonts.sh` fill.
 
-`scripts/google-fonts.sh` downloads Google Fonts families from the google/fonts repository (SIL Open
-Font License or Apache 2.0) into that folder:
+The app's release builds bundle the Google families listed in `scripts/google-fonts.txt`. CI fetches
+their TTF/OTF files and licences from the pinned google/fonts revision, places them beside desktop
+executables, and includes a hashed `web.json` with the web files. Desktop builds scan that sibling
+folder; the web app downloads all declared Google font files in the background and verifies their
+SHA-256 before registering them. No system font is downloaded.
+
+For a local package build, fetch those files with:
+
+```sh
+bash scripts/bundle-google-fonts.sh --out target/release/google-fonts
+```
+
+For an individual font you choose to install into the per-user Fonts folder, the older convenience
+script remains available. Google Fonts families are under SIL Open Font License or Apache 2.0:
 
 ```sh
 ./scripts/google-fonts.sh "Roboto Slab" Inter     # named families
-./scripts/google-fonts.sh --common                # Inter, Roboto, Roboto Slab, Lato, Montserrat, Oswald
+./scripts/google-fonts.sh --common                # families listed in scripts/google-fonts.txt
 ```
 
-After adding fonts, choose **Character panel menu ▸ Refresh Font List** (`text.rescanFonts`) or
-restart; the same applies after installing a Google Font with its own installer. Add only fonts you
-may install.
+After installing a font into the user Fonts folder, choose **Character panel menu ▸ Refresh Font
+List** (`text.rescanFonts`) or restart.
 
 ### Ink/Stitch embroidery fonts (the lettering library)
 
@@ -190,7 +200,7 @@ It writes `your-embroidery-fonts` beside the checkout (found by a build from sou
 `target/release/embroidery-fonts` and `target/debug/embroidery-fonts`, which is where the app looks
 first. Each font keeps its own `LICENSE`; none is covered by Your Embroidery's licence.
 
-The packaging in CI (`.github/workflows/ci.yml`) runs the script in every app job: the desktop zips
+The packaging in CI (`.github/workflows/ci.yml`) runs the script in every app job: desktop packages
 carry `embroidery-fonts` next to the program, and the web site carries it beside the wasm with the
 small `web.json` list. The web app shows that list at once and fetches a font's files the first time
 it is chosen (`apps/vectorcraft-web/src/embroidery_fonts.rs`; the lettering window asks through

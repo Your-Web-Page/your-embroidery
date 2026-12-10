@@ -92,21 +92,24 @@ The app opens in the **Embroidery workspace** with hoop sizes on the Home screen
 The crates and binaries keep VectorCraft's names (`vectorcraft`, `vectorcraft-cli`) so upstream
 changes merge cleanly; the app itself is called Your Embroidery.
 
-### Embroidery font library (optional)
+### Fonts included with builds
 
-The digitized Ink/Stitch fonts aren't in this repository. One script fetches them, packages the
-ones whose licences allow redistribution, and puts them beside the built app:
+Windows, macOS and Linux builds include the project-declared Google font families and the
+redistributable Ink/Stitch lettering library. The web build includes the same font sets; Google
+fonts load automatically in the background, and an Ink/Stitch font's stitch data loads when chosen.
+System fonts remain local to each computer.
+
+The font files are fetched during CI builds, not committed to this repository. To prepare them for a
+local build:
 
 ```sh
+bash scripts/bundle-google-fonts.sh --out target/release/google-fonts
 ./scripts/inkstitch-fonts.sh
 ```
 
-Your Embroidery finds an `embroidery-fonts` folder beside the program, or wherever
-`YOUR_EMBROIDERY_FONTS` points; the CI builds carry the folder in their zips. Each font keeps its
-own licence, and `FONTS.md` in the folder lists the credits.
-
-The web app carries the same library in its site: its font list is a small `web.json`, and a font
-downloads the first time you choose it.
+Each Google family directory contains its upstream licence; the package's `FONTS.md` records its
+source revision. Each Ink/Stitch font keeps its own licence, and its library's `FONTS.md` lists the
+credits. Source builds can place `google-fonts` and `embroidery-fonts` beside the executable.
 
 ### Headless and scripting
 

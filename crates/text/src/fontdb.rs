@@ -1236,6 +1236,19 @@ pub fn user_font_dirs() -> Vec<PathBuf> {
 #[cfg(not(target_arch = "wasm32"))]
 static APP_FONT_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
+/// The Google Fonts folder shipped beside the desktop executable.
+#[cfg(not(target_arch = "wasm32"))]
+static PACKAGED_FONT_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+
+/// Have [`system_font_dirs`] read the Google Fonts folder shipped beside the app.
+/// Only the first call counts. Ignored on wasm, where the page fetches its font assets.
+pub fn set_packaged_font_dir(dir: PathBuf) {
+    #[cfg(not(target_arch = "wasm32"))]
+    let _ = PACKAGED_FONT_DIR.set(dir);
+    #[cfg(target_arch = "wasm32")]
+    let _ = dir;
+}
+
 /// Have [`system_font_dirs`] read `dir` with its subfolders: VectorCraft's own Fonts folder, which
 /// `text.addFontFiles` copies font files into. The desktop app and `vectorcraft-cli` set it before
 /// the first scan, as they install [`set_platform_font_files`]. A folder that doesn't exist yet is
@@ -1257,9 +1270,10 @@ pub fn app_font_dir() -> Option<&'static Path> {
 }
 
 /// The platform's font folders (the system's and the user's), VectorCraft's own Fonts folder
-/// ([`set_app_font_dir`]), the font files known to the platform outside them (on Windows those
-/// registered with it, and those [`set_platform_font_files`] lists) and the folders the user added
-/// ([`set_user_font_dirs`]), scanned by [`FontDb::global`].
+/// ([`set_app_font_dir`]), the packaged Google Fonts ([`set_packaged_font_dir`]), the font files
+/// known to the platform outside them (on Windows those registered with it, and those
+/// [`set_platform_font_files`] lists) and the folders the user added ([`set_user_font_dirs`]),
+/// scanned by [`FontDb::global`].
 pub fn system_font_dirs() -> Vec<PathBuf> {
     let mut dirs: Vec<PathBuf> = Vec::new();
     if cfg!(target_arch = "wasm32") {
@@ -1310,6 +1324,8 @@ pub fn system_font_dirs() -> Vec<PathBuf> {
         }
     }
     dirs.extend(app_font_dir().map(Path::to_path_buf));
+    #[cfg(not(target_arch = "wasm32"))]
+    dirs.extend(PACKAGED_FONT_DIR.get().cloned());
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(list) = PLATFORM_FONT_FILES.get() {
         let files = fonts_outside(list(), &dirs);

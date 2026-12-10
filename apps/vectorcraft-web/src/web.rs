@@ -103,6 +103,7 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
             Box::new(move |cc| {
                 let ctx = &cc.egui_ctx;
                 crate::fonts::spawn_background_fonts(ctx.clone());
+                crate::fonts::spawn_google_fonts(ctx.clone());
                 // The embroidery font library the site carries: its list now, a font when chosen.
                 crate::embroidery_fonts::init(ctx.clone());
                 let loss = GraphicsLoss::default();

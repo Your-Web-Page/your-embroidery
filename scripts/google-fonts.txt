@@ -1,0 +1,7 @@
+# Google Fonts families bundled in desktop and web builds.
+Inter
+Lato
+Montserrat
+Oswald
+Roboto
+Roboto Slab

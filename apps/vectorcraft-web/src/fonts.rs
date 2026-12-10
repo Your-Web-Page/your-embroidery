@@ -18,10 +18,14 @@ const STARTUP_TIMEOUT_MS: i32 = 20_000;
 const BACKGROUND_TIMEOUT_MS: i32 = 120_000;
 /// Background fetches at once, leaving the connection to the app's own requests.
 const BACKGROUND_PARALLEL: usize = 4;
+/// Bound the manifest from a static site before scheduling downloads.
+const MAX_GOOGLE_FONT_FILES: usize = 256;
 
 thread_local! {
     /// The background fetch runs once per page, though a graphics restart creates the app again.
     static BACKGROUND_STARTED: Cell<bool> = const { Cell::new(false) };
+    /// The bundled Google font list and files are fetched once per page.
+    static GOOGLE_STARTED: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Fetch and register the `startup` faces (one after the other). Returns how many loaded.
@@ -57,6 +61,77 @@ pub fn spawn_background_fonts(ctx: egui::Context) {
             }
         });
     }
+}
+
+/// Fetch every project-declared Google font from the static site package.
+pub fn spawn_google_fonts(ctx: egui::Context) {
+    if GOOGLE_STARTED.with(|s| s.replace(true)) {
+        return;
+    }
+    wasm_bindgen_futures::spawn_local(async move {
+        let bytes = match get_url("google-fonts/web.json").await {
+            Ok(bytes) => bytes,
+            Err(e) => {
+                log::info!("google fonts: none beside the page ({e})");
+                return;
+            }
+        };
+        let manifest = match serde_json::from_slice::<GoogleFontManifest>(&bytes) {
+            Ok(manifest) => manifest,
+            Err(e) => {
+                log::error!("google fonts: web.json: {e}");
+                return;
+            }
+        };
+        if manifest.files.len() > MAX_GOOGLE_FONT_FILES {
+            log::warn!("google fonts: manifest has {} entries; loading the first {MAX_GOOGLE_FONT_FILES}", manifest.files.len());
+        }
+        let queue: Rc<Vec<GoogleFontFile>> = Rc::new(manifest.files.into_iter().filter(valid_google_file).take(MAX_GOOGLE_FONT_FILES).collect());
+        let next = Rc::new(Cell::new(0usize));
+        for _ in 0..BACKGROUND_PARALLEL.min(queue.len()) {
+            let (queue, next, ctx) = (queue.clone(), next.clone(), ctx.clone());
+            wasm_bindgen_futures::spawn_local(async move {
+                loop {
+                    let i = next.get();
+                    next.set(i + 1);
+                    let Some(font) = queue.get(i) else { break };
+                    let url = format!("google-fonts/{}", font.path);
+                    match fetch(&url, &font.integrity, BACKGROUND_TIMEOUT_MS).await {
+                        Ok(bytes) => {
+                            if FontDb::global().add_font(bytes) > 0 {
+                                ctx.request_repaint();
+                            } else {
+                                log::warn!("google font {}: invalid or already loaded", font.path);
+                            }
+                        }
+                        Err(e) => log::warn!("google font {}: {e}", font.path),
+                    }
+                }
+            });
+        }
+    });
+}
+
+#[derive(serde::Deserialize)]
+struct GoogleFontManifest {
+    files: Vec<GoogleFontFile>,
+}
+
+#[derive(serde::Deserialize)]
+struct GoogleFontFile {
+    path: String,
+    integrity: String,
+}
+
+fn valid_google_file(font: &GoogleFontFile) -> bool {
+    let path_is_safe = !font.path.starts_with('/')
+        && font.path.split('/').all(|part| {
+            !part.is_empty() && part != "." && part != ".." && part.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+        });
+    path_is_safe
+        && (font.path.ends_with(".ttf") || font.path.ends_with(".otf"))
+        && font.integrity.starts_with("sha256-")
+        && font.integrity.len() == "sha256-".len() + 44
 }
 
 /// Fetch one face and add it to the font database. False (and a console warning) on failure.
@@ -106,4 +181,31 @@ async fn fetch(url: &str, integrity: &str, timeout_ms: i32) -> Result<Vec<u8>, S
 
 fn js(e: wasm_bindgen::JsValue) -> String {
     format!("{e:?}")
+}
+
+async fn get_url(url: &str) -> Result<Vec<u8>, String> {
+    let window = web_sys::window().ok_or("no window")?;
+    let response: web_sys::Response = JsFuture::from(window.fetch_with_str(url)).await.map_err(js)?.dyn_into().map_err(js)?;
+    if !response.ok() {
+        return Err(format!("HTTP {} for {url}", response.status()));
+    }
+    let buffer = JsFuture::from(response.array_buffer().map_err(js)?).await.map_err(js)?;
+    Ok(js_sys::Uint8Array::new(&buffer).to_vec())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn google_font_manifest_paths_are_confined_to_font_files() {
+        let valid = |path: &str| GoogleFontFile { path: path.into(), integrity: format!("sha256-{}", "A".repeat(44)) };
+        assert!(valid_google_file(&valid("inter/Inter-Regular.ttf")));
+        assert!(valid_google_file(&valid("roboto/static/Roboto-Bold.otf")));
+        assert!(!valid_google_file(&valid("../Inter-Regular.ttf")));
+        assert!(!valid_google_file(&valid("inter/font.woff2")));
+        let mut bad_integrity = valid("inter/Inter-Regular.ttf");
+        bad_integrity.integrity = "sha256-short".into();
+        assert!(!valid_google_file(&bad_integrity));
+    }
 }

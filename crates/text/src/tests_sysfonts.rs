@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use super::*;
-use crate::fontdb::fonts_outside;
+use crate::fontdb::{fonts_outside, set_packaged_font_dir};
 
 const FAMILY: &str = "Sysfont Sans3";
 
@@ -573,6 +573,14 @@ fn the_app_font_folder_is_read_by_the_scan() {
     let dirs = system_font_dirs();
     assert_eq!(dirs.iter().filter(|d| **d == dir).count(), 1, "{dirs:?}");
     assert!(!dirs.contains(&dir.join("Other")));
+}
+
+/// The Google Fonts folder shipped beside the app joins the scan, without changing user font paths.
+#[test]
+fn packaged_google_fonts_are_read_by_the_scan() {
+    let dir = std::env::temp_dir().join(format!("vc-sysfonts-{}-packaged-google-fonts", std::process::id()));
+    set_packaged_font_dir(dir.clone());
+    assert!(system_font_dirs().contains(&dir));
 }
 
 /// #394 Preferences › Type › Show Font Names in English: off, menus label the family in its

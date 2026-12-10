@@ -24,6 +24,7 @@ list (author, source, license) is in ASSETS.md.
 - Source Sans 3 and Source Serif 4 (assets/fonts/Source*) — SIL Open Font License 1.1. See assets/fonts/OFL-SourceSans3.txt, OFL-SourceSerif4.txt.
 - Inter (assets/fonts/Inter-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-Inter.txt.
 - JetBrains Mono (assets/fonts/JetBrainsMono-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-JetBrainsMono.txt.
+- Google Fonts families listed in scripts/google-fonts.txt — SIL Open Font License or Apache 2.0; each packaged family carries its upstream licence. See ASSETS.md for the pinned source revision.
 - egui's default fonts, compiled into the app through the epaint_default_fonts crate — Ubuntu Light
   (Ubuntu Font Licence 1.0), Hack (MIT), Noto Emoji (SIL Open Font License 1.1) and emoji-icon-font
   (MIT). Their license texts ship with that crate.

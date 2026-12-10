@@ -10,9 +10,8 @@ User-facing names say **Your Embroidery**. Files, binaries and ids stay lowercas
 
 ## The CI build on every push (a pre-release, not the official release)
 
-Every push to `main` runs `.github/workflows/ci.yml`, which builds the Windows, Linux and macOS
-desktop apps and the web site, and then **always creates or updates a GitHub Release** for that
-push:
+Every push to `main` runs `.github/workflows/ci.yml`, which builds the Windows desktop app and the
+web site at the same time, and then **always creates or updates a GitHub Release** for that push:
 
 - With entries under `## [Unreleased]` in a `CHANGELOG.md` and no `v<version>` tag yet, the
   release is `v<version>`.
@@ -80,12 +79,13 @@ environment, which only the `release` branch can use, so pick that branch in the
 builds them as `vectorcraft` and `vectorcraft-cli`, VectorCraft's names, so merges from upstream
 stay clean; the packaging scripts install them under Your Embroidery's names.)
 
-**Fonts.** Every build job checks out [craft-fonts](https://github.com/storytold/craft-fonts) at a
-pinned commit (the `ref:` of its craft-fonts checkout step) and builds with `CRAFT_FONTS_DIR` and
-`CRAFT_FONTS_REQUIRED=1`, so releases embed its Japanese fonts and fail rather than ship without
-them (the web build embeds only the UI font, BIZ UDPGothic Regular, to stay small). The packages carry each embedded font's licence as `OFL-<family>.txt`
-(`copy_font_licences` in `packaging/env.sh`). Bump the pins deliberately, in every job at once.
-The rules are in craftrules `standards/fonts.md`, the build option in
+**Fonts.** CI checks out [craft-fonts](https://github.com/storytold/craft-fonts) at a pinned commit
+and builds with `CRAFT_FONTS_DIR` and `CRAFT_FONTS_REQUIRED=1`, so its declared Japanese, Arabic and
+Thai fonts are included (the web build embeds only BIZ UDPGothic Regular and serves its other listed
+faces beside the page). CI also downloads the Google families in `scripts/google-fonts.txt` at the
+pinned google/fonts commit and packages the redistributable Ink/Stitch lettering library. Each
+font's licence is carried with the packaged files. Bump source pins deliberately and verify the
+attributions. The rules are in craftrules `standards/fonts.md`; see
 [`docs/development.md`](development.md) › Fonts.
 
 ### macOS
